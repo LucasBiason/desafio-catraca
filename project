@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+
+case "${1:-}" in
+    up) exec docker compose up --detach --build --wait ;;
+    down) exec docker compose down ;;
+    gates) exec docker compose run --rm --build gates ;;
+    *)
+        printf '%s\n' 'Uso: ./project {up|down|gates}' >&2
+        exit 2
+        ;;
+esac

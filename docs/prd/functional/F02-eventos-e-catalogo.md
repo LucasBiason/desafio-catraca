@@ -1,0 +1,48 @@
+# F02 — Eventos e catálogo
+
+Domínio: Eventos | Onda: 2 | Prioridade: 1
+
+Requisitos não funcionais relacionados: NFR03
+
+## Descrição
+
+O organizador prepara um evento em privado e escolhe quando abrir as vendas. Visitantes e parceiros devem encontrar a mesma oferta.
+
+## Capacidades
+
+- Depende de: F01 identifica a pessoa conectada e seu papel.
+- Fornece: Evento com titular, data, lotação, preço, endereço de gestão e condição de venda para F03, F04 e F05.
+
+## Comportamento esperado
+
+- **Dado** um evento novo com início futuro
+- **Quando** o dono salva os dados
+- **Então** apenas ele encontra o rascunho na gestão.
+
+- **Dado** um rascunho válido
+- **Quando** o dono publica
+- **Então** o evento passa a integrar o catálogo.
+
+## Critérios de aceite
+
+| ID | Condição | Resultado esperado | Como verificar |
+| --- | --- | --- | --- |
+| F02-AC01 | Criar ou editar (R01) | Nome, início futuro com data e hora, local, lotação inteira ≥ 1 e preço em reais > 0 são obrigatórios | Alternar valores válidos, campos ausentes, data de ontem, lotação fracionária e preço zero. Conferir que uma edição inválida conserva os dados. |
+| F02-AC02 | Consultar o catálogo (R02) | O evento nasce em rascunho. Somente publicados e não cancelados aparecem e aceitam compra | Comparar vitrine, listagem de parceiro e tentativa de compra em cada estado. |
+| F02-AC03 | Abrir a gestão (R04) | Cada evento tem URL própria que identifica o mesmo evento antes e depois da publicação | Criar dois eventos e reabrir os endereços em sessões do dono. |
+
+## Segurança
+
+| ID | Dimensão | Critério | Como verificar |
+| --- | --- | --- | --- |
+| F02-SEC01 | Titularidade (R13) | Lista, URL e ações diretas respeitam o dono | Com outro organizador, tentar ler e editar o evento. Conferir dados intactos na conta proprietária. |
+
+## Fora do escopo
+
+Divulgação por e-mail e seleção de assentos.
+
+## Tratamento de erros
+
+| Falha | Resultado observável | Recuperação |
+| --- | --- | --- |
+| Dados inválidos | Evento rejeitado | Corrigir e reenviar sem alterar o último estado válido. |
