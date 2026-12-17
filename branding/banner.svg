@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Catraca</title>
+  <desc id="banner-desc">Eventos, ingressos e controle de entrada</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2B3D53" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="grid-fade">
+      <stop offset="0" stop-color="#172437"/>
+      <stop offset="1" stop-color="#172437" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" fill="#172437"/>
+  <path d="M608 0h672v360H608z" fill="url(#grid)"/>
+  <path d="M608 0h420v360H608z" fill="url(#grid-fade)"/>
+  <text x="78" y="181" fill="#F3F8EF" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5">Catraca</text>
+  <text x="85" y="231" fill="#D2D9E5" font-family="Arial, Helvetica, sans-serif" font-size="27">Eventos, ingressos e controle de entrada</text>
+  <path d="M835 79h-35v35m300-35h35v35m-335 132v35h35m300-35v35h-35" fill="none" stroke="#92A5BA" stroke-width="2"/>
+  <g transform="translate(968 178) rotate(-10)">
+    <path d="M-111-62h222a12 12 0 0 1 12 12v27a23 23 0 0 0 0 46v27a12 12 0 0 1-12 12h-222a12 12 0 0 1-12-12V23a23 23 0 0 0 0-46v-27a12 12 0 0 1 12-12Z" fill="#C9F86F"/>
+    <path d="M30-38v76" fill="none" stroke="#172437" stroke-dasharray="3 7" stroke-linecap="round" stroke-width="2"/>
+    <path d="m-78 0 19 19 36-38" fill="none" stroke="#172437" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+    <path d="M50-16h31m-31 16h19M50 16h31" fill="none" stroke="#172437" stroke-linecap="round" stroke-width="3"/>
+  </g>
+</svg>

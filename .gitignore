@@ -1,0 +1,38 @@
+# Python e editores
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+
+# Configuração e credenciais locais
+.env
+.env.*
+!.env.example
+.vault/
+*.pem
+*.key
+*.sqlite3
+
+# Instalação local do MiniBrain
+/.harness/
+/.agents/
+/.claude/
+/.gemini/
+/scripts/diff_analyser.py
+/scripts/init.sh
+/scripts/ports.sh
+/scripts/progress_tracker.py
+/scripts/run-gates.mjs
+/scripts/spec_lint.py
+/scripts/stop.sh
+/scripts/test_inspector.py
