@@ -44,7 +44,7 @@ export function TicketsPage() {
   const hasPending = tickets.some(ticket => ticket.status === "pending");
   useEffect(() => {
     if (!hasPending || state !== "idle") return;
-    const timer = window.setTimeout(() => { void revalidate(); }, 1500);
+    const timer = window.setTimeout(() => { void revalidate(); }, 1000);
     return () => window.clearTimeout(timer);
   }, [hasPending, state, revalidate]);
   return <section>
