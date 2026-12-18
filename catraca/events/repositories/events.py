@@ -52,7 +52,9 @@ class Events:
         )
 
     def edit(self, event: Event, fields: dict):
-        # The caller owns the row lock for this transaction. The sales repository
-        # can check occupied seats here before applying changes to capacity.
+        from catraca.sales.repositories.tickets import occupied
+
+        if fields["capacity"] < occupied(self.db, event.id):
+            raise HTTPException(409, "A lotação é menor que a ocupação atual.")
         for field, value in fields.items():
             setattr(event, field, value)
