@@ -57,7 +57,7 @@ Cada serviço tem seu Dockerfile, entrypoint, Compose, Makefile e testes no pró
 | Frontend | `cd services/frontend && make up` | `http://127.0.0.1:8081` |
 | Agente de pagamentos | `cd services/payment_agent && make up` | Sem porta de entrada |
 
-Execute `make gates`, `make ps`, `make logs` e `make down` no diretório do serviço correspondente. O Frontend usa a variável `BACKEND_ADDRESS` e o Agente usa `PAYMENT_JOBS_URL` para selecionar a API. A execução individual permite fornecer um backend acessível por meio dessas variáveis. Para uma jornada completa, use o cluster integrado, com redes privadas e apenas a porta do Frontend publicada.
+Execute `make gates`, `make ps`, `make logs` e `make down` no diretório do serviço correspondente. O Frontend usa a variável `BACKEND_ADDRESS` e o Agente usa `PAYMENT_JOBS_URL` para selecionar a API. A execução individual permite fornecer um backend acessível por meio dessas variáveis. No Linux, para conectar serviços de projetos Compose independentes, configure o `BACKEND_BIND_ADDRESS` do Backend para um endereço da rede local do Docker acessível aos outros containers. O padrão do Backend conserva o bind em loopback. Para uma jornada completa, use o cluster integrado, com redes privadas e apenas a porta do Frontend publicada.
 
 ### Contas de demonstração
 
@@ -109,9 +109,9 @@ O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os con
 
 ## Ondas e avaliações
 
-O [estado do projeto](docs/project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature.
+O [estado do projeto](docs/project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature. As referências de arquivos no estado são relativas à raiz do repositório.
 
-| Onda | Feature | Artefatos | Avaliação | PR |
+| Onda | Feature | Artefatos | Avaliação integrada de 17/12 | PR |
 | --- | --- | --- | --- | --- |
 | 1 | F01 · Ambiente e identidade | [Spec](docs/specs/f01-ambiente-e-identidade/spec.md) · [Plano](docs/specs/f01-ambiente-e-identidade/plan.md) · [Contrato](docs/specs/f01-ambiente-e-identidade/contract.md) | [13/14 itens](docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md) | [#1](https://github.com/LucasBiason/desafio-catraca/pull/1) |
 | 2 | F02 · Eventos e catálogo | [Spec](docs/specs/f02-eventos-e-catalogo/spec.md) · [Plano](docs/specs/f02-eventos-e-catalogo/plan.md) · [Contrato](docs/specs/f02-eventos-e-catalogo/contract.md) | [11/11 itens](docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md) | [#2](https://github.com/LucasBiason/desafio-catraca/pull/2) |
@@ -123,7 +123,7 @@ Na onda 4, F04 e F05 partem da mesma revisão da F03. Os commits de F04 ocorrera
 
 A avaliação foi executada por um agente independente, em worktrees e instâncias Docker isoladas, com dados sintéticos. Os relatórios de 17/12/2026 preservam três registros por feature: a avaliação da branch, a integrada inicial e a integrada complementada. Cada novo ciclo acrescenta um relatório e atualiza o estado; os relatórios anteriores conservam seu conteúdo.
 
-Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. O aceite humano de todas as features, os merges e a homologação em clone limpo permanecem pendentes.
+Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. A reavaliação independente de 18/12 na revisão intermediária `dd19ea4` foi registrada em cinco relatórios adicionais, com os itens executados e os pendentes identificados individualmente no estado. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. O aceite humano de todas as features, os merges e a homologação em clone limpo permanecem pendentes.
 
 ### API de parceiros
 

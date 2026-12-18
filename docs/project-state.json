@@ -33,20 +33,28 @@
       "pull_request": 1,
       "branch": "codex/catraca-f01",
       "feature_revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
-      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
       "automated_status": "pending",
       "matrix": {
         "passed": 13,
-        "blocked": 1,
+        "partial": 0,
+        "pending": 1,
         "total": 14
       },
       "blocked_items": [
         "E2E-F01-09"
       ],
       "supplemental_blocked": [],
-      "latest_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md",
+      "latest_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-18-dd19ea4-reorganizacao.md",
       "branch_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-3d0215f-branch.md",
-      "initial_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-inicial.md"
+      "initial_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 13,
+        "blocked": 1,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
     },
     {
       "id": "F02",
@@ -60,18 +68,26 @@
       "pull_request": 2,
       "branch": "codex/catraca-f02",
       "feature_revision": "aaf476beedefc734b0417fc672479c5493f88d07",
-      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
-      "automated_status": "clean",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+      "automated_status": "pending",
       "matrix": {
-        "passed": 11,
-        "blocked": 0,
+        "passed": 4,
+        "partial": 3,
+        "pending": 4,
         "total": 11
       },
       "blocked_items": [],
       "supplemental_blocked": [],
-      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md",
+      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-dd19ea4-reorganizacao.md",
       "branch_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-aaf476b-branch.md",
-      "initial_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-inicial.md"
+      "initial_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 11,
+        "blocked": 0,
+        "total": 11
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
     },
     {
       "id": "F03",
@@ -86,20 +102,28 @@
       "pull_request": 3,
       "branch": "codex/catraca-f03",
       "feature_revision": "14f35e9f7d167f1a99ecc0b9556b47aff23f3b26",
-      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
       "automated_status": "pending",
       "matrix": {
-        "passed": 17,
-        "blocked": 1,
+        "passed": 8,
+        "partial": 5,
+        "pending": 5,
         "total": 18
       },
       "blocked_items": [
         "E2E-RAJADAS-01"
       ],
       "supplemental_blocked": [],
-      "latest_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md",
+      "latest_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-18-dd19ea4-reorganizacao.md",
       "branch_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-14f35e9-branch.md",
-      "initial_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-inicial.md"
+      "initial_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 17,
+        "blocked": 1,
+        "total": 18
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
     },
     {
       "id": "F04",
@@ -114,20 +138,28 @@
       "pull_request": 4,
       "branch": "codex/catraca-f04",
       "feature_revision": "8d0cea3eadab75a8691ace49ce891084822d8453",
-      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
       "automated_status": "pending",
       "matrix": {
         "passed": 14,
-        "blocked": 0,
+        "partial": 0,
+        "pending": 0,
         "total": 14
       },
       "blocked_items": [],
       "supplemental_blocked": [
         "X09-MAIN"
       ],
-      "latest_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md",
+      "latest_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-18-dd19ea4-reorganizacao.md",
       "branch_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-8d0cea3-branch.md",
-      "initial_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-inicial.md"
+      "initial_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
     },
     {
       "id": "F05",
@@ -143,18 +175,26 @@
       "pull_request": 5,
       "branch": "codex/catraca-f05",
       "feature_revision": "47a445761818edc7441ea387d62299c8a1174b0d",
-      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
-      "automated_status": "clean",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+      "automated_status": "pending",
       "matrix": {
-        "passed": 14,
-        "blocked": 0,
+        "passed": 3,
+        "partial": 5,
+        "pending": 6,
         "total": 14
       },
       "blocked_items": [],
       "supplemental_blocked": [],
-      "latest_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md",
+      "latest_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-18-dd19ea4-reorganizacao.md",
       "branch_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-47a4457-branch.md",
-      "initial_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-inicial.md"
+      "initial_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
     }
   ],
   "security": {
@@ -173,12 +213,21 @@
           "line": 166
         }
       ],
-      "release_condition": "Classificar os dois incidentes como credenciais de teste e confirmar o novo check."
+      "release_condition": "Classificar os dois incidentes como credenciais de teste e confirmar o novo check.",
+      "mitigation": "Senhas das duas fixtures de cadastro passam a ser geradas em execução na revisão de reorganização; a classificação dos alertas históricos do PR 1 ainda depende do GitGuardian."
     }
   },
   "release": {
     "main_integrated": false,
     "clean_main_homologation": "pending",
     "portal_delivery": "pending"
+  },
+  "paths_relative_to": "repository_root",
+  "candidate": {
+    "branch": "codex/catraca-organizacao-servicos",
+    "runtime_revision": "40803e8703ba4e889228d70fc813fb41e1566dda",
+    "status": "para_revisao",
+    "full_matrix_revalidation": "pending",
+    "notes": "Reorganização de caminhos, infraestrutura e QA. As matrizes anteriores permanecem vinculadas às revisões originais."
   }
 }
