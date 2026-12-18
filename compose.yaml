@@ -33,7 +33,10 @@ services:
 
   backend:
     <<: *backend
-    networks: [edge, data]
+    environment:
+      DATABASE_URL: postgresql+psycopg://catraca:demo-local@db/catraca
+      PAYMENT_SERVICE_TOKEN: demo-local-payments
+    networks: [edge, data, payments]
     depends_on:
       bootstrap:
         condition: service_completed_successfully
@@ -42,6 +45,16 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  agent:
+    build: ./payment_agent
+    environment:
+      PAYMENT_JOBS_URL: http://backend:8000/internal/payments/jobs
+      PAYMENT_SERVICE_TOKEN: demo-local-payments
+    networks: [payments]
+    depends_on:
+      backend:
+        condition: service_healthy
 
   frontend:
     build:
@@ -86,6 +99,8 @@ services:
     networks: [checks]
 
 networks:
+  payments:
+    internal: true
   edge:
   data:
     internal: true
