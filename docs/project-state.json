@@ -105,7 +105,7 @@
       "pull_request": 2,
       "branch": "codex/catraca-f02",
       "feature_revision": "aaf476beedefc734b0417fc672479c5493f88d07",
-      "evaluation_revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
+      "evaluation_revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
       "automated_status": "pending",
       "matrix": {
         "passed": 1,
@@ -115,7 +115,7 @@
       },
       "blocked_items": [],
       "supplemental_blocked": [],
-      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-0573df7-listagem.md",
+      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-e9012d1-retorno-edicao.md",
       "branch_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-aaf476b-branch.md",
       "initial_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-inicial.md",
       "baseline_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md",
@@ -124,17 +124,17 @@
         "blocked": 0,
         "total": 11
       },
-      "evaluation_scope": "reavaliacao_focal_listagem",
+      "evaluation_scope": "reavaliacao_focal_retorno_edicao",
       "previous_evaluation": {
-        "revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
-        "report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-6d9a696-jornada-compra.md",
+        "revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
+        "report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-0573df7-listagem.md",
         "matrix": {
           "passed": 1,
           "partial": 0,
-          "pending": 11,
-          "total": 12
+          "pending": 12,
+          "total": 13
         },
-        "scope": "reavaliacao_focal_jornada"
+        "scope": "reavaliacao_focal_listagem"
       },
       "newly_approved_items": [
         "E2E-F02-13"
@@ -296,11 +296,76 @@
   "paths_relative_to": "repository_root",
   "candidate": {
     "branch": "codex/catraca-listagem-eventos",
-    "runtime_revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
+    "runtime_revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
     "status": "para_revisao",
     "full_matrix_revalidation": "pending",
-    "notes": "Gestão de eventos em tabela com formulário separado, com a jornada de compra anterior preservada. Os relatórios permanecem vinculados às revisões avaliadas.",
+    "notes": "Retorno automático à tabela após edição válida, no mesmo fluxo de gestão. Os relatórios permanecem vinculados às revisões avaliadas.",
     "validation": {
+      "date": "2026-12-18",
+      "revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
+      "tool": "Codex (sessão independente)",
+      "config": "passed",
+      "gates": {
+        "backend_tests": 42,
+        "frontend_tests": 7,
+        "payment_agent_tests": 3,
+        "build": "passed",
+        "lint": "passed"
+      },
+      "playwright": {
+        "passed": 5,
+        "total": 5,
+        "browser": "Chromium"
+      },
+      "supplemental": {
+        "passed": 3,
+        "total": 3
+      },
+      "teardown": "passed",
+      "proofs": [
+        {
+          "filename": "e2e.log",
+          "sha256": "c95054a7ce6cf582783d1c156e5b60f63394e41ae1080a29ab882515b9497f30"
+        },
+        {
+          "filename": "gates.log",
+          "sha256": "30399be2edcec111c369b8260c69967e860b30631de3876d0c9ceec610ea1d07"
+        },
+        {
+          "filename": "supplemental.log",
+          "sha256": "61c0235e30b3f44490d24624a18e51f16af558d7facd0ae66bbbb6c35140eef9"
+        },
+        {
+          "filename": "proof/edicao-recusada-dados-originais.png",
+          "sha256": "6a3f45449dbce334a6ebcca4606e6841c9697d56b815e64f125f98e3d1ab6ec6"
+        },
+        {
+          "filename": "proof/edicao-recusada-formulario.png",
+          "sha256": "12cf57880c9231c2817d88d38c012ab3b7e8ede205777fb679ad16fdf4bdf7a3"
+        },
+        {
+          "filename": "proof/mesmo-uuid-valores-persistidos.png",
+          "sha256": "731e2d0f8aa45876e5f03a9266753c9e91e61d37e46043795e765aecb883d471"
+        },
+        {
+          "filename": "proof/retorno-automatico-tabela.png",
+          "sha256": "86462ea3f164f718860b3a61145d2e20b79cc854f648488dbd4fe9dc0ff749bf"
+        },
+        {
+          "filename": "proof/tabela-apos-recarga.png",
+          "sha256": "86462ea3f164f718860b3a61145d2e20b79cc854f648488dbd4fe9dc0ff749bf"
+        }
+      ],
+      "scope": "E2E-F02-13 reavaliado para retorno automático após edição e permanência em erro. Regressões de jornada aprovadas. Matriz completa ainda pendente na main integrada."
+    },
+    "cleanup_signal_validation": {
+      "revision": "f57e80f",
+      "method": "simulação controlada do CLI Docker",
+      "sigint_exit_code": 130,
+      "sigterm_exit_code": 143,
+      "cleanup_called": true
+    },
+    "previous_validation": {
       "date": "2026-12-18",
       "revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
       "tool": "Codex (sessão independente)",
@@ -353,59 +418,6 @@
         }
       ],
       "scope": "E2E-F02-13 aprovado com regressões automatizadas. Os 74 itens anteriores conservam suas provas nas revisões de origem e aguardam homologação completa na revisão integrada."
-    },
-    "cleanup_signal_validation": {
-      "revision": "f57e80f",
-      "method": "simulação controlada do CLI Docker",
-      "sigint_exit_code": 130,
-      "sigterm_exit_code": 143,
-      "cleanup_called": true
-    },
-    "previous_validation": {
-      "date": "2026-12-18",
-      "revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
-      "tool": "Codex GPT-6.2 Astra (sessão independente)",
-      "config": "passed",
-      "gates": {
-        "backend_tests": 42,
-        "frontend_tests": 7,
-        "payment_agent_tests": 3,
-        "build": "passed",
-        "lint": "passed"
-      },
-      "playwright": {
-        "passed": 4,
-        "total": 4,
-        "browser": "Chromium"
-      },
-      "teardown": "passed",
-      "proofs": [
-        {
-          "filename": "resultado.json",
-          "sha256": "3ca2f3f3f31e4df094753dc2cf97977a456ee459193f0423715e355020766edf"
-        },
-        {
-          "filename": "gates.txt",
-          "sha256": "884879a286070947a0cbd9be11ba3999b374afabc27f89eca368f65ff59d6663"
-        },
-        {
-          "filename": "playwright.txt",
-          "sha256": "360422c4584e293204a25e91a4234818e63a6436ab281f7376d00e0b9bb254ac"
-        },
-        {
-          "filename": "catalogo.json",
-          "sha256": "e0b4d75024e41242d3157660737c867f46bb063459e76311b4a6465c6754b048"
-        },
-        {
-          "filename": "detalhes.json",
-          "sha256": "92701153f3ddb24d3d5f2a21d7e1169eb46f78ac34aadc2364b60d48e5950dc1"
-        },
-        {
-          "filename": "cardinalidade.json",
-          "sha256": "8717c2da6342934c4706908fb95ef7bea36d340421a776711642bb574460be30"
-        }
-      ],
-      "scope": "Três novos itens P0D aprovados. Os 71 itens anteriores conservam as provas nas revisões originais e aguardam reexecução na revisão final integrada."
     }
   },
   "current_contract_item_total": 75
