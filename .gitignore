@@ -8,6 +8,7 @@ __pycache__/
 .coverage*
 htmlcov/
 dist/
+node_modules/
 build/
 *.egg-info/
 .DS_Store
@@ -23,16 +24,15 @@ build/
 *.key
 *.sqlite3
 
-# Instalação local do MiniBrain
-/.harness/
-/.agents/
-/.claude/
-/.gemini/
-/scripts/diff_analyser.py
-/scripts/init.sh
-/scripts/ports.sh
-/scripts/progress_tracker.py
-/scripts/run-gates.mjs
-/scripts/spec_lint.py
-/scripts/stop.sh
-/scripts/test_inspector.py
+# Harness do projeto e entradas de descoberta para os agentes
+/.harness/*
+!/.harness/minibrain.json
+!/.harness/guidelines/
+!/.harness/skills/
+/.agents/*
+!/.agents/skills/
+/.claude/*
+!/.claude/skills/
+/.gemini/*
+!/.gemini/skills/
+*.local.json

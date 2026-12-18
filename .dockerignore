@@ -1,7 +1,0 @@
-*
-!pyproject.toml
-!uv.lock
-!catraca/
-!catraca/*.py
-!tests/
-!tests/*.py

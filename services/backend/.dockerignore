@@ -1,0 +1,16 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!entrypoint.sh
+!catraca/
+!catraca/**/
+!catraca/**/*.py
+!tests/
+!tests/**/
+!tests/**/*.py
+**/__pycache__/
+**/.vault/
+**/.env*
+**/*.pem
+**/*.key
