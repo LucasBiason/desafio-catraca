@@ -6,6 +6,7 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { AccountPage, accountLoader, logoutAction } from "./routes/account";
 import { Auth, authAction } from "./routes/auth";
+import { EventDetail, EventsPage, eventAction, eventsLoader } from "./routes/events";
 import { Layout, loadSession } from "./routes/layout";
 import { NotFound, RouteError } from "./routes/status";
 import { Storefront } from "./routes/storefront";
@@ -22,6 +23,8 @@ const router = createBrowserRouter([
       { path: "register", element: <Auth mode="register" />, action: authAction("register"), handle: { title: "Criar conta" } },
       { path: "account", element: <AccountPage />, loader: accountLoader("account"), ErrorBoundary: RouteError, handle: { title: "Minha conta" } },
       { path: "organizer", element: <AccountPage organizer />, loader: accountLoader("organizer"), ErrorBoundary: RouteError, handle: { title: "Gestão" } },
+      { path: "organizer/events", Component: EventsPage, loader: eventsLoader, action: eventAction, ErrorBoundary: RouteError, handle: { title: "Meus eventos" } },
+      { path: "organizer/events/:eventId", Component: EventDetail, loader: eventsLoader, action: eventAction, ErrorBoundary: RouteError, handle: { title: "Evento" } },
       { path: "logout", action: logoutAction, Component: NotFound, handle: { title: "Página não encontrada" } },
       { path: "*", Component: NotFound, handle: { title: "Página não encontrada" } },
     ],

@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from catraca.events.routers.events import router as events_router
 from catraca.health import router as health_router
 from catraca.identity.middleware import resolve_principal
 from catraca.identity.routers.account import router
@@ -17,3 +18,4 @@ async def invalid_input(request: Request, exc: RequestValidationError):
 app.middleware("http")(resolve_principal)
 app.include_router(router)
 app.include_router(health_router)
+app.include_router(events_router)

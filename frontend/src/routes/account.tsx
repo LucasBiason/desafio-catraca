@@ -50,7 +50,7 @@ export function AccountPage({ organizer = false }: { organizer?: boolean }) {
         {organizer && (
           <p className="mt-5 flex items-start gap-2 border-t border-border pt-5 text-sm text-muted-foreground">
             <CalendarDays size={18} className="shrink-0" aria-hidden="true" />
-            Nenhum evento disponível para gerenciar.
+            <ButtonLink to="/organizer/events">Gerenciar eventos</ButtonLink>
           </p>
         )}
         {logout.data?.error && <div className="mt-5"><Notice tone="error">{logout.data.error}</Notice></div>}
