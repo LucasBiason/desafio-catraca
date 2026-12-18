@@ -7,11 +7,11 @@
 ```text
 # Bearer token (usuario)
 GET /api/v1/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+Authorization: Bearer <ACCESS_TOKEN>
 
 # API key (server-to-server)
 GET /api/v1/data
-X-API-Key: sk_live_abc123
+X-API-Key: <PARTNER_API_KEY>
 ```
 
 Regra de contrato: **todo endpoint declara** sua autenticacao (Bearer JWT / API key / publico). "Publico" e uma escolha explicita, nunca um esquecimento. Na Secao 5, o campo **Authentication** por endpoint carrega isso.

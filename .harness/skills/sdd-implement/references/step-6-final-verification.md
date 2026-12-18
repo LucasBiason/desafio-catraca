@@ -65,4 +65,3 @@ Quando houver superfície de runtime, `success` continua sendo prontidão autom�
 ## Saida
 
 Status final derivado (o unico canal de verdade do status). Alimenta o Step 7 (Final Report).
-

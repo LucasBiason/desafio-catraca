@@ -44,7 +44,7 @@
     "api-design": {
       "files": {
         "api-design/GUIDELINE.md": "8f1e8cc5cbe7c5c91c428334637e95cdb2eefd609d82a3a81309f255e731e219",
-        "api-design/references/auth-ratelimit-versioning.md": "ba82158a6fcedae68bfee3eefb37e3a3a791ffc747156023ae483fa6d86f3ea9",
+        "api-design/references/auth-ratelimit-versioning.md": "f7fa8ea674a1560231f432a26d2409c213f3b2101f8c207c3a8990b626849d69",
         "api-design/references/integracao-spec.md": "de6df8c5a58f672a48ad8b6ad94ecd46150f46d789ee913ef4322ee5ceee0cdd",
         "api-design/references/paginacao-filtragem.md": "19b5454c8f4530ac67bca16f13f0dccab2c099b9b4f57aa824f0e5f9bf103bd9",
         "api-design/references/recursos-e-metodos.md": "c1a5104c5b3d78430953418f2c854c27c477b734d9e1a84ba4364cf89ccdffba",
@@ -251,7 +251,7 @@
     ".harness/skills/sdd-implement/references/step-3-apply-overrides.md": "9ebe11ba67df8259aaaf0726518fe6adeafb579c2b1a63ce576ef93990f5a7f3",
     ".harness/skills/sdd-implement/references/step-4-preflight-dependency.md": "4c8cb79878949aa96f4a370f986989757be67945682bfe181fb96dd9254e06a3",
     ".harness/skills/sdd-implement/references/step-5-execute-phases.md": "cf9ece42ce8d5179047a8c266b4e2c6a50909de0a8506552d59103bff10857e0",
-    ".harness/skills/sdd-implement/references/step-6-final-verification.md": "28dbd988379984aba89a5fa96c388a36f22f08883e23bfd94fcacaa26a114a57",
+    ".harness/skills/sdd-implement/references/step-6-final-verification.md": "4510d57ad7106e892dded266621bc0a079813c149f8b952f615664f8486339b0",
     ".harness/skills/sdd-implement/references/step-7-final-report.md": "7cfb8ccfcecb9826d6aba17e769ae089f9adad8f207b0743339427289e1af217",
     ".harness/skills/sdd-implement/references/task-list.md": "2574d739c0109511160faea1614d95391aa3cff112543464119cd1bc6818b9ea",
     ".harness/skills/sdd-prd/SKILL.md": "5c2d625f84d91a6188d6c4f38f2d2139d572e63a55723ccea74c2982571d3dda",
