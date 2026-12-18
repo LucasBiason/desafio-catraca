@@ -14,6 +14,8 @@ from catraca.events.validators.events import (
     require_editable,
     validated_fields,
 )
+from catraca.organizer.serializers.event_detail import EventDetail
+from catraca.sales.controllers.operation import event_metrics
 from catraca.sales.repositories.availability import published_offers
 
 
@@ -24,9 +26,14 @@ def owned_list(request: Request):
 
 
 def owned_detail(request: Request, event_id: UUID):
-    with Session(engine()) as db:
-        event = Events(db).require_owned_event(organizer(request, db), event_id)
-        return EventView.model_validate(event)
+    with Session(engine()) as db, db.begin():
+        principal = organizer(request, db)
+        # Hold the event lock while reading both the event and its aggregated sales.
+        event = Events(db).require_owned_event(principal, event_id, lock=True)
+        fields = EventView.model_validate(event)
+        return EventDetail(
+            **fields.model_dump(), metrics=event_metrics(db, event_id, principal)
+        )
 
 
 def save(request: Request, form: EventForm, event_id: UUID | None = None):
