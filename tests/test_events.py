@@ -72,11 +72,22 @@ def test_required_fields_and_boundaries_preserve_draft():
             ("starts_at", "2000-01-01T10:00Z"),
         ]
     ]
+    initial_detail = a.get(path).json()
+    assert initial_detail == event | {
+        "metrics": dict(
+            confirmed=0,
+            pending=0,
+            checkins=0,
+            available_seats=2,
+            revenue_cents=0,
+            refunded=0,
+        )
+    }
     before = len(a.get(MANAGE).json())
     for bad in invalid:
         assert a.post(MANAGE, data=bad).status_code == 422
         assert a.post(path + "/edit", data=bad).status_code == 422
-        assert a.get(path).json() == event
+        assert a.get(path).json() == initial_detail
     assert len(a.get(MANAGE).json()) == before
     assert (
         a.post(path + "/edit", data=valid | {"name": "Editado"}).json()["name"]
@@ -121,7 +132,8 @@ def test_publication_and_authorization_isolate_organizers():
     assert b.get(missing).json() == b.get(path).json()
     assert a.post(path + "/publish", data={"csrf": csrf_b}).status_code == 403
     assert a.post(path + "/edit", data=fields(csrf_b)).status_code == 403
-    assert a.get(path).json() == event
+    initial_detail = a.get(path).json()
+    assert {k: initial_detail[k] for k in event} == event
     assert all(item["id"] != event["id"] for item in b.get(MANAGE).json())
     for _ in range(2):
         assert a.post(path + "/publish", data={"csrf": csrf_a}).json() == event | {
@@ -133,4 +145,4 @@ def test_publication_and_authorization_isolate_organizers():
     projection["available_seats"] = 2
     assert projection in public.get("/api/events").json()
     assert projection in b.get("/api/events").json()
-    assert a.get(path).json() == event | {"status": "published"}
+    assert a.get(path).json() == initial_detail | {"status": "published"}

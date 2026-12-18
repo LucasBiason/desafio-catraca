@@ -2,11 +2,13 @@ import { Form, Link, redirect, useActionData, useLoaderData, useNavigation, type
 import { Button } from "../components/button";
 import { FormField } from "../components/form-field";
 import { Notice, Panel } from "../components/panel";
+import { MetricsPanel, type EventMetrics } from "../components/metrics-panel";
 
 export type EventOffer = {
   id: string; name: string; starts_at: string; location: string; price_cents: number; available_seats: number;
 };
-type OwnedEvent = EventOffer & { capacity: number; status: "draft" | "published" | "cancelled" };
+type OwnedEvent = Omit<EventOffer, "available_seats"> & { capacity: number; status: "draft" | "published" | "cancelled" };
+type EventDetailView = OwnedEvent & { metrics: EventMetrics };
 const manage = "/organizer/events";
 const statuses = { draft: "Rascunho", published: "Publicado", cancelled: "Cancelado" };
 
@@ -18,7 +20,7 @@ export async function eventRead<T>(path: string, signal: AbortSignal): Promise<T
 }
 
 export function eventsLoader({ params, request }: LoaderFunctionArgs) {
-  if (params.eventId) return eventRead<OwnedEvent>(manage + "/" + params.eventId, request.signal);
+  if (params.eventId) return eventRead<EventDetailView>(manage + "/" + params.eventId, request.signal);
   return eventRead<OwnedEvent[]>(manage, request.signal);
 }
 
@@ -71,15 +73,16 @@ export function EventsPage() {
 }
 
 export function EventDetail() {
-  const event = useLoaderData<OwnedEvent>();
+  const event = useLoaderData<EventDetailView>();
   const busy = useNavigation().state !== "idle";
   return <section className="mx-auto max-w-3xl">
     <Link className="underline" to={manage}>Meus eventos</Link>
     <h1 id="page-title" tabIndex={-1} className="mt-4 text-3xl font-bold">{event.name}</h1>
-    <p className="mt-2">{statuses[event.status]}</p>
+    <p className="mt-2 text-muted-foreground">{statuses[event.status]}</p>
+    <MetricsPanel metrics={event.metrics} />
     {event.status === "draft" && <Form method="post" className="mt-5">
       <Button type="submit" name="intent" value="publish" disabled={busy}>Publicar evento</Button>
     </Form>}
-    {event.status !== "cancelled" && <Panel className="mt-6 p-5"><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
+    {event.status !== "cancelled" && <Panel className="mt-6 p-5"><h2 className="mb-5 text-xl font-bold">Editar evento</h2><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
   </section>;
 }
