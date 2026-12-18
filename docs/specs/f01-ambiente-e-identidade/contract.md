@@ -2,27 +2,27 @@
 
 ## Pré-requisitos
 
-Usar clone isolado da revisão, nome de projeto Compose exclusivo, Docker, README, três contas sintéticas A/B/P, sessões de navegador separadas e e-mail novo por execução. Registrar revisão, código de saída, estado antes/depois e contagens. Na inspeção de persistência, usar somente leitura no banco de teste. Ao finalizar, executar `./project down` no clone de teste. Casos que mencionam features posteriores exigem sua integração; o fechamento global depende dessas provas.
+Usar clone isolado da revisão, nome de projeto Compose exclusivo, Docker, README, três contas sintéticas A/B/P, sessões de navegador separadas e e-mail novo por execução. Registrar revisão, código de saída, estado antes/depois e contagens. Na inspeção de persistência, usar somente leitura no banco de teste. Usar `make up`, `make gates` e `make down` ou os comandos equivalentes de `./project` no clone de teste. Fazer a navegação na SPA por navegador real e os testes do contrato de identidade pelo proxy da mesma origem. Casos que mencionam features posteriores exigem sua integração; o fechamento global depende dessas provas.
 
 ## Itens
 
-- **E2E-F01-01** (P0D, cobre F01-AC01) — Partir de clone limpo sem volume prévio, executar `./project up` e autenticar A, B e P em três sessões de navegador isoladas conforme README → Vitrine responde e cada conta exibe sua identidade com os dois organizadores distintos e um participante. Modo: ensaio externo em ambiente isolado.
+- **E2E-F01-01** (P0D, cobre F01-AC01) — Partir de clone limpo sem volume prévio, executar `make up` ou `./project up` e autenticar A, B e P em três sessões de navegador isoladas conforme README → A vitrine React é acessível, a API responde no mesmo endereço publicado e cada conta exibe sua identidade com os dois organizadores distintos e um participante. Modo: ensaio externo em ambiente isolado.
 
-- **E2E-F01-02** (P0D, cobre F01-AC02) — Executar `./project gates`, `./project down`, inspecionar portas e containers do projeto, subir de novo e contar contas da seed por e-mail → Gates retornam zero com testes coletados, portas ficam livres e os três identificadores persistem uma vez cada. Modo: ensaio externo em ambiente isolado.
+- **E2E-F01-02** (P0D, cobre F01-AC02) — Executar `make gates` e `make down` ou os comandos equivalentes de `./project`, inspecionar porta e contêineres, subir de novo e contar contas da seed por e-mail → Gates de frontend e backend retornam zero com testes executados, a porta fica livre e os três identificadores persistem uma vez cada. Modo: ensaio externo em ambiente isolado.
 
-- **E2E-F01-03** (P0D, cobre F01-AC03) — Cadastrar pessoa sintética, autenticar, abrir sua conta, sair, reapresentar o cookie anterior e tentar abrir conta e gestão → Antes da saída a conta mostra a identidade correta. Depois ambas as páginas protegidas negam acesso. Modo: ensaio externo em ambiente isolado.
+- **E2E-F01-03** (P0D, cobre F01-AC03) — Cadastrar pessoa sintética, autenticar, abrir sua conta, sair, reapresentar o cookie anterior e tentar abrir conta e gestão → Antes da saída a conta mostra a identidade correta. Depois a API responde 401 e a interface encaminha ambas as páginas ao login. Modo: ensaio externo em ambiente isolado.
 
-- **E2E-F01-04** (P0D, cobre F01-SEC01) — Cadastrar pelo formulário e repetir o envio incluindo `role=organizer`. Tentar abrir a área de organizadores com o participante válido → Campo extra é recusado com 422, nenhuma conta privilegiada é criada e a conta válida recebe 403. Modo: ensaio externo em ambiente isolado.
+- **E2E-F01-04** (P0D, cobre F01-SEC01) — Cadastrar pelo formulário e repetir o envio incluindo `role=organizer`. Tentar abrir a área de organizadores com o participante válido → A API recusa o campo extra com 422, nenhuma conta privilegiada é criada e a gestão de uma conta participante recebe 403 sem mostrar dados protegidos. Modo: ensaio externo em ambiente isolado.
 
 - **E2E-F01-05** (P0D, cobre F01-SEC02) — Tentar senha incorreta, cookie aleatório e cookie revogado. Inspecionar corpo de erro e logs procurando a senha e o valor de cookie usados, sem copiá-los → Nenhuma identidade autenticada. Zero correspondências nos diagnósticos e mensagens públicas. Modo: verificação independente na revisão correspondente.
 
-- **E2E-F01-06** (P0D, cobre NFR01-AC01) — Em clone com nome de projeto Compose exclusivo e volume vazio, executar somente `./project up` → Vitrine e três logins disponíveis sem comando de migração ou seed manual. Modo: verificação independente na revisão correspondente.
+- **E2E-F01-06** (P0D, cobre NFR01-AC01) — Em clone com nome de projeto Compose exclusivo e volume vazio, executar somente o comando de subida, inspecionar o bootstrap e as portas publicadas → O banco está saudável antes do bootstrap. O backend sobe após as migrações e a seed. O frontend inicia após a saúde do backend e publica a única porta local. Vitrine e três logins disponíveis sem preparação manual. Modo: verificação independente na revisão correspondente.
 
 - **E2E-F01-07** (P0D, cobre NFR01-AC02) — Subir, cadastrar uma pessoa, parar, subir, comparar IDs e contagens das contas da seed e autenticar a pessoa cadastrada → A segunda execução conserva a conta criada e cada conta inicial tem uma única linha com o mesmo ID. Modo: verificação independente na revisão correspondente.
 
 - **E2E-F01-08** (P0D, cobre NFR01-AC03) — Antes de parar, registrar portas publicadas do projeto. Após `./project down`, sondá-las e filtrar `docker ps` pela etiqueta do projeto → Todas recusam conexão e a lista de containers ativos desse projeto fica vazia. Modo: verificação independente na revisão correspondente.
 
-- **E2E-F01-09** (P0D, cobre NFR01-AC04) — Em clone da revisão integrada de main executar `./project gates` e observar os comandos e a contagem do pytest → Lint, formato e testes coletados terminam com código zero. Modo: verificação independente na revisão correspondente.
+- **E2E-F01-09** (P0D, cobre NFR01-AC04) — Em clone da revisão integrada de main executar `make gates` ou `./project gates` e observar as duas etapas → Build e verificações do frontend e testes automatizados do backend terminam com código zero. Modo: verificação independente na revisão correspondente.
 
 - **E2E-F01-10** (P0D, cobre NFR01-AC05) — Após integrar F03, iniciar com parâmetros padrão sem segredos externos, comprar na vitrine com final 0001 e recarregar Meus ingressos → Compra registra pendente e confirma em até cinco segundos pelo simulador local. Modo: verificação independente na revisão correspondente.
 

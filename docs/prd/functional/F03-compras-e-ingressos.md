@@ -6,7 +6,7 @@ Requisitos não funcionais relacionados: NFR02, NFR03
 
 ## Descrição
 
-A última vaga pode ser disputada por canais diferentes. A decisão de venda precisa ser observável antes de o pagamento terminar, sem ultrapassar a lotação.
+A última vaga pode ser disputada por canais diferentes. A decisão de venda precisa ser observável antes de o pagamento terminar, sem ultrapassar a lotação. O Backend controla eventos, ingressos e vagas. O Agente simula pagamentos em um serviço separado e devolve o resultado ao Backend por um contrato interno.
 
 ## Capacidades
 

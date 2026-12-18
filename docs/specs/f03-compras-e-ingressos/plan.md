@@ -26,8 +26,8 @@ F01 fornece principal e sessão. F02 fornece linha do evento, titular e validado
 
 - Tipo: comportamento
 - Depende de: SI01.1.
-- Ações: Incluir worker, varredura, estado durável e política dos cinco grupos na imagem Docker.
-- Testes: Medir as janelas reais. Interromper somente o worker antes de vencer uma reserva, reativá-lo e verificar uma única transição. Forçar duas entregas do mesmo resultado.
+- Ações: Persistir o trabalho com a reserva no Backend. Acrescentar adaptador privado de consulta e resultado idempotente e um serviço Agente com imagem própria, cliente HTTP e política de simulação.
+- Testes: Medir as janelas reais. Verificar isolamento do banco e indisponibilidade da interface privada no proxy. Interromper somente o Agente antes de vencer uma reserva, reativá-lo e observar uma transição. Repetir o resultado, tentar divergência e conferir o retorno tardio após cancelamento.
 - Critérios: F03-AC04, NFR02-AC03.
 
 ### SI04.1 — Consultar o histórico com isolamento

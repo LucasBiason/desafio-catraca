@@ -13,11 +13,11 @@ A página estável de F02 passa a reunir as ações de portaria e os seis indica
 
 ## 2. Impacto arquitetural
 
-Navegador → sessão de F01 → guarda de papel e titularidade de F02 → operação de F03 → PostgreSQL. Na volta, renderizar somente campos do evento autorizado. Uma URL ou código conhecido não autoriza leitura. O principal deriva da sessão, nunca de um campo do formulário. Revalidar a autorização ao alterar estado, validar CSRF e escapar campos de texto no HTML.
+SPA React → API FastAPI → sessão de F01 → guarda de papel e titularidade de F02 → operação de F03 → PostgreSQL. Na volta, retornar apenas a projeção do evento autorizado. Uma URL ou código conhecido não autoriza leitura. O principal deriva da sessão, nunca de um campo do formulário. Revalidar a autorização ao alterar estado, validar CSRF e usar o escape padrão do React para campos de texto.
 
 ## 3. Decisões técnicas
 
-Proposta para aprovação: compor a página Jinja2 de F02 no mesmo monólito FastAPI, com atualização por recarga. Delegar a transação e a leitura agregada a F03 evita contagens divergentes entre canais. O serviço de check-in aplica a política R10 dentro do lock. A política pertence a F05 e deve ser registrada por composição sem importação de F05 pelo núcleo de F03. A ordem de lock do evento antes do ingresso também se aplica ao cancelamento e ao callback.
+Proposta para aprovação: compor a página React de F02 a partir da API FastAPI, com atualização dos dados após mutação e suporte à recarga da página. Delegar a transação e a leitura agregada a F03 evita contagens divergentes entre canais. O serviço de check-in aplica a política R10 dentro do lock. A política pertence a F05 e deve ser registrada por composição sem importação de F05 pelo núcleo de F03. A ordem de lock do evento antes do ingresso também se aplica ao cancelamento e ao callback.
 
 ## 4. Visão de componentes
 
@@ -25,7 +25,7 @@ Em `catraca/organizer/`, `router.py` recebe comandos do formulário e chama `req
 
 ## 5. Contratos de interface
 
-GET `/organizer/events/{event_id}` retorna 200 HTML para o dono, com seis indicadores, estado e controles aplicáveis. F02 mantém POST `/edit` e `/publish` relativos à mesma URL. F05 acrescenta POST `/check-in` com campo code e POST `/cancel`. Toda mutação exige sessão e token CSRF. Sem sessão: GET 303 para /login e POST 401. Participante recebe 403. Outro organizador ou evento inexistente recebe 404 indistinguível. CSRF inválido devolve 403 sem mutação. Em sucesso, o navegador volta à mesma URL por 303 e exibe o resultado uma vez.
+A SPA exibe seis indicadores, estado e controles aplicáveis em `/organizer/events/{event_id}`. A API fornece essa projeção ao dono em `GET /api/organizer/events/{event_id}` e mantém os comandos `/edit` e `/publish` de F02. F05 acrescenta `POST /api/organizer/events/{event_id}/check-in` com o campo `code` e `POST /api/organizer/events/{event_id}/cancel`. Toda mutação exige sessão e token CSRF. Sem sessão, a API retorna 401 e a SPA direciona ao login. Participante recebe 403. Outro organizador ou evento inexistente recebe 404 indistinguível. CSRF inválido devolve 403 sem mutação. Em um comando processado, a API devolve o resultado com a mensagem da decisão de domínio. A SPA atualiza o painel na mesma URL e exibe o resultado uma vez.
 
 | Ordem R10 | Primeira condição verdadeira | Texto visível |
 | --- | --- | --- |
@@ -35,11 +35,11 @@ GET `/organizer/events/{event_id}` retorna 200 HTML para o dono, com seis indica
 | 4 | Entrada já registrada | Ingresso já utilizado |
 | 5 | Confirmado e ainda sem entrada | Entrada liberada |
 
-Só a quinta decisão registra entrada. Cancelar publicado fecha as vendas, retira dos catálogos, impede a edição e a republicação (409 nas duas mutações de F02). Repetição do cancelamento conserva o estado e os totais; propõe-se retornar à mesma página com o estado atual. Evento cancelado apresenta zero vagas; o painel aceita leitura após cancelamento.
+Só a quinta decisão registra entrada. Cancelar publicado fecha as vendas, retira dos catálogos, impede a edição e a republicação (409 nas duas mutações de F02). Repetição do cancelamento conserva o estado e os totais; a SPA mantém o endereço e apresenta o estado atual. Evento cancelado apresenta zero vagas; o painel aceita leitura após cancelamento.
 
 ## 6. Modelo de dados
 
-Nenhuma migração própria. O evento guarda titular, capacidade, preço corrente e ciclo draft/published/cancelled. O ingresso preserva canal, preço pago em centavos, status e checked_in_at. F03 usa uma única transação para cancelar o evento, passar pending a cancelled e confirmed a refunded. Declined e estados terminais permanecem. Um callback só aplica resultado a pending em evento elegível. A marca histórica de entrada é preservada após estorno. A ordem evento→ingresso serializa a corrida de check-in, compra e cancelamento. Em erro, rollback conserva a situação anterior.
+Nenhuma migração própria. O evento guarda titular, capacidade, preço corrente e ciclo draft/published/cancelled. O ingresso preserva canal, preço pago em centavos, status e checked_in_at. F03 usa uma única transação para cancelar o evento, passar pending a cancelled e confirmed a refunded. Declined e estados terminais permanecem. O Backend só aplica o resultado enviado pelo Agente a pending em evento elegível. O cancelamento encerra o trabalho relacionado na mesma transação. A marca histórica de entrada é preservada após estorno. A ordem evento→ingresso serializa a corrida de check-in, compra e cancelamento. Em erro, rollback conserva a situação anterior.
 
 | Indicador | Cálculo na mesma leitura |
 | --- | --- |

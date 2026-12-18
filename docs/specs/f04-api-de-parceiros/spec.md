@@ -13,11 +13,11 @@ As três operações JSON permitem descobrir eventos, emitir um ingresso e consu
 
 ## 2. Impacto arquitetural
 
-Parceiro → autenticação de prefixo → validação e adaptação HTTP → catálogo F02 ou serviço F03 → PostgreSQL. Somente o serviço de compra reserva uma vaga. Uma resposta inválida do cliente não inicia transação de venda. O cabeçalho e o corpo são sensíveis: comparação segura da chave, projeções por lista de campos e registros limitados a operação, status e duração (F04-SEC01).
+Parceiro → autenticação de prefixo → validação e adaptação HTTP → catálogo F02 ou serviço F03 → PostgreSQL. Somente o serviço de compra reserva uma vaga. A API consulta o estado no Backend, que registra a reserva e aplica os resultados enviados de forma assíncrona pelo Agente de F03. Uma resposta inválida do cliente não inicia transação de venda. O cabeçalho e o corpo são sensíveis: comparação segura da chave, projeções por lista de campos e registros limitados a operação, status e duração (F04-SEC01).
 
 ## 3. Decisões técnicas
 
-Proposta para aprovação: adaptador FastAPI no monólito Python 3.13, com acesso a PostgreSQL 16 exclusivamente pelos serviços síncronos SQLAlchemy 2/psycopg 3 da base. A chave fictícia documentada pertence à API de parceiros. O catálogo usa a mesma seleção pública da vitrine e compõe as vagas com leitura consistente. O parceiro pode consultar ingresso de qualquer canal pelo ID autorizado pela chave de demonstração. O PRD não define idempotência de compra: cada POST aceito cria um ingresso. Não repetir automaticamente um POST de resultado incerto.
+Proposta para aprovação: adaptador no serviço de backend FastAPI em Python 3.13, acessível pelo proxy em `/api/partner/`, com acesso a PostgreSQL 16 exclusivamente pelos serviços síncronos SQLAlchemy 2/psycopg 3 da base. A chave fictícia documentada pertence à API de parceiros. O catálogo usa a mesma seleção pública da vitrine e compõe as vagas com leitura consistente. O parceiro pode consultar ingresso de qualquer canal pelo ID autorizado pela chave de demonstração. O PRD não define idempotência de compra: cada POST aceito cria um ingresso. Não repetir automaticamente um POST de resultado incerto.
 
 ## 4. Visão de componentes
 

@@ -9,32 +9,56 @@ prd_source: docs/prd/functional/F01-ambiente-e-identidade.md
 
 ## 1. Visão técnica
 
-A primeira subida deve deixar três identidades disponíveis e o cadastro aberto somente para participantes. Hoje `catraca/app.py` serve `/healthz`, o Compose inicia `web` e o perfil `checks` oferece gates. O PRD de F01 e os NFR01/NFR03 fundamentam os resultados da seção 7. Esta é uma proposta para revisão.
+O primeiro comando de subida deve deixar a vitrine, a API e as três identidades de demonstração disponíveis. A fundação separa frontend React, backend FastAPI e PostgreSQL em serviços Docker Compose. A vitrine, o cadastro, o login, a conta e a entrada da gestão são páginas do frontend. O backend mantém identidade, sessão e autorização. O PRD F01 e os NFR01/NFR03 definem a prova da seção 7.
 
 ## 2. Impacto arquitetural
 
-Fluxo de inicialização: `postgres saudável → bootstrap (Alembic, seed) concluído → web pronta`. O worker de pagamentos será acrescentado em F03, na mesma imagem Python. O navegador envia formulários ao domínio `identity`. O middleware resolve o cookie no servidor e entrega `Principal(user_id, role)` aos consumidores. Campos extras de privilégio recebem 422; formulários mutáveis exigem CSRF vinculado à sessão, inclusive a pré-sessão anônima para login/cadastro. Renovar a sessão após autenticar. O risco de reutilização de cookie exige revogação e expiração no servidor, ausência de identificadores nos diagnósticos e cookie Secure sob HTTPS.
+```mermaid
+flowchart LR
+    browser[Navegador] -->|Loopback / SPA| frontend[Frontend React em Nginx]
+    frontend -->|HTTP /api| backend[Backend FastAPI]
+    backend --> db[(PostgreSQL)]
+    db -->|Saúde TCP| bootstrap[Bootstrap]
+    bootstrap -->|Migrações e seed concluídas| backend
+    backend -->|Saúde| frontend
+```
+
+O Compose publica só o frontend em loopback. O Nginx serve a aplicação React e encaminha `/api` para o backend, preservando a mesma origem para o navegador. O backend abre as transações de identidade e consulta o papel pela sessão, nunca pelo formulário. O cookie guarda o identificador opaco com HttpOnly e SameSite=Lax. Em HTTPS o cookie usa Secure. O token CSRF vinculado à sessão protege operações mutáveis, inclusive cadastro e login com pré-sessão anônima. A interface guarda o token CSRF em memória. A autenticação rotaciona a sessão, e o logout revoga o identificador no servidor. A F03 acrescentará o Agente como serviço de simulação assíncrona de pagamentos. O Backend controla as transições de eventos e ingressos. O Agente usa somente a interface privada do Backend. A operação de F01 abrange frontend, backend, bootstrap e banco.
 
 ## 3. Decisões técnicas
 
-A fundação aprovada usa FastAPI e Python 3.13. Propõe-se organizar o monólito por domínio, renderizar HTML com Jinja2 e escape automático, e usar PostgreSQL 16, SQLAlchemy 2 síncrono, psycopg 3 e Alembic. A escolha das novas dependências é candidata a ADR. Rotas bloqueantes usam `def`. O armazenamento central permite revogar sessões após logout e preservar cadastros na nova subida. Proposta de validade absoluta da sessão: 8 horas. A rede local publica só a porta web em loopback. O comando de parada preserva o volume. `./project` e `/healthz` preservam os contratos do checkout. O manifesto não declara um toolkit de microsserviços; eventual adoção depende de origem e versão reproduzíveis, sem presumir pacote privado no clone público.
+- **Operação.** Docker e Compose orquestram as imagens. `make up`, `make down` e `make gates` delegam à mesma operação disponível em `./project`. Make é opcional na homologação. `make help`, `make config`, `make build`, `make ps` e `make logs` apoiam a operação. `make test` equivale aos gates. O nome do projeto Compose isola recursos e volumes. Perfis de navegador separados isolam a sessão quando duas instâncias usam o mesmo host.
+- **Inicialização.** O entrypoint POSIX do backend encaminha o modo `prod` ao Uvicorn, `initialize` à preparação do banco e `gates` às verificações. O comando final usa `exec` para receber sinais de parada. Só o serviço `bootstrap` executa as migrações Alembic e a seed depois da saúde TCP do PostgreSQL. Uma falha no bootstrap impede a subida do backend e, por consequência, do frontend. A parada preserva o volume.
+- **Frontend.** React 19, TypeScript, Vite e Tailwind CSS 4 usam tokens semânticos e componentes consistentes com o Synapse UI. A imagem de execução usa Nginx em porta interna 8080. A porta do navegador é 8000 por padrão no loopback e pode ser alterada por `CATRACA_PORT`. A SPA preserva navegação direta em `/login`, `/register`, `/account` e `/organizer`. Formulários têm rótulos, foco visível e mensagens de erro acessíveis. A interface delega autorização e persistência ao backend.
+- **Backend.** Python 3.13 e FastAPI em porta interna 8000, com SQLAlchemy 2 síncrono, psycopg 3 e Alembic em PostgreSQL 16. A sessão expira em 8 horas. O backend preserva a rota de saúde e o contrato OpenAPI. O serviço só recebe tráfego da rede interna definida no Compose.
 
 ## 4. Visão de componentes
 
-No pacote `catraca/identity/`, `routers/account.py` recebe formulários, `controllers/account.py` coordena cadastro, login, leitura e saída, `validators/account.py` verifica credenciais, contexto e papel, e `repositories/accounts.py` e `repositories/sessions.py` isolam transações ORM. `models/user.py` e `models/session.py` guardam entidades. `schemas/register.py` e `schemas/login.py` restringem campos; `serializers/account.py` devolve à view apenas identidade pública e papel. Middleware consulta sessões pelo digest; o navegador recebe só o identificador aleatório no cookie. `bootstrap.py` migra e semeia por chave natural em transação, fora do servidor. Em falha, a subida retorna erro, `web` não fica pronta e o operador pode repetir a subida. `catraca/app.py` compõe os routers. Preservar Swagger e `/openapi.json`.
+| Componente | Responsabilidade |
+| --- | --- |
+| Frontend em `frontend/` | Renderizar rotas e controles React com os tokens e padrões visuais definidos. Exibir recusas e encaminhar visitantes ao login ao receber 401. Consumir a API por caminho relativo. |
+| Proxy Nginx | Servir os arquivos da SPA e encaminhar `/api` para o backend, preservando cookies e códigos HTTP. |
+| `catraca/app.py` e `catraca/identity/routers/account.py` | Compor ASGI, saúde, OpenAPI e rotas JSON. Receber formulários codificados e publicar somente os campos previstos. |
+| `controllers/account.py`, `validators/account.py`, `schemas/` e `serializers/account.py` | Coordenar jornada, validar credenciais e CSRF, restringir dados aceitos e projetar apenas nome e papel. |
+| `models/` e `repositories/` | Guardar contas e sessões. Resolver token pelo digest. A unidade de trabalho assegura rotação e revogação na mesma transação quando aplicável. |
+| `catraca/bootstrap.py` | Aplicar migrações e seed idempotente no serviço de inicialização. O backend inicia após conclusão com sucesso. |
 
 ## 5. Contratos de interface
 
+O navegador acessa a porta publicada pelo frontend. A SPA renderiza HTML e usa a API na mesma origem. O backend responde JSON nas leituras, autenticação e falhas, e corpo vazio no logout bem-sucedido. As operações POST de identidade recebem `application/x-www-form-urlencoded`.
+
 | Superfície | Entrada e autorização | Resultado esperado |
 | --- | --- | --- |
-| `GET /register`, `GET /login` | Visitante, sem parâmetros | 200 HTML com formulário e token CSRF |
-| `POST /register` | Nome não vazio, e-mail válido, senha não vazia e CSRF. Campos extras proibidos | 303 para `/login`. Entrada inválida 422, e-mail em uso 409, CSRF inválido 403 |
-| `POST /login` | E-mail, senha e CSRF | 303 para `/account` com cookie de sessão renovado. Falha de credencial 401 genérica |
-| `GET /account` | Sessão válida | 200 HTML com nome e papel. Visitante recebe 303 `/login` |
-| `GET /organizer` | Papel organizer | 200 com entrada da gestão. Participante recebe 403, visitante 303 `/login` |
-| `POST /logout` | Sessão válida, CSRF correto | Revoga a sessão, expira cookie e responde 303 para `/`; POST protegido sem sessão recebe 401, CSRF inválido 403 |
+| `GET /`, `GET /register`, `GET /login`, `GET /account`, `GET /organizer` no frontend | Navegação direta na SPA | Exibe a página correspondente. Acesso protegido sem sessão leva a `/login`. Um participante recebe uma tela de recusa ao abrir a gestão. |
+| `GET /api/identity/session` | Sessão opcional | 200 com `{user: {name, role}}` ou `{user: null}`. |
+| `GET /api/identity/csrf` | Sessão opcional | 200 com `{csrf}`. Emite uma pré-sessão na ausência de sessão válida e reutiliza uma sessão válida. |
+| `POST /api/identity/register` | Nome não vazio, e-mail válido, senha não vazia e CSRF. Campos extras proibidos | 201 com mensagem de confirmação em `detail`. A interface leva ao login. Entrada inválida 422, e-mail em uso 409, CSRF inválido 403. |
+| `POST /api/identity/login` | E-mail, senha e CSRF | 200 com `{user: {name, role}}` e cookie renovado. A interface leva a `/account`. Credencial inválida 401 com mensagem genérica. |
+| `GET /api/identity/account` | Sessão válida | 200 com `{user: {name, role}, csrf}`. Sessão inválida ou ausente recebe 401. |
+| `GET /api/identity/organizer` | Sessão de organizador | 200 com `{user: {name, role}, csrf}`. Participante recebe 403. Sessão ausente ou inválida recebe 401. |
+| `POST /api/identity/logout` | Sessão válida e CSRF correto | 204, revoga a sessão e expira cookie. A interface retorna à vitrine. Falta de sessão recebe 401. CSRF inválido recebe 403. |
 
-`Principal(user_id, role)` fornece identificador imutável e papel lido do servidor. F02 consome ambos em X01; F03 usa `user_id` para compras privadas em X02; F05 confere acesso em X06. A chave parceira é fornecida por F04.
+Os erros de identidade usam `detail` sem repetir o segredo da requisição. `Principal(user_id, role)` fornece identificador imutável e papel lido do servidor. F02 consome ambos em X01. F03 usa `user_id` para compras privadas em X02. F05 confere acesso em X06. F04 fornece a chave de parceiro.
 
 ## 6. Modelo de dados
 
@@ -42,19 +66,19 @@ No pacote `catraca/identity/`, `routers/account.py` recebe formulários, `contro
 
 ## 7. Estratégia de testes
 
-Usar pytest com fixtures sintéticas, TestClient para HTTP e banco PostgreSQL isolado para testar restrições de integridade e revogação. Incluir colisão de e-mail concorrente, expiração, CSRF ausente e replay após saída. O ensaio externo parte do clone e observa o navegador e o processo Compose. Os itens referentes a pagamentos e API exigem os respectivos consumidores integrados; permanecem obrigatórios no fechamento.
+Usar pytest com fixtures sintéticas e PostgreSQL isolado para API, restrições de integridade e revogação. Combinar as verificações do frontend com navegador real para a vitrine, os formulários, a navegação direta e a recusa de acesso, e HTTP real pela origem publicada para o contrato JSON. Incluir colisão de e-mail concorrente, expiração, CSRF ausente e reutilização de cookie após saída. O ensaio externo parte de clone e volume limpos. Os itens referentes a pagamentos e API exigem os respectivos consumidores integrados; permanecem obrigatórios no fechamento.
 
 | Critério | Teste | Evidência esperada |
 | --- | --- | --- |
-| F01-AC01 | Partir de clone limpo sem volume prévio, executar `./project up` e autenticar A, B e P em três sessões de navegador isoladas conforme README | Vitrine responde e cada conta exibe sua identidade com os dois organizadores distintos e um participante |
-| F01-AC02 | Executar `./project gates`, `./project down`, inspecionar portas e containers do projeto, subir de novo e contar contas da seed por e-mail | Gates retornam zero com testes coletados, portas ficam livres e os três identificadores persistem uma vez cada |
-| F01-AC03 | Cadastrar pessoa sintética, autenticar, abrir sua conta, sair, reapresentar o cookie anterior e tentar abrir conta e gestão | Antes da saída a conta mostra a identidade correta. Depois ambas as páginas protegidas negam acesso |
-| F01-SEC01 | Cadastrar pelo formulário e repetir o envio incluindo `role=organizer`. Tentar abrir a área de organizadores com o participante válido | Campo extra é recusado com 422, nenhuma conta privilegiada é criada e a conta válida recebe 403 |
+| F01-AC01 | Partir de clone limpo sem volume prévio, executar `make up` ou `./project up` e autenticar A, B e P em três sessões de navegador isoladas conforme README | A SPA abre, a API responde na mesma origem e cada conta exibe sua identidade com dois organizadores distintos e um participante |
+| F01-AC02 | Executar `make gates` e `make down` ou os comandos equivalentes de `./project`, inspecionar portas e contêineres, subir de novo e contar contas da seed por e-mail | Gates de frontend e backend retornam zero com testes executados, a porta fica livre e os três identificadores persistem uma vez cada |
+| F01-AC03 | Cadastrar pessoa sintética, autenticar, abrir sua conta, sair, reapresentar o cookie anterior e tentar abrir conta e gestão | Antes da saída a conta mostra a identidade correta. Depois a API responde 401 e a interface encaminha ambas as páginas protegidas ao login |
+| F01-SEC01 | Cadastrar pelo formulário e repetir o envio incluindo `role=organizer`. Tentar abrir a área de organizadores com o participante válido | Campo extra é recusado com 422, nenhuma conta privilegiada é criada e a API responde 403 ao participante. A interface exibe a recusa sem dados de gestão |
 | F01-SEC02 | Tentar senha incorreta, cookie aleatório e cookie revogado. Inspecionar corpo de erro e logs procurando a senha e o valor de cookie usados, sem copiá-los | Nenhuma identidade autenticada. Zero correspondências nos diagnósticos e mensagens públicas |
-| NFR01-AC01 | Em clone com nome de projeto Compose exclusivo e volume vazio, executar somente `./project up` | Vitrine e três logins disponíveis sem comando de migração ou seed manual |
+| NFR01-AC01 | Em clone com nome de projeto Compose exclusivo e volume vazio, executar um comando de subida, inspecionar a sequência de inicialização e conferir portas publicadas | O bootstrap termina antes de backend e frontend. Só o frontend publica porta. Vitrine e três logins disponíveis sem migração ou seed manual |
 | NFR01-AC02 | Subir, cadastrar uma pessoa, parar, subir, comparar IDs e contagens das contas da seed e autenticar a pessoa cadastrada | A segunda execução conserva a conta criada e cada conta inicial tem uma única linha com o mesmo ID |
 | NFR01-AC03 | Antes de parar, registrar portas publicadas do projeto. Após `./project down`, sondá-las e filtrar `docker ps` pela etiqueta do projeto | Todas recusam conexão e a lista de containers ativos desse projeto fica vazia |
-| NFR01-AC04 | Em clone da revisão integrada de main executar `./project gates` e observar os comandos e a contagem do pytest | Lint, formato e testes coletados terminam com código zero |
+| NFR01-AC04 | Em clone da revisão integrada de main executar `make gates` ou `./project gates` e observar as etapas de frontend e backend | Build e verificações do frontend, lint, formato e testes automatizados do backend terminam com código zero |
 | NFR01-AC05 | Após integrar F03, iniciar com parâmetros padrão sem segredos externos, comprar na vitrine com final 0001 e recarregar Meus ingressos | Compra registra pendente e confirma em até cinco segundos pelo simulador local |
 | NFR03-AC01 | Conferir seed, amostras, README e configuração distribuída, incluindo a chave fictícia após F04 | Apenas as três identidades sintéticas e o material de demonstração explicitamente identificado aparecem |
 | NFR03-AC02 | Inspecionar o formulário de cadastro e, após F04, comprar com e-mail e cartão sintéticos e comparar chaves de resposta com o contrato da rota | Cadastro solicita nome, e-mail e senha. A resposta parceira de sucesso contém exclusivamente ticketId, code e status |
