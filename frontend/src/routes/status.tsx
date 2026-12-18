@@ -22,6 +22,7 @@ export function NotFound() {
 
 export function RouteError() {
   const error = useRouteError();
+  if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />;
   if (isRouteErrorResponse(error) && error.status === 403) {
     const detail = typeof error.data === "string" ? error.data : "Esta área exige uma conta de organizador.";
     return <Status title="Acesso restrito" detail={detail} to="/account" action="Ir à minha conta" />;
