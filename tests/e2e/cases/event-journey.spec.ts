@@ -34,6 +34,8 @@ async function selectEvent(page: Page, name: string, eventPath: string, seats: n
 
 async function createDraft(page: Page, name: string, seats = 2) {
   await page.goto("/organizer/events");
+  await page.getByRole("link", { name: "Novo evento", exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === "/organizer/events/new");
   await page.getByLabel("Nome do evento").fill(name);
   const start = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   await page.getByLabel("Início (UTC)").fill(start.toISOString().slice(0, 16));
@@ -102,6 +104,11 @@ test("organizador publica, participante compra, agente confirma, gestão registr
     await organizer.getByRole("button", { name: "Cancelar evento", exact: true }).click();
     await organizer.getByRole("button", { name: "Confirmar cancelamento" }).click();
     await expect(organizer.getByText("Cancelado", { exact: true })).toBeVisible();
+    await organizer.goto("/organizer/events");
+    const cancelledRow = organizer.getByRole("row").filter({ hasText: name });
+    await expect(cancelledRow.getByText("Cancelado", { exact: true })).toBeVisible();
+    await expect(cancelledRow.getByRole("link", { name: /Ver detalhes/i })).toBeVisible();
+    await expect(cancelledRow.getByRole("link", { name: /Editar/i })).toHaveCount(0);
     await participant.reload();
     await expect(ticket.getByText("Estado: Estornado")).toBeVisible();
     await participant.goto(eventPath);
@@ -282,5 +289,74 @@ test("autenticação rejeita destinos externos ou malformados e conserva acesso 
     await expect(signup).toHaveURL(url => url.pathname === "/account" && url.origin === origin);
   } finally {
     await signup.close();
+  }
+});
+
+test("gestão lista eventos com status e ações e separa o cadastro em uma página protegida", async ({ browser }) => {
+  if (!demoPassword) throw new Error("Configure CATRACA_E2E_DEMO_PASSWORD de demonstração.");
+  const organizer = await browser.newPage();
+  const otherOrganizer = await browser.newPage();
+  const visitor = await browser.newPage();
+  try {
+    const name = "QA Gestão " + randomUUID();
+    await login(organizer, "a@example.org", demoPassword);
+    const details = await createDraft(organizer, name, 2);
+    await organizer.goto("/organizer/events");
+    await expect(organizer.getByRole("heading", { name: "Meus eventos" })).toBeVisible();
+    await expect(organizer.getByRole("table")).toBeVisible();
+    for (const column of ["Evento", "Status", "Início (UTC)", "Local", "Lotação", "Preço", "Ações"]) {
+      await expect(organizer.getByRole("columnheader", { name: column, exact: true })).toBeVisible();
+    }
+    await expect(organizer.getByLabel("Nome do evento")).toHaveCount(0);
+    const row = organizer.getByRole("row").filter({ hasText: name });
+    await expect(row.getByText("Rascunho", { exact: true })).toBeVisible();
+    await expect(row.getByText("Ambiente de QA")).toBeVisible();
+    await expect(row.getByRole("cell", { name: "2", exact: true })).toBeVisible();
+    await expect(row.getByRole("cell", { name: /R\$\s*25,00/ })).toBeVisible();
+    await expect(row.locator("time")).toHaveAttribute("datetime", /T/);
+    await row.getByRole("link", { name: /Editar/i }).click();
+    await expect(organizer).toHaveURL(details + "#editar");
+    await expect(organizer.getByRole("heading", { name: "Editar evento" })).toBeFocused();
+    await organizer.getByLabel("Local", { exact: true }).fill("Auditório Principal");
+    await organizer.getByLabel("Lotação").fill("3");
+    await organizer.getByLabel("Preço (R$)").fill("30");
+    await organizer.getByRole("button", { name: "Salvar alterações" }).click();
+    await organizer.reload();
+    await expect(organizer.getByLabel("Local", { exact: true })).toHaveValue("Auditório Principal");
+    await expect(organizer.getByLabel("Lotação")).toHaveValue("3");
+    await organizer.getByRole("button", { name: "Publicar evento" }).click();
+    await expect(organizer.getByText("Publicado", { exact: true })).toBeVisible();
+    await organizer.goto("/organizer/events");
+    await expect(row.getByText("Publicado", { exact: true })).toBeVisible();
+    await expect(row.getByText("Auditório Principal")).toBeVisible();
+    await expect(row.getByRole("link", { name: /Editar/i })).toBeVisible();
+
+    const otherName = "QA Gestão B " + randomUUID();
+    await login(otherOrganizer, "b@example.org", demoPassword);
+    await createDraft(otherOrganizer, otherName);
+    await otherOrganizer.goto("/organizer/events");
+    await expect(otherOrganizer.getByRole("row").filter({ hasText: otherName })).toBeVisible();
+    await expect(otherOrganizer.getByRole("row").filter({ hasText: name })).toHaveCount(0);
+
+    await organizer.reload();
+    await expect(row).toBeVisible();
+    await expect(organizer.getByRole("row").filter({ hasText: otherName })).toHaveCount(0);
+
+    for (const path of ["/organizer/events", "/organizer/events/new"]) {
+      await visitor.goto(path);
+      await expect(visitor).toHaveURL(url => url.pathname === "/login");
+      await expect(visitor.getByRole("table")).toHaveCount(0);
+    }
+    await login(visitor, "p@example.org", demoPassword);
+    for (const path of ["/organizer/events", "/organizer/events/new"]) {
+      await visitor.goto(path);
+      await expect(visitor.getByRole("heading", { name: "Acesso restrito" })).toBeVisible();
+      await expect(visitor.getByLabel("Nome do evento")).toHaveCount(0);
+      await expect(visitor.getByRole("table")).toHaveCount(0);
+    }
+  } finally {
+    await organizer.close();
+    await otherOrganizer.close();
+    await visitor.close();
   }
 });
