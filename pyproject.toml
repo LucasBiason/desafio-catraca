@@ -1,7 +1,7 @@
 [project]
 name = "catraca"
 version = "0.1.0"
-description = "Eventos e ingressos no desafio Catraca da Full Cycle"
+description = "Gestão de eventos, venda de ingressos e controle de entrada"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
