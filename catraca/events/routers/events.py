@@ -7,6 +7,8 @@ from catraca.events.controllers import events as actions
 from catraca.events.schemas.event_form import EventForm
 from catraca.events.serializers.events import EventView
 from catraca.events.serializers.public_event import PublicEvent
+from catraca.organizer.router import router as operations_router
+from catraca.organizer.serializers.event_detail import EventDetail
 
 router = APIRouter(prefix="/api", tags=["Eventos"])
 MANAGE = "/organizer/events"
@@ -23,7 +25,7 @@ def create(request: Request, form: Annotated[EventForm, Form()]) -> EventView:
 
 
 @router.get(MANAGE + "/{event_id}")
-def detail(request: Request, event_id: UUID) -> EventView:
+def detail(request: Request, event_id: UUID) -> EventDetail:
     return actions.owned_detail(request, event_id)
 
 
@@ -44,3 +46,6 @@ def publish(
     request: Request, event_id: UUID, csrf: Annotated[str, Form()] = ""
 ) -> EventView:
     return actions.publish(request, event_id, csrf)
+
+
+router.include_router(operations_router)
