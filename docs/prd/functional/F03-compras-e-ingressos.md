@@ -6,7 +6,7 @@ Requisitos não funcionais relacionados: NFR02, NFR03
 
 ## Descrição
 
-A última vaga pode ser disputada por canais diferentes. A decisão de venda precisa ser observável antes de o pagamento terminar, sem ultrapassar a lotação. O Backend controla eventos, ingressos e vagas. O Agente simula pagamentos em um serviço separado e devolve o resultado ao Backend por um contrato interno.
+A última vaga pode ser disputada por canais diferentes. A decisão de venda precisa ser observável antes de o pagamento terminar, sem ultrapassar a lotação. A vitrine permite escolher o evento antes de autenticar. O participante conclui a compra no detalhe do evento após autenticar. O Backend controla eventos, ingressos e vagas. O Agente simula pagamentos em um serviço separado e devolve o resultado ao Backend por um contrato interno.
 
 ## Capacidades
 
@@ -33,6 +33,7 @@ A última vaga pode ser disputada por canais diferentes. A decisão de venda pre
 | F03-AC04 | Pagamento simulado (R06, R08) | Exigir 16 dígitos antes de criar ingresso. Finais 0001 e 0002 aprovam e recusam respectivamente em 2–5 s. Finais 0003 e 0004 aprovam e recusam em 30–40 s. Demais finais recusam em 2–5 s. Aprovação mantém ocupação e recusa libera uma vaga. | Cronometrar os cinco grupos e testar cartão inválido sem nova reserva. |
 | F03-AC05 | Histórico pessoal (R09) | Meus ingressos mostra evento, código único e estado de cada compra do participante. | Comparar duas contas e consultar ingressos antes e depois do pagamento. |
 | F03-AC06 | Cancelamento (R05, R11) | Em até 10 s, confirmado passa a estornado e pendente a cancelado. Retorno tardio preserva ambos. Disponibilidade zero. | Cancelar com uma aprovação lenta em curso e conferir de novo 45 s após a compra. |
+| F03-AC07 | Jornada de compra web pelo evento | O visitante escolhe uma oferta pública, entra ou cria uma conta e entra, retorna ao mesmo evento e compra como participante com vaga. A compra concluída abre Meus ingressos. Visitante e organizador não conseguem comprar. | Exercitar duas ofertas, login direto e cadastro seguido de login, verificar o evento do ingresso e confrontar tentativas de compra sem sessão ou com papel de organizador. |
 
 ## Segurança
 

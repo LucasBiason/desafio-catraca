@@ -13,7 +13,7 @@ O organizador cria um rascunho, revisa os campos e publica no mesmo endereço. V
 
 ## 2. Impacto arquitetural
 
-`Frontend React → API FastAPI → autorização por papel e titular → transação de evento → projeção do dono`. Na leitura pública, `list_published()` seleciona eventos publicados, inclusive esgotados. A API da vitrine devolve apenas a projeção pública. O servidor deriva o titular da sessão, ignora qualquer identidade sugerida e rejeita campos extras no formulário. Outra conta não obtém título, ID interno de usuário ou detalhes da gestão ao adivinhar a URL. O frontend renderiza nome e local como texto, com o escape padrão do React. Toda mutação web exige CSRF.
+`Frontend React → API FastAPI → autorização por papel e titular → transação de evento → projeção do dono`. Na leitura pública, `list_published()` seleciona eventos publicados, inclusive esgotados. A API da vitrine devolve apenas a projeção pública. Os links da vitrine identificam o detalhe de cada oferta. O visitante sem sessão é direcionado ao login com o destino validado de F01. O servidor deriva o titular da sessão, ignora qualquer identidade sugerida e rejeita campos extras no formulário. Outra conta não obtém título, ID interno de usuário ou detalhes da gestão ao adivinhar a URL. O frontend renderiza nome e local como texto, com o escape padrão do React. Toda mutação web exige CSRF.
 
 ## 3. Decisões técnicas
 
@@ -25,7 +25,7 @@ O backend Python/FastAPI expõe os dados do domínio. O frontend React mantém a
 
 ## 5. Contratos de interface
 
-A SPA usa `/`, `/organizer/events` e `/organizer/events/{event_id}` para vitrine, lista e detalhe de gestão. A API proposta fornece os dados e recebe as mutações pela mesma origem.
+A SPA usa `/`, `/events/:eventId`, `/organizer/events` e `/organizer/events/{event_id}` para vitrine, detalhe do evento, lista e detalhe de gestão. Um visitante que seleciona evento na vitrine ou abre o seu endereço é direcionado a `/login` com o parâmetro `next` de F01. O detalhe exige sessão e usa `GET /api/events`, filtrando pelo UUID recebido na rota. Assim, a seleção usa a mesma projeção já publicada no catálogo. Se o ID for inválido ou não corresponder a uma oferta disponível no catálogo, a SPA apresenta evento indisponível e oferece retorno à vitrine. Não há nova rota de backend nem acesso aos dados da gestão. A API existente fornece os dados e recebe as mutações pela mesma origem.
 
 | Operação da API | Entrada e acesso | Sucesso e recusas |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ Usar pytest com relógio fixo nos limites (agora e um instante depois), navegado
 | F02-AC01 | Criar e editar removendo individualmente nome, início, local, lotação e preço. Repetir com ontem, lotação zero ou 1,5 e preço zero. Salvar por fim um evento futuro com duas vagas a R$ 100 | Receber 422 nos casos inválidos, preservar todos os campos da última edição válida e obter um único evento válido a 10000 centavos |
 | F02-AC02 | Como dono, criar rascunho, conferir vitrine anônima e publicar. Na composição com F03–F05 repetir leitura nos dois catálogos e tentativa de compra em rascunho, publicado com vaga e cancelado | Apenas o publicado figura nas duas listagens e permite compra com vaga. O esgotado publicado continua listado sem permitir nova compra |
 | F02-AC03 | Criar dois eventos como A, copiar os dois links, publicar apenas o primeiro, sair e entrar como A e reabrir cada link | Os endereços são distintos e continuam apontando para os mesmos eventos e estados |
+| F02-AC04 | Publicar duas ofertas distintas. Abrir cada detalhe na vitrine com e sem sessão, recarregar e consultar IDs de rascunho, cancelado, inexistente e malformado | Visitante segue ao login com destino do evento escolhido. Autenticado abre e recarrega o mesmo evento, identificado pela projeção pública. IDs indisponíveis exibem mensagem sem dados privados nem controles de compra |
 | F02-SEC01 | Executar X01 com A e B da seed. A publica, B abre sua lista e o link de A, tenta editar e publicar com CSRF válido e lê a vitrine pública. Reabrir como A | B vê a oferta pública, mas o evento está ausente da lista de gestão. A API retorna 404 ao consultar ou alterar o evento como B. A SPA apresenta a mensagem genérica, e o dono confere os dados intactos |
 | NFR03-AC01 | Conferir seed, amostras, README e configuração distribuída, incluindo a chave fictícia após F04 | Apenas as três identidades sintéticas e o material de demonstração explicitamente identificado aparecem |
 | NFR03-AC02 | Inspecionar o formulário de cadastro e, após F04, comprar com e-mail e cartão sintéticos e comparar chaves de resposta com o contrato da rota | Cadastro solicita nome, e-mail e senha. A resposta parceira de sucesso contém exclusivamente ticketId, code e status |

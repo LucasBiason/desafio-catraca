@@ -34,6 +34,8 @@ Usar clone isolado da revisão, nome de projeto Compose exclusivo, Docker, READM
 
 - **E2E-F01-14** (P0D, cobre NFR03-AC04) — Revisar o conjunto de arquivos da revisão e amostras de evidência antes de divulgar → Somente resultados sanitizados, com identificadores fictícios e sem corpos, segredos ou registros brutos. Modo: verificação independente na revisão correspondente.
 
+- **E2E-F01-15** (P0D, cobre F01-SEC03) — Em navegador com sessões isoladas, cadastrar e autenticar partindo de `next=/events/{uuid}` válido. Verificar ausência de autenticação após cadastro e antes de login. Repetir com destino ausente, URL absoluta de origem fictícia, endereço iniciado por duas barras, separador alternativo ou codificado, travessia, parâmetros/fragmento no destino e UUID inválido. Executar também login comum e tentativa inválida → Apenas caminho de evento válido retorna ao evento após login. Os demais casos mantêm a origem local e abrem a conta depois de login válido. Nenhuma tentativa de login inválida inicia uma sessão. Modo: navegador real com catálogo e autenticação; verificar o destino após cada navegação.
+
 ## Cobertura
 
 Cada item relaciona um critério à ação de verificação e ao seu oráculo. Coletar apenas status HTTP, contagens, estados e capturas sanitizadas. Em X01 fornecer sessões A e B para que F02 prove isolamento na lista e URL. Em X02 fornecer conta nova à compra e confronto com outra conta. Em X06 fornecer visitante, participante e organizador para o ensaio de bloqueio da gestão em F05.

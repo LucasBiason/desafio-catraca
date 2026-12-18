@@ -28,6 +28,8 @@ Usar clone isolado da revisão, nome de projeto Compose exclusivo, Docker, READM
 
 - **E2E-F02-11** (P0D, cobre F02-AC03) — Em X07, guardar a URL, publicar, cancelar, reabri-la como dono e tentar editar, comprar e republicar → URL exibe o mesmo evento cancelado, edição e publicação recebem 409 e compra de parceiro recebe 404 event_not_available, sem nova vaga ocupada. Modo: após F03–F05, recarregar gestão e listagens.
 
+- **E2E-F02-12** (P0D, cobre F02-AC04) — Publicar duas ofertas distintas, manter outra em rascunho e selecionar cada oferta pela vitrine em sessões anônima e autenticada. Recarregar o detalhe autenticado, abrir UUID de rascunho, inexistente e inválido. Após F05, cancelar um publicado e abrir o endereço novamente → O visitante segue ao login com o caminho do mesmo evento, e o autenticado vê somente sua projeção pública correta e estável. Eventos fora do catálogo exibem indisponibilidade sem controles de compra. Modo: navegador real e inspeção de GET /api/events.
+
 ## Cobertura
 
 Cada item relaciona um critério à ação de verificação e ao seu oráculo. Coletar apenas status HTTP, contagens, estados e capturas sanitizadas. X01 é exercitado em E2E-F02-04. Na composição X03, tentar comprar rascunho, publicar, comprar e editar preço e lotação com vagas ocupadas. Verificar preço anterior preservado e redução abaixo da ocupação recusada. Em X04, comparar id, início e preço nas listagens web e parceira em rascunho, publicado e cancelado. Em X07, reabrir a URL anterior ao cancelamento, cancelar e tentar editar, vender e republicar. A URL permanece identificando o evento e nenhuma tentativa reabre a venda.

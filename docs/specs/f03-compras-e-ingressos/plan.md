@@ -34,9 +34,9 @@ F01 fornece principal e sessão. F02 fornece linha do evento, titular e validado
 
 - Tipo: comportamento
 - Depende de: SI01.1 e SI03.1.
-- Ações: Ligar compra web, validação antifalsificação e histórico à sessão. Restringir projeções web e projeções para o parceiro. Sanitizar validação e diagnósticos.
-- Testes: Cadastrar duas contas e comprar com e-mails coincidentes nos dois canais. Tentar acessar histórico alheio, inspecionar cadastro e varrer respostas, dados e diagnósticos com cartões de teste.
-- Critérios: F03-AC05, F03-SEC01, F03-SEC02, NFR03-AC01, NFR03-AC02, NFR03-AC03, NFR03-AC04.
+- Ações: Ligar compra web no detalhe de F02, validação antifalsificação e histórico à sessão. Após retorno do login, permitir o formulário somente ao participante com vagas. Encaminhar compra bem-sucedida aos ingressos. Restringir projeções web e projeções para o parceiro. Sanitizar validação e diagnósticos.
+- Testes: Cadastrar duas contas e comprar com e-mails coincidentes nos dois canais. Tentar acessar histórico alheio, inspecionar cadastro e varrer respostas, dados e diagnósticos com cartões de teste. Exercitar a jornada integral pelo evento para visitante e conta nova e conferir a ausência de compra direta para visitante ou organizador.
+- Critérios: F03-AC05, F03-AC07, F03-SEC01, F03-SEC02, NFR03-AC01, NFR03-AC02, NFR03-AC03, NFR03-AC04.
 
 ### SI05.1 — Operar o evento de forma atômica
 
