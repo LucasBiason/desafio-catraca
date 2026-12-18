@@ -43,6 +43,7 @@ export function Layout() {
           <nav aria-label="Navegação principal" className="site-nav flex flex-wrap items-center gap-1 md:gap-3">
             <NavLink className={navLink} to="/" end>Vitrine</NavLink>
             {user && <NavLink className={navLink} to="/account">Minha conta</NavLink>}
+            {user?.role === "participant" && <NavLink className={navLink} to="/me/tickets">Meus ingressos</NavLink>}
             {user?.role === "organizer" && <NavLink className={navLink} to="/organizer">Gestão</NavLink>}
           </nav>
           {!user && (
