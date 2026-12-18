@@ -6,7 +6,7 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { AccountPage, accountLoader, logoutAction } from "./routes/account";
 import { Auth, authAction } from "./routes/auth";
-import { EventDetail, EventsPage, eventAction, eventsLoader } from "./routes/events";
+import { EventDetail, EventsPage, NewEventPage, eventAction, eventsLoader } from "./routes/events";
 import { Layout, loadSession } from "./routes/layout";
 import { NotFound, RouteError } from "./routes/status";
 import { TicketsPage, ticketsLoader, purchaseAction } from "./routes/tickets";
@@ -27,6 +27,7 @@ const router = createBrowserRouter([
       { path: "account", element: <AccountPage />, loader: accountLoader("account"), ErrorBoundary: RouteError, handle: { title: "Minha conta" } },
       { path: "organizer", element: <AccountPage organizer />, loader: accountLoader("organizer"), ErrorBoundary: RouteError, handle: { title: "Gestão" } },
       { path: "organizer/events", Component: EventsPage, loader: eventsLoader, action: eventAction, ErrorBoundary: RouteError, handle: { title: "Meus eventos" } },
+      { path: "organizer/events/new", Component: NewEventPage, loader: accountLoader("organizer"), action: eventAction, ErrorBoundary: RouteError, handle: { title: "Novo evento" } },
       { path: "organizer/events/:eventId", Component: EventDetail, loader: eventsLoader, action: eventAction, ErrorBoundary: RouteError, handle: { title: "Evento" } },
       { path: "logout", action: logoutAction, Component: NotFound, handle: { title: "Página não encontrada" } },
       { path: "*", Component: NotFound, handle: { title: "Página não encontrada" } },

@@ -1,5 +1,7 @@
 import { Form, Link, redirect, useActionData, useLoaderData, useNavigation, type ActionFunctionArgs, type LoaderFunctionArgs } from "react-router";
-import { Button } from "../components/button";
+import { Plus } from "lucide-react";
+import { OrganizerEventsTable, statusLabels } from "../components/organizer-events-table";
+import { Button, ButtonLink } from "../components/button";
 import { FormField } from "../components/form-field";
 import { Notice, Panel } from "../components/panel";
 import { MetricsPanel, type EventMetrics } from "../components/metrics-panel";
@@ -8,10 +10,9 @@ import { CancelEventPanel } from "../components/cancel-event-panel";
 export type EventOffer = {
   id: string; name: string; starts_at: string; location: string; price_cents: number; available_seats: number;
 };
-type OwnedEvent = Omit<EventOffer, "available_seats"> & { capacity: number; status: "draft" | "published" | "cancelled" };
+export type OwnedEvent = Omit<EventOffer, "available_seats"> & { capacity: number; status: "draft" | "published" | "cancelled" };
 type EventDetailView = OwnedEvent & { metrics: EventMetrics };
 const manage = "/organizer/events";
-const statuses = { draft: "Rascunho", published: "Publicado", cancelled: "Cancelado" };
 
 export async function eventRead<T>(path: string, signal: AbortSignal): Promise<T> {
   const response = await fetch("/api" + path, { signal, cache: "no-store" });
@@ -62,6 +63,7 @@ export async function eventAction({ params, request }: ActionFunctionArgs): Prom
     const result: { message: string } = await response.json();
     return { intent, ...result };
   }
+  if (intent === "edit") return redirect(manage);
   const event: OwnedEvent = await response.json();
   return redirect(manage + "/" + event.id);
 }
@@ -84,14 +86,20 @@ function EventFields({ event }: { event?: OwnedEvent }) {
 
 export function EventsPage() {
   const events = useLoaderData<OwnedEvent[]>();
+  return <section>
+    <header className="flex flex-wrap items-center justify-between gap-3">
+      <h1 id="page-title" tabIndex={-1} className="text-3xl font-bold tracking-tight">Meus eventos</h1>
+      <ButtonLink to={manage + "/new"}><Plus size={18} aria-hidden="true" />Novo evento</ButtonLink>
+    </header>
+    <OrganizerEventsTable events={events} />
+  </section>;
+}
+
+export function NewEventPage() {
   return <section className="mx-auto max-w-3xl">
-    <h1 id="page-title" tabIndex={-1} className="text-3xl font-bold">Meus eventos</h1>
-    <Panel className="mt-6 p-5">
-      {events.length ? <ul className="grid gap-3">{events.map(event => <li key={event.id}>
-        <Link className="font-semibold underline" to={manage + "/" + event.id}>{event.name}</Link> · {statuses[event.status]}
-      </li>)}</ul> : <p>Nenhum evento cadastrado.</p>}
-    </Panel>
-    <Panel className="mt-6 p-5"><h2 className="mb-5 text-xl font-bold">Novo evento</h2><EventFields /></Panel>
+    <Link className="text-link" to={manage}>Meus eventos</Link>
+    <h1 id="page-title" tabIndex={-1} className="mt-4 text-3xl font-bold tracking-tight">Novo evento</h1>
+    <Panel className="mt-6 p-5 sm:p-7"><EventFields /></Panel>
   </section>;
 }
 
@@ -119,7 +127,7 @@ export function EventDetail() {
   return <section className="mx-auto max-w-3xl">
     <Link className="underline" to={manage}>Meus eventos</Link>
     <h1 id="page-title" tabIndex={-1} className="mt-4 break-words text-3xl font-bold">{event.name}</h1>
-    <p className="mt-2 text-muted-foreground">{statuses[event.status]}</p>
+    <p className="mt-2 text-muted-foreground">{statusLabels[event.status]}</p>
     {result?.intent === "cancel" && "message" in result &&
       <div className="mt-4"><Notice tone="success">{result.message}</Notice></div>}
     <MetricsPanel metrics={event.metrics} />
@@ -128,7 +136,7 @@ export function EventDetail() {
       {result?.intent === "publish" && "error" in result && <div className="mb-3"><Notice tone="error">{result.error}</Notice></div>}
       <Button type="submit" name="intent" value="publish" disabled={busy}>Publicar evento</Button>
     </Form>}
-    {event.status !== "cancelled" && <Panel className="mt-6 p-5"><h2 className="mb-5 text-xl font-bold">Editar evento</h2><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
+    {event.status !== "cancelled" && <Panel className="mt-6 p-5"><h2 id="editar" tabIndex={-1} className="mb-5 text-xl font-bold">Editar evento</h2><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
     {event.status === "published" &&
       <CancelEventPanel busy={busy} error={result?.intent === "cancel" && "error" in result ? result.error : undefined} />}
   </section>;

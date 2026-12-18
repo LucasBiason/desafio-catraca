@@ -19,7 +19,7 @@ const navLink = "nav-link inline-flex min-h-11 items-center rounded-md px-2.5 te
 
 export function Layout() {
   const { user, unavailable } = useLoaderData<typeof loadSession>();
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const next = pathname === "/login" || pathname === "/register" ? new URLSearchParams(search).get("next") : null;
   const route = useMatches().at(-1);
   const title = (route?.handle as { title?: string } | undefined)?.title;
@@ -29,9 +29,9 @@ export function Layout() {
   }, [title]);
 
   useEffect(() => {
-    const heading = document.getElementById("page-title");
+    const heading = (hash === "#editar" && document.getElementById("editar")) || document.getElementById("page-title");
     if (heading) heading.focus();
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <>
