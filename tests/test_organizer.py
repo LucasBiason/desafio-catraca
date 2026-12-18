@@ -183,3 +183,92 @@ def test_metrics_preserve_historical_prices_across_channels():
     assert owner.get(path).json()["metrics"] == metrics
     assert_decision(enter(owner, owner_csrf, event_id, third["code"]), ADMITTED, True)
     assert owner.get(path).json()["metrics"] == metrics | {"checkins": 1}
+
+
+def cancel(browser, token, event_id):
+    return browser.post(MANAGE + "/" + event_id + "/cancel", data={"csrf": token})
+
+
+def test_cancellation_preserves_states_and_checkin_precedence():
+    from catraca.sales.controllers.history import get_ticket
+
+    owner, owner_csrf = login("a@example.org")
+    other_owner, other_csrf = login("b@example.org")
+    participant, participant_csrf = login("p@example.org")
+    event_id, fields = create_event(owner, owner_csrf, 3)
+    path = MANAGE + "/" + event_id
+    confirmed = partner_purchase(event_id)
+    pending = partner_purchase(event_id, "3")
+    pay(confirmed, "approved")
+    assert_decision(
+        enter(owner, owner_csrf, event_id, confirmed["code"]), ADMITTED, True
+    )
+    before = owner.get(path).json()
+    for browser, csrf, status in [
+        (other_owner, other_csrf, 404),
+        (participant, participant_csrf, 403),
+        (TestClient(app), "", 401),
+        (owner, "", 403),
+        (owner, other_csrf, 403),
+    ]:
+        response = cancel(browser, csrf, event_id)
+        assert response.status_code == status
+        assert before["name"] not in response.text
+        assert owner.get(path).json() == before
+
+    for _ in range(2):
+        response = cancel(owner, owner_csrf, event_id)
+        assert response.status_code == 200
+        assert response.json() == {"message": "Evento cancelado"}
+
+    assert owner.get(path).json()["status"] == "cancelled"
+    assert owner.get(path).json()["metrics"] == dict(
+        confirmed=0,
+        pending=0,
+        checkins=0,
+        available_seats=0,
+        revenue_cents=0,
+        refunded=1,
+    )
+    assert event_id not in {event["id"] for event in owner.get("/api/events").json()}
+    assert owner.post(path + "/edit", data=fields).status_code == 409
+    assert owner.post(path + "/publish", data={"csrf": owner_csrf}).status_code == 409
+    purchase = participant.post(
+        f"/api/events/{event_id}/purchases",
+        data={"cardNumber": "0" * 15 + "1", "csrf": participant_csrf},
+    )
+    assert purchase.status_code == 404
+
+    pay(pending, "approved")
+    with Session(engine()) as db:
+        first = get_ticket(db, UUID(confirmed["ticketId"]))
+        late = get_ticket(db, UUID(pending["ticketId"]))
+    assert first["status"] == "refunded" and first["checkedIn"] is True
+    assert late["status"] == "cancelled" and late["checkedIn"] is False
+    assert_decision(enter(owner, owner_csrf, event_id, "ZZZZZZZZ"), INVALID)
+    other, _ = create_event(owner, owner_csrf)
+    foreign = partner_purchase(other)
+    assert_decision(enter(owner, owner_csrf, event_id, foreign["code"]), INVALID)
+    for receipt in (confirmed, pending):
+        assert_decision(
+            enter(owner, owner_csrf, event_id, receipt["code"]), "Evento cancelado"
+        )
+
+
+def test_draft_cannot_be_cancelled():
+    owner, token = login("a@example.org")
+    response = owner.post(
+        MANAGE,
+        data={
+            "name": "Rascunho " + str(uuid4()),
+            "starts_at": (datetime.now(UTC) + timedelta(days=35)).isoformat(),
+            "location": "Auditório",
+            "capacity": "1",
+            "price": "10.00",
+            "csrf": token,
+        },
+    )
+    assert response.status_code == 201
+    event_id = response.json()["id"]
+    assert cancel(owner, token, event_id).status_code == 409
+    assert owner.get(MANAGE + "/" + event_id).json()["status"] == "draft"
