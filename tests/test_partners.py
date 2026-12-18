@@ -189,3 +189,72 @@ def test_personal_ticket_lookup_uses_same_receipt():
     receipt = response.json()
     detail = TestClient(app, headers=KEY).get(BASE + "/tickets/" + receipt["ticketId"])
     assert detail.json() == receipt | {"eventId": event["id"], "checkedIn": False}
+
+
+@pytest.mark.parametrize("round_number", [1, 2])
+def test_independent_rounds_never_exceed_capacity(round_number):
+    from collections import Counter
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    event, owner, csrf = make_event(5)
+    eid = event["id"]
+    assert (
+        owner.post(MANAGE + "/" + eid + "/publish", data={"csrf": csrf}).status_code
+        == 200
+    )
+    start = Barrier(30)
+
+    def attempt(i):
+        with TestClient(app, headers=KEY) as client:
+            start.wait(timeout=15)
+            return client.post(
+                f"{BASE}/events/{eid}/purchases",
+                json={
+                    "buyerEmail": f"round{round_number}-{i}@example.org",
+                    "cardNumber": "0000000000000001",
+                },
+            )
+
+    with ThreadPoolExecutor(30) as pool:
+        results = list(pool.map(attempt, range(30)))
+    assert Counter(r.status_code for r in results) == {202: 5, 409: 25}
+    assert all(
+        r.json() == {"error": "sold_out"} for r in results if r.status_code == 409
+    )
+    assert len({r.json()["ticketId"] for r in results if r.status_code == 202}) == 5
+    catalog = TestClient(app, headers=KEY).get(BASE + "/events").json()
+    assert next(event for event in catalog if event["id"] == eid)["availableSeats"] == 0
+
+
+def test_public_and_partner_race_for_last_seat():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    event, owner, csrf = make_event(1)
+    eid = event["id"]
+    owner.post(MANAGE + "/" + eid + "/publish", data={"csrf": csrf}).raise_for_status()
+    person, token = login("p@example.org")
+    partner = TestClient(app, headers=KEY)
+    start = Barrier(2)
+
+    def send(channel):
+        start.wait(timeout=10)
+        if channel == "partner":
+            return partner.post(
+                f"{BASE}/events/{eid}/purchases",
+                json={"buyerEmail": "p@example.org", "cardNumber": "0000000000000001"},
+            )
+        return person.post(
+            f"/api/events/{eid}/purchases",
+            data={"csrf": token, "cardNumber": "0000000000000001"},
+        )
+
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(send, ["partner", "web"]))
+    assert sorted(response.status_code for response in results) == [202, 409]
+    for uri, field in [
+        (BASE + "/events", "availableSeats"),
+        ("/api/events", "available_seats"),
+    ]:
+        assert next(e for e in partner.get(uri).json() if e["id"] == eid)[field] == 0
