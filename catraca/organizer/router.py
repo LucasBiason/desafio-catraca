@@ -1,0 +1,19 @@
+from typing import Annotated
+from uuid import UUID
+
+from fastapi import APIRouter, Form, Request
+
+from catraca.organizer import controller
+from catraca.organizer.serializers.checkin_result import CheckInResult
+
+router = APIRouter(prefix="/organizer/events", tags=["Gestão"])
+
+
+@router.post("/{event_id}/check-in")
+def check_in(
+    request: Request,
+    event_id: UUID,
+    code: Annotated[str, Form()] = "",
+    csrf: Annotated[str, Form()] = "",
+) -> CheckInResult:
+    return controller.register_entry(request, event_id, code, csrf)
