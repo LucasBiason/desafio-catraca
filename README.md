@@ -63,3 +63,15 @@ O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed 
 | [branding/](branding/) | Identidade visual da Catraca. |
 
 O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os contratos de produto. O clone e os gates dependem somente dos arquivos públicos deste repositório e do Docker.
+
+### API de parceiros
+
+No ambiente de demonstração, envie o cabeçalho `X-Api-Key: catraca-parceiro-demo`. O backend também aceita a variável de ambiente `PARTNER_API_KEY` para configurar a chave. A autenticação vale para as três operações.
+
+| Operação | Resultado |
+| --- | --- |
+| `GET /api/partner/events` | Eventos publicados, preço em centavos e vagas disponíveis. |
+| `POST /api/partner/events/{eventId}/purchases` | Envie JSON com `buyerEmail` e `cardNumber` (string com 16 dígitos fictícios). O aceite retorna 202 com o ingresso pendente. |
+| `GET /api/partner/tickets/{ticketId}` | Consulte o estado do pagamento e o indicador histórico de check-in. |
+
+Para listar ofertas locais, execute `curl -H 'X-Api-Key: catraca-parceiro-demo' http://127.0.0.1:8000/api/partner/events`. Cada POST aceito cria um novo ingresso.
