@@ -320,7 +320,13 @@ test("gestão lista eventos com status e ações e separa o cadastro em uma pág
     await organizer.getByLabel("Local", { exact: true }).fill("Auditório Principal");
     await organizer.getByLabel("Lotação").fill("3");
     await organizer.getByLabel("Preço (R$)").fill("30");
+    const saveResponse = organizer.waitForResponse(response =>
+      new URL(response.url()).pathname === "/api" + new URL(details).pathname + "/edit" &&
+      response.request().method() === "POST"
+    );
     await organizer.getByRole("button", { name: "Salvar alterações" }).click();
+    expect((await saveResponse).ok()).toBe(true);
+    await expect(organizer).toHaveURL(details);
     await organizer.reload();
     await expect(organizer.getByLabel("Local", { exact: true })).toHaveValue("Auditório Principal");
     await expect(organizer.getByLabel("Lotação")).toHaveValue("3");
