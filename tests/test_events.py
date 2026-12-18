@@ -130,6 +130,7 @@ def test_publication_and_authorization_isolate_organizers():
     projection = {
         k: event[k] for k in ("id", "name", "starts_at", "location", "price_cents")
     }
+    projection["available_seats"] = 2
     assert projection in public.get("/api/events").json()
     assert projection in b.get("/api/events").json()
     assert a.get(path).json() == event | {"status": "published"}

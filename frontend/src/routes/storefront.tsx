@@ -29,6 +29,7 @@ export function Storefront() {
             <p className="mt-2">{event.location}</p>
             <time dateTime={event.starts_at}>{new Date(event.starts_at).toLocaleString("pt-BR", { timeZone: "UTC" })} UTC</time>
             <p className="mt-3 font-semibold">{(event.price_cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+          <p>{event.available_seats === 0 ? "Ingressos esgotados" : `Vagas disponíveis: ${event.available_seats}`}</p>
           </Panel></li>)}
         </ul> : <Panel className="mt-4 flex min-h-36 flex-col items-center justify-center gap-3 px-5 py-7 text-center">
           <span className="rounded-xl bg-muted p-3"><CalendarDays size={22} aria-hidden="true" /></span>

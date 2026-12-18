@@ -14,6 +14,7 @@ from catraca.events.validators.events import (
     require_editable,
     validated_fields,
 )
+from catraca.sales.repositories.availability import published_offers
 
 
 def owned_list(request: Request):
@@ -44,7 +45,15 @@ def save(request: Request, form: EventForm, event_id: UUID | None = None):
 def public_list():
     with Session(engine()) as db:
         return [
-            PublicEvent.model_validate(event) for event in Events(db).list_published()
+            PublicEvent(
+                id=event.id,
+                name=event.name,
+                starts_at=event.starts_at,
+                location=event.location,
+                price_cents=event.price_cents,
+                available_seats=seats,
+            )
+            for event, seats in published_offers(db)
         ]
 
 

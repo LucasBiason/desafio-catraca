@@ -25,8 +25,10 @@ def upgrade():
             "status in ('pending','confirmed','declined','cancelled','refunded')"
         ),
         sa.CheckConstraint(
-            "(channel='personal' and participant_id is not null and buyer_email is null) "
-            "or (channel='partner' and participant_id is null and buyer_email is not null)"
+            "(channel='personal' and participant_id is not null "
+            "and buyer_email is null) "
+            "or (channel='partner' and participant_id is null "
+            "and buyer_email is not null)"
         ),
     )
     op.create_index("ix_ticket_occupancy", "tickets", ["event_id", "status"])

@@ -4,7 +4,7 @@ import { FormField } from "../components/form-field";
 import { Notice, Panel } from "../components/panel";
 
 export type EventOffer = {
-  id: string; name: string; starts_at: string; location: string; price_cents: number;
+  id: string; name: string; starts_at: string; location: string; price_cents: number; available_seats: number;
 };
 type OwnedEvent = EventOffer & { capacity: number; status: "draft" | "published" | "cancelled" };
 const manage = "/organizer/events";
