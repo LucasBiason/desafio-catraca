@@ -13,3 +13,10 @@
 !src/**
 !tests/
 !tests/**
+**/.env*
+**/.vault/
+**/*.pem
+**/*.key
+**/node_modules/
+**/dist/
+**/test-results/

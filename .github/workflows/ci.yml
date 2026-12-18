@@ -20,6 +20,8 @@ jobs:
         run: ./project config
       - name: Gates dos três microsserviços
         run: ./project gates
+      - name: Jornadas E2E em navegador real
+        run: ./project e2e
       - name: Subida do ambiente
         run: ./project up
       - name: Desligamento do ambiente

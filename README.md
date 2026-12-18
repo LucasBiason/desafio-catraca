@@ -29,6 +29,7 @@ Use Git e Docker com Compose v2. Execute na raiz do repositório.
 ./project up
 ./project ps
 ./project gates
+./project e2e
 ./project down
 ```
 
@@ -44,15 +45,17 @@ O executável `./project` opera o Compose em `infra/compose.yaml`. Os gates veri
 
 Para trabalhar com duas instâncias ao mesmo tempo, use nomes Compose e portas distintos. Abra cada uma em um perfil de navegador separado para que os cookies de sessão do mesmo host não se sobreponham.
 
+As jornadas de QA executam com `./project e2e` em um cluster descartável, separado do ambiente de uso. O Playwright abre um Chromium real e percorre cadastro, publicação, compra, confirmação assíncrona, check-in, cancelamento, estorno e API de parceiros. Os testes de cada serviço continuam em seu diretório.
+
 ### Operação individual dos microsserviços
 
 Cada serviço tem seu Dockerfile, entrypoint, Compose, Makefile e testes no próprio diretório.
 
 | Serviço | Comandos | Endereço padrão |
 | --- | --- | --- |
-| Backend | `cd backend && make up` | `http://127.0.0.1:8000` |
-| Frontend | `cd frontend && make up` | `http://127.0.0.1:8081` |
-| Agente de pagamentos | `cd payment_agent && make up` | Sem porta de entrada |
+| Backend | `cd services/backend && make up` | `http://127.0.0.1:8000` |
+| Frontend | `cd services/frontend && make up` | `http://127.0.0.1:8081` |
+| Agente de pagamentos | `cd services/payment_agent && make up` | Sem porta de entrada |
 
 Execute `make gates`, `make ps`, `make logs` e `make down` no diretório do serviço correspondente. O Frontend usa a variável `BACKEND_ADDRESS` e o Agente usa `PAYMENT_JOBS_URL` para selecionar a API. A execução individual permite fornecer um backend acessível por meio dessas variáveis. Para uma jornada completa, use o cluster integrado, com redes privadas e apenas a porta do Frontend publicada.
 
@@ -93,9 +96,11 @@ O número integral é usado somente para classificar a simulação. Utilize dado
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Instruções de operação e fluxo de desenvolvimento. |
 | [project](project) · [infra/](infra/) | Comandos de homologação e composição do cluster completo. |
-| [backend/](backend/) | API FastAPI, migrações, domínio, testes e operação própria. |
-| [frontend/](frontend/) | Interface React, Nginx, testes e operação própria. |
-| [payment_agent/](payment_agent/) | Simulador assíncrono independente, testes e operação própria. |
+| [services/](services/) | Código e operação independente dos três microsserviços. |
+| [tests/e2e/](tests/e2e/) | Jornadas de QA em navegador real com Playwright. |
+| [services/backend/](services/backend/) | API FastAPI, migrações, domínio, testes e operação própria. |
+| [services/frontend/](services/frontend/) | Interface React, Nginx, testes e operação própria. |
+| [services/payment_agent/](services/payment_agent/) | Simulador assíncrono independente, testes e operação própria. |
 | [Arquitetura](docs/design/architecture.md) | Divisão de responsabilidades, redes e fluxos entre serviços. |
 | [CI](.github/workflows/ci.yml) | Gates e verificação de subida a cada PR ou atualização da `main`. |
 | [branding/](branding/) | Identidade visual da Catraca. |
@@ -104,7 +109,7 @@ O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os con
 
 ## Ondas e avaliações
 
-O [estado do projeto](project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature.
+O [estado do projeto](docs/project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature.
 
 | Onda | Feature | Artefatos | Avaliação | PR |
 | --- | --- | --- | --- | --- |

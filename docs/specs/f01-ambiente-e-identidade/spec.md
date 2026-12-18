@@ -36,12 +36,12 @@ O Compose publica só o frontend em loopback. O Nginx serve a aplicação React 
 
 | Componente | Responsabilidade |
 | --- | --- |
-| Frontend em `frontend/` | Renderizar rotas e controles React com os tokens e padrões visuais definidos. Exibir recusas e encaminhar visitantes ao login ao receber 401. Consumir a API por caminho relativo. |
+| Frontend em `services/frontend/` | Renderizar rotas e controles React com os tokens e padrões visuais definidos. Exibir recusas e encaminhar visitantes ao login ao receber 401. Consumir a API por caminho relativo. |
 | Proxy Nginx | Servir os arquivos da SPA e encaminhar `/api` para o backend, preservando cookies e códigos HTTP. |
-| `backend/catraca/app.py` e `backend/catraca/identity/routers/account.py` | Compor ASGI, saúde, OpenAPI e rotas JSON. Receber formulários codificados e publicar somente os campos previstos. |
+| `services/backend/catraca/app.py` e `services/backend/catraca/identity/routers/account.py` | Compor ASGI, saúde, OpenAPI e rotas JSON. Receber formulários codificados e publicar somente os campos previstos. |
 | `controllers/account.py`, `validators/account.py`, `schemas/` e `serializers/account.py` | Coordenar jornada, validar credenciais e CSRF, restringir dados aceitos e projetar apenas nome e papel. |
 | `models/` e `repositories/` | Guardar contas e sessões. Resolver token pelo digest. A unidade de trabalho assegura rotação e revogação na mesma transação quando aplicável. |
-| `backend/catraca/bootstrap.py` | Aplicar migrações e seed idempotente no serviço de inicialização. O backend inicia após conclusão com sucesso. |
+| `services/backend/catraca/bootstrap.py` | Aplicar migrações e seed idempotente no serviço de inicialização. O backend inicia após conclusão com sucesso. |
 
 ## 5. Contratos de interface
 

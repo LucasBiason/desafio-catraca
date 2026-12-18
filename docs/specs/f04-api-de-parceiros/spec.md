@@ -21,7 +21,7 @@ Proposta para aprovação: adaptador no serviço de backend FastAPI em Python 3.
 
 ## 4. Visão de componentes
 
-Em `backend/catraca/partners/`, `router.py` expõe as operações e adapta os resultados do domínio. `auth.py` protege as três rotas antes de leitura do corpo ou coerção de parâmetros. `schemas.py` valida e serializa por operação. IDs chegam como strings, e o adaptador converte ID desconhecido ou malformado em ausência do recurso. `list_published()` fornece os eventos; `availability` fornece a lotação disponível. `buy(event_id,buyer,card)` usa identidade de canal parceiro, sem associação por coincidência de e-mail. `get_ticket(id)` devolve uma projeção de F03. Falhas de domínio viram os erros estáveis da seção 5.
+Em `services/backend/catraca/partners/`, `router.py` expõe as operações e adapta os resultados do domínio. `auth.py` protege as três rotas antes de leitura do corpo ou coerção de parâmetros. `schemas.py` valida e serializa por operação. IDs chegam como strings, e o adaptador converte ID desconhecido ou malformado em ausência do recurso. `list_published()` fornece os eventos; `availability` fornece a lotação disponível. `buy(event_id,buyer,card)` usa identidade de canal parceiro, sem associação por coincidência de e-mail. `get_ticket(id)` devolve uma projeção de F03. Falhas de domínio viram os erros estáveis da seção 5.
 
 ## 5. Contratos de interface
 
@@ -41,7 +41,7 @@ F04 não cria tabelas nem migrações. O preço em centavos, a capacidade e o es
 
 ## 7. Estratégia de testes
 
-Em `backend/tests/`, combinar testes de contrato, transação com conexões independentes e jornadas de navegador. HTTP real na branch para as três rotas; navegador para a vitrine; serviços de F03 para preparar cancelamento e conferir métricas enquanto F05 está em paralelo. Preparar um clone isolado na revisão avaliada e subir com `./project up`. Usar contas, chave, cartões e eventos fictícios com início no mês seguinte. Usar um banco exclusivo por execução, criar eventos distintos por caso, anotar revisão, horários monotônicos e resultados sanitizados. Recarregar as páginas nas medições. Concluir com `./project gates`, `./project down`, inspeção das portas e containers e nova subida para conferir a seed. Para limpar, descartar apenas o ambiente de teste dedicado. A medição dos prazos usa o simulador padrão.
+Em `services/backend/tests/`, combinar testes de contrato, transação com conexões independentes e jornadas de navegador. HTTP real na branch para as três rotas; navegador para a vitrine; serviços de F03 para preparar cancelamento e conferir métricas enquanto F05 está em paralelo. Preparar um clone isolado na revisão avaliada e subir com `./project up`. Usar contas, chave, cartões e eventos fictícios com início no mês seguinte. Usar um banco exclusivo por execução, criar eventos distintos por caso, anotar revisão, horários monotônicos e resultados sanitizados. Recarregar as páginas nas medições. Concluir com `./project gates`, `./project down`, inspeção das portas e containers e nova subida para conferir a seed. Para limpar, descartar apenas o ambiente de teste dedicado. A medição dos prazos usa o simulador padrão.
 
 | Critério | Teste | Evidência esperada |
 | --- | --- | --- |

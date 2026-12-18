@@ -22,7 +22,8 @@ permissions:
     read:
       [
         "src/**",
-        "catraca/**",
+        "services/**",
+        "infra/**",
         "project",
         "tests/**",
         "docs/**",
@@ -40,7 +41,7 @@ permissions:
         "playwright.config.*",
       ]
     deny_read: [".vault/**", "**/.vault/**", ".env*", "**/.env*", "**/*.pem", "**/*.key", "**/id_rsa", "**/id_ed25519", "**/.netrc"]
-    write: ["docs/**", "src/**", "catraca/**", "app/**", "apps/**", "packages/**", "services/**", "frontend/**", "backend/**", "web/**", "lib/**", "internal/**", "tests/**", "test/**", "scripts/**", "config/**", "migrations/**", "db/**", "package.json", "pyproject.toml", "Makefile", "tsconfig.json", "vitest.config.*", "jest.config.*", "pytest.ini", "playwright.config.*", "compose*.yaml", "docker-compose*.yml", "Dockerfile", "requirements*.txt", "uv.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "Cargo.toml", "Cargo.lock", "go.mod", "go.sum"]
+    write: ["docs/**", "src/**", "infra/**", "project", "app/**", "apps/**", "packages/**", "services/**", "frontend/**", "backend/**", "web/**", "lib/**", "internal/**", "tests/**", "test/**", "scripts/**", "config/**", "migrations/**", "db/**", "package.json", "pyproject.toml", "Makefile", "tsconfig.json", "vitest.config.*", "jest.config.*", "pytest.ini", "playwright.config.*", "compose*.yaml", "docker-compose*.yml", "Dockerfile", "requirements*.txt", "uv.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "Cargo.toml", "Cargo.lock", "go.mod", "go.sum"]
     deny_write:
       [
         ".vault/**",
@@ -64,6 +65,7 @@ permissions:
         "git branch",
         "./project up",
         "./project gates",
+        "./project e2e",
         "./project down",
         "npm",
         "pnpm",
@@ -108,9 +110,9 @@ Skill que **executa uma fase ja planejada** a partir de `spec.md` + `plan.md`, c
 
 ## Execução na Catraca
 
-O código Python fica em `catraca/` e os testes em `tests/`. Leia o arquivo `project` para conferir o ponto de entrada. Use a configuração Docker e o lockfile do projeto para preparar as dependências.
+O código dos microsserviços, os testes de serviço, os lockfiles e os arquivos de operação ficam em `services/`. O Compose integrado fica em `infra/compose.yaml`; apenas as jornadas de QA entre serviços ficam em `tests/e2e/`. Leia o arquivo `project` para conferir o ponto de entrada. Use a configuração Docker e o lockfile do projeto para preparar as dependências.
 
-No fechamento, `./project gates` roda lint, formatação e testes. `./project up` constrói e sobe a imagem do produto. Execute o smoke e os cenários de runtime previstos no contrato contra esse ambiente. Finalize a verificação com `./project down`. Aplique os gates adicionais da spec aprovada conforme a stack e registre os resultados pelos mesmos critérios da skill.
+No fechamento, `./project gates` roda lint, formatação e testes dos serviços. `./project e2e` executa as jornadas Playwright em uma instância descartável. `./project up` constrói e sobe a imagem do produto. Execute o smoke e os cenários de runtime previstos no contrato contra esse ambiente. Finalize a verificação com `./project down`. Aplique os gates adicionais da spec aprovada conforme a stack e registre os resultados pelos mesmos critérios da skill.
 
 ## Persistência e checkpoints
 

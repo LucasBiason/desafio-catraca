@@ -66,7 +66,7 @@ A API mantém a autorização no servidor e vincula CSRF à sessão. O Frontend 
 
 ## 9. Operação
 
-O [executável de projeto](../../project) opera o [Compose do cluster](../../infra/compose.yaml). Use `./project up` para iniciar, `./project ps` e `./project logs` para inspecionar, `./project gates` para verificar e `./project down` para encerrar. Cada serviço possui Dockerfile, Compose, Makefile, entrypoint e testes locais. O [entrypoint do Backend](../../backend/entrypoint.sh) diferencia servidor, inicialização e verificações. Os entrypoints do [Frontend](../../frontend/entrypoint.sh) e do [Agente](../../payment_agent/entrypoint.sh) executam seus respectivos modos. Os diagnósticos de pagamentos devem permitir reconciliar identificador de trabalho, estado, tentativa e horário sem guardar número de cartão.
+O [executável de projeto](../../project) opera o [Compose do cluster](../../infra/compose.yaml). Use `./project up` para iniciar, `./project ps` e `./project logs` para inspecionar, `./project gates` para verificar e `./project down` para encerrar. Cada serviço em `services/` possui Dockerfile, Compose, Makefile, entrypoint e testes locais. O comando `./project e2e` executa as jornadas Playwright de `tests/e2e/` em um cluster descartável. O [entrypoint do Backend](../../services/backend/entrypoint.sh) diferencia servidor, inicialização e verificações. Os entrypoints do [Frontend](../../services/frontend/entrypoint.sh) e do [Agente](../../services/payment_agent/entrypoint.sh) executam seus respectivos modos. Os diagnósticos de pagamentos devem permitir reconciliar identificador de trabalho, estado, tentativa e horário sem guardar número de cartão.
 
 ## 10. Decisões e validação
 

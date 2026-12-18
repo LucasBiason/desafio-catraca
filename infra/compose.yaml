@@ -14,7 +14,7 @@ x-postgres: &postgres
 
 x-backend: &backend
   build:
-    context: ../backend
+    context: ../services/backend
     target: runtime
   environment:
     DATABASE_URL: postgresql+psycopg://catraca:demo-local@db/catraca
@@ -50,7 +50,7 @@ services:
 
   agent:
     build:
-      context: ../payment_agent
+      context: ../services/payment_agent
       target: runtime
     environment:
       PAYMENT_JOBS_URL: http://backend:8000/internal/payments/jobs
@@ -62,7 +62,7 @@ services:
 
   frontend:
     build:
-      context: ../frontend
+      context: ../services/frontend
       target: runtime
     environment:
       BACKEND_ADDRESS: backend:8000
@@ -88,7 +88,7 @@ services:
   gates:
     profiles: [checks]
     build:
-      context: ../backend
+      context: ../services/backend
       target: checks
     networks: [checks]
     environment:
@@ -100,16 +100,30 @@ services:
   frontend-gates:
     profiles: [checks]
     build:
-      context: ../frontend
+      context: ../services/frontend
       target: checks
     networks: [checks]
 
   agent-gates:
     profiles: [checks]
     build:
-      context: ../payment_agent
+      context: ../services/payment_agent
       target: checks
     networks: [checks]
+
+  qa-e2e:
+    profiles: [qa]
+    build:
+      context: ../tests/e2e
+    networks: [edge]
+    shm_size: 256mb
+    environment:
+      CATRACA_E2E_URL: http://frontend:8080
+      CATRACA_E2E_DEMO_PASSWORD: Catraca-Demo-Local!
+      CATRACA_E2E_PARTNER_KEY: catraca-parceiro-demo
+    depends_on:
+      frontend:
+        condition: service_healthy
 
 networks:
   payments:
