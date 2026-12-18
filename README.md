@@ -22,27 +22,42 @@ Consulte a [arquitetura completa](docs/design/architecture.md) e as [especifica�
 
 ## Como rodar
 
-Use Git, Docker com Compose v2 e Make. Execute na raiz do repositório.
+Use Git e Docker com Compose v2. Execute na raiz do repositório.
 
 ```sh
-make config
-make up
-make ps
-make gates
-make down
+./project config
+./project up
+./project ps
+./project gates
+./project e2e
+./project down
 ```
 
 O endereço local padrão é `http://127.0.0.1:8000/`. Para escolher outro projeto e porta, use o mesmo prefixo em toda a sessão.
 
 ```sh
 export COMPOSE_PROJECT_NAME=catraca-validacao CATRACA_PORT=18082
-make up
-make logs SERVICE=backend
+./project up
+./project logs backend
 ```
 
-Em máquinas sem Make, os mesmos comandos estão disponíveis em `./project`. O ambiente de produto sobe com `./project up`, os gates rodam com `./project gates` e a parada usa `./project down`. Node e Python são executados no Docker.
+O executável `./project` opera o Compose em `infra/compose.yaml`. Os gates verificam os três microsserviços, com banco temporário exclusivo para os testes do Backend. Node e Python são executados no Docker.
 
 Para trabalhar com duas instâncias ao mesmo tempo, use nomes Compose e portas distintos. Abra cada uma em um perfil de navegador separado para que os cookies de sessão do mesmo host não se sobreponham.
+
+As jornadas de QA executam com `./project e2e` em um cluster descartável, separado do ambiente de uso. O Playwright abre um Chromium real e percorre cadastro, retorno ao evento após autenticação, publicação, compra, confirmação assíncrona, check-in, cancelamento, estorno, disputa da última vaga e API de parceiros. Os testes de cada serviço continuam em seu diretório.
+
+### Operação individual dos microsserviços
+
+Cada serviço tem seu Dockerfile, entrypoint, Compose, Makefile e testes no próprio diretório.
+
+| Serviço | Comandos | Endereço padrão |
+| --- | --- | --- |
+| Backend | `cd services/backend && make up` | `http://127.0.0.1:8000` |
+| Frontend | `cd services/frontend && make up` | `http://127.0.0.1:8081` |
+| Agente de pagamentos | `cd services/payment_agent && make up` | Sem porta de entrada |
+
+Execute `make gates`, `make ps`, `make logs` e `make down` no diretório do serviço correspondente. O Frontend usa a variável `BACKEND_ADDRESS` e o Agente usa `PAYMENT_JOBS_URL` para selecionar a API. A execução individual permite fornecer um backend acessível por meio dessas variáveis. No Linux, para conectar serviços de projetos Compose independentes, configure o `BACKEND_BIND_ADDRESS` do Backend para um endereço da rede local do Docker acessível aos outros containers. O padrão do Backend conserva o bind em loopback. Para uma jornada completa, use o cluster integrado, com redes privadas e apenas a porta do Frontend publicada.
 
 ### Contas de demonstração
 
@@ -54,12 +69,12 @@ Abra a vitrine em `http://127.0.0.1:8000/` e selecione **Entrar**. Estas três c
 | Organização B | b@example.org | Organizador |
 | Participante P | p@example.org | Participante |
 
-O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed no serviço `bootstrap`. Após sua conclusão, sobe o backend e espera o healthcheck antes de iniciar o agente e publicar o frontend em loopback. Backend, agente e banco são acessados pelas redes internas do Compose. O agente acessa somente a API privada de pagamentos. `make down` encerra os serviços e conserva o volume de dados. Os gates usam um PostgreSQL temporário separado. As credenciais do Compose são de laboratório.
+O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed no serviço `bootstrap`. Após sua conclusão, sobe o backend e espera o healthcheck antes de iniciar o agente e publicar o frontend em loopback. Backend, agente e banco são acessados pelas redes internas do Compose. O agente acessa somente a API privada de pagamentos. `./project down` encerra os serviços e conserva o volume de dados. Os gates usam um PostgreSQL temporário separado. As credenciais do Compose são de laboratório.
 
 ### Jornada de demonstração
 
-1. Entre com a conta A, abra a gestão, crie um evento com início futuro, informe local, lotação e preço, e publique.
-2. Entre com uma conta de participante em outro perfil de navegador. Acesse a vitrine, compre uma vaga e acompanhe a situação em Meus ingressos.
+1. Entre com a conta A e abra **Gestão → Meus eventos**. Selecione **Novo evento** para abrir o formulário, informe início futuro, local, lotação e preço, e crie o rascunho. A tabela apresenta os eventos da organização, com seus status e ações. Selecione **Editar** na linha do evento para alterar os dados. Após salvar, a lista é reaberta com os valores atualizados. Abra o detalhe para publicar.
+2. Em outro perfil de navegador, abra a vitrine como visitante e selecione o evento. Entre com uma conta de participante ou faça o cadastro seguido de login. Você retorna ao detalhe do mesmo evento, pode comprar uma vaga e acompanhar a situação em Meus ingressos.
 3. Volte à conta A e recarregue a gestão. Confira os indicadores e registre a entrada pelo código do ingresso confirmado.
 4. Cancele o evento para observar o encerramento das vendas e os estornos.
 
@@ -80,11 +95,12 @@ O número integral é usado somente para classificar a simulação. Utilize dado
 | Caminho | Conteúdo |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Instruções de operação e fluxo de desenvolvimento. |
-| [Makefile](Makefile) · [project](project) | Os mesmos comandos de desenvolvimento e homologação. |
-| [compose.yaml](compose.yaml) · [entrypoint.sh](entrypoint.sh) | Ciclo de vida dos serviços, preparação do banco e gates. |
-| [frontend/](frontend/) | Interface React e configuração do servidor web. |
-| [catraca/](catraca/) · [payment_agent/](payment_agent/) | Backend de domínio e simulador assíncrono independente. |
-| [tests/](tests/) | Testes de identidade, eventos, vendas e gestão. |
+| [project](project) · [infra/](infra/) | Comandos de homologação e composição do cluster completo. |
+| [services/](services/) | Código e operação independente dos três microsserviços. |
+| [tests/e2e/](tests/e2e/) | Jornadas de QA em navegador real com Playwright. |
+| [services/backend/](services/backend/) | API FastAPI, migrações, domínio, testes e operação própria. |
+| [services/frontend/](services/frontend/) | Interface React, Nginx, testes e operação própria. |
+| [services/payment_agent/](services/payment_agent/) | Simulador assíncrono independente, testes e operação própria. |
 | [Arquitetura](docs/design/architecture.md) | Divisão de responsabilidades, redes e fluxos entre serviços. |
 | [CI](.github/workflows/ci.yml) | Gates e verificação de subida a cada PR ou atualização da `main`. |
 | [branding/](branding/) | Identidade visual da Catraca. |
@@ -93,9 +109,9 @@ O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os con
 
 ## Ondas e avaliações
 
-O [estado do projeto](project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature.
+O [estado do projeto](docs/project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature. As referências de arquivos no estado são relativas à raiz do repositório.
 
-| Onda | Feature | Artefatos | Avaliação | PR |
+| Onda | Feature | Artefatos | Avaliação integrada de 17/12 | PR |
 | --- | --- | --- | --- | --- |
 | 1 | F01 · Ambiente e identidade | [Spec](docs/specs/f01-ambiente-e-identidade/spec.md) · [Plano](docs/specs/f01-ambiente-e-identidade/plan.md) · [Contrato](docs/specs/f01-ambiente-e-identidade/contract.md) | [13/14 itens](docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md) | [#1](https://github.com/LucasBiason/desafio-catraca/pull/1) |
 | 2 | F02 · Eventos e catálogo | [Spec](docs/specs/f02-eventos-e-catalogo/spec.md) · [Plano](docs/specs/f02-eventos-e-catalogo/plan.md) · [Contrato](docs/specs/f02-eventos-e-catalogo/contract.md) | [11/11 itens](docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md) | [#2](https://github.com/LucasBiason/desafio-catraca/pull/2) |
@@ -107,7 +123,7 @@ Na onda 4, F04 e F05 partem da mesma revisão da F03. Os commits de F04 ocorrera
 
 A avaliação foi executada por um agente independente, em worktrees e instâncias Docker isoladas, com dados sintéticos. Os relatórios de 17/12/2026 preservam três registros por feature: a avaliação da branch, a integrada inicial e a integrada complementada. Cada novo ciclo acrescenta um relatório e atualiza o estado; os relatórios anteriores conservam seu conteúdo.
 
-Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. O aceite humano de todas as features, os merges e a homologação em clone limpo permanecem pendentes.
+Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. A reavaliação independente de 18/12 na revisão intermediária `dd19ea4` foi registrada em cinco relatórios adicionais, com os itens executados e os pendentes identificados individualmente no estado. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. Na reorganização `40803e8` de 18/12, uma nova avaliação independente em checkout limpo confirmou 42 testes de Backend, cinco de Frontend, três do Agente, build, lint e duas jornadas Playwright. A correção da jornada de compra na revisão `6d9a696` acrescentou três itens ao contrato (74 no total) e passou nos três novos itens após avaliação independente, com quatro cenários Playwright. Os relatórios correspondentes preservam as revisões anteriores. Na revisão `0573df7`, a [avaliação da gestão de eventos](docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-0573df7-listagem.md) aprovou o novo item E2E-F02-13 (75 itens no contrato), com cinco cenários Playwright, cinco verificações suplementares e os gates dos três serviços aprovados. A revisão `e9012d1` aprovou novamente E2E-F02-13 para o [retorno automático após edição](docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-e9012d1-retorno-edicao.md), com cinco cenários Playwright e três verificações suplementares. O aceite humano da F01 está registrado. As demais homologações, os merges e a avaliação da matriz completa em clone limpo de main permanecem pendentes.
 
 ### API de parceiros
 

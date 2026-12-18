@@ -4,12 +4,13 @@ A Catraca gerencia eventos, ingressos e controle de entrada. O [PRD](docs/prd/in
 
 ## Comandos do projeto
 
-- `make up` prepara o banco e sobe backend e frontend no Compose.
-- `make gates` roda as verificações de Python e React no Docker.
-- `make down` encerra os serviços e preserva o volume local.
-- Use `make config`, `make ps` e `make logs SERVICE=backend` para inspecionar o ambiente.
+- `./project up` prepara o banco e sobe o cluster descrito em `infra/compose.yaml`.
+- `./project gates` roda as verificações do Backend, Frontend e Agente em Docker.
+- `./project e2e` roda as jornadas de QA Playwright em um ambiente descartável, com volume próprio.
+- `./project down` encerra os serviços e preserva o volume local.
+- Use `./project config`, `./project ps` e `./project logs backend` para inspecionar o ambiente.
 
-`./project` executa as mesmas operações em máquinas sem Make. O backend Python/FastAPI fica em `catraca/` e o frontend React/TypeScript em `frontend/`. O backend controla sessão, autorização e persistência. A interface segue os tokens e padrões de interação do Synapse UI e consome a API pela mesma origem.
+O backend Python/FastAPI fica em `services/backend/catraca/`, o frontend React/TypeScript em `services/frontend/` e o simulador em `services/payment_agent/`. O diretório `services/` reúne os microsserviços. Cada serviço tem Dockerfile, entrypoint, Compose, Makefile, dependências e testes próprios. Os testes de integração ponta a ponta entre serviços ficam exclusivamente em `tests/e2e/`. Execute `make up` ou `make gates` dentro do serviço para a operação independente. O backend controla sessão, autorização e persistência. A interface segue os tokens e padrões de interação do Synapse UI e consome a API pela mesma origem.
 
 ## Fluxo SDD
 
@@ -23,6 +24,6 @@ PRD e especificações são produzidos por um agente em sessão separada da coor
 
 ## Mapa dos artefatos
 
-O [README](README.md) descreve o ambiente e o estado do projeto. O PRD está em `docs/prd/`. As especificações e decisões de arquitetura entram em `docs/specs/` e `docs/design/`. As skills e diretrizes ficam em `.harness/`. As entradas de cada cliente em `.agents/`, `.claude/` e `.gemini/` apontam para as mesmas skills.
+O [README](README.md) descreve o ambiente. O [estado do projeto](docs/project-state.json) aponta para as avaliações por revisão. O PRD está em `docs/prd/`. As especificações e decisões de arquitetura entram em `docs/specs/` e `docs/design/`. As skills e diretrizes ficam em `.harness/`. As entradas de cada cliente em `.agents/`, `.claude/` e `.gemini/` apontam para as mesmas skills.
 
 Use dados fictícios. Mantenha credenciais, logs brutos e materiais internos fora do repositório público. Defina o destino dos relatórios de homologação e do estado por feature antes da primeira avaliação formal.

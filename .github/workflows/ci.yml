@@ -17,11 +17,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Validar configuração do Compose
-        run: make config
-      - name: Gates do backend e do frontend
-        run: make gates
+        run: ./project config
+      - name: Gates dos três microsserviços
+        run: ./project gates
+      - name: Jornadas E2E em navegador real
+        run: ./project e2e
       - name: Subida do ambiente
-        run: make up
+        run: ./project up
       - name: Desligamento do ambiente
         if: always()
-        run: make down
+        run: ./project down

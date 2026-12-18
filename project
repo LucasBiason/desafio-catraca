@@ -2,9 +2,10 @@
 set -eu
 
 cd "$(dirname "$0")"
+export COMPOSE_FILE="${COMPOSE_FILE:-$PWD/infra/compose.yaml}"
 
 case "${1:-}" in
-    config) exec docker compose --profile checks config --quiet ;;
+    config) exec docker compose --profile checks --profile qa config --quiet ;;
     build) exec docker compose --profile checks build ;;
     up) exec docker compose up --detach --build --wait ;;
     down) exec docker compose --profile checks down --remove-orphans ;;
@@ -13,12 +14,33 @@ case "${1:-}" in
         shift
         exec docker compose --profile checks logs --follow "$@"
         ;;
-    gates)
+    gates|test)
         docker compose run --rm --build gates
-        exec docker compose run --rm --build frontend-gates
+        docker compose run --rm --build frontend-gates
+        exec docker compose run --rm --build agent-gates
         ;;
+    e2e)
+        # Cada execução usa um banco, redes e porta próprios para dados de QA.
+        export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-catraca}-e2e-$$"
+        export CATRACA_PORT=0
+        cleanup() {
+            status=$?
+            trap - 0
+            docker compose --profile qa --profile checks down --volumes --remove-orphans || {
+                if [ "$status" -eq 0 ]; then status=1; fi
+            }
+            exit "$status"
+        }
+        trap cleanup 0
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        docker compose up --detach --build --wait
+        docker compose --profile qa run --no-deps --rm --build qa-e2e
+        ;;
+    help|-h|--help)
+        printf "%s\n" "Uso: ./project {config|build|up|down|ps|logs|gates|test|e2e}" ;;
     *)
-        printf '%s\n' 'Uso: ./project {config|build|up|down|ps|logs|gates}' >&2
+        printf '%s\n' 'Uso: ./project {config|build|up|down|ps|logs|gates|test|e2e}' >&2
         exit 2
         ;;
 esac

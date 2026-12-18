@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "project": "Catraca",
+  "updated_on": "2026-12-18",
+  "status": "para_revisao",
+  "evaluation": {
+    "date": "2026-12-17",
+    "revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+    "branch": "codex/catraca-validacao-integrada",
+    "automated_status": "pending",
+    "matrix": {
+      "passed": 69,
+      "blocked": 2,
+      "total": 71
+    },
+    "criterion_test_associations": {
+      "passed": 71,
+      "total": 73
+    },
+    "supplemental_blocked": [
+      "X09-MAIN"
+    ],
+    "human_acceptance": "human-pending"
+  },
+  "features": [
+    {
+      "id": "F01",
+      "title": "Ambiente e identidade",
+      "wave": 1,
+      "dependencies": [],
+      "status": "para_revisao",
+      "human_acceptance": "human-pass",
+      "pull_request": 1,
+      "branch": "codex/catraca-f01",
+      "feature_revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
+      "evaluation_revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 1,
+        "partial": 0,
+        "pending": 14,
+        "total": 15
+      },
+      "blocked_items": [
+        "E2E-F01-09"
+      ],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-18-6d9a696-jornada-compra.md",
+      "branch_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-3d0215f-branch.md",
+      "initial_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 13,
+        "blocked": 1,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_focal_jornada",
+      "previous_evaluation": {
+        "revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+        "report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-18-dd19ea4-reorganizacao.md",
+        "matrix": {
+          "passed": 13,
+          "partial": 0,
+          "pending": 1,
+          "total": 14
+        },
+        "scope": "reavaliacao_intermediaria"
+      },
+      "newly_approved_items": [
+        "E2E-F01-15"
+      ],
+      "human_validation": {
+        "date": "2026-12-18",
+        "revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
+        "pull_request": 1,
+        "result": "passed",
+        "scope": "Homologação humana da onda 1",
+        "manual_checks": [
+          "Vitrine pública e redirecionamento da gestão anônima ao login.",
+          "Autenticação e acesso à gestão da organização A.",
+          "Autenticação e identidade independente da organização B.",
+          "Autenticação do participante e bloqueio da gestão.",
+          "Cadastro de participante, redirecionamento e login da conta criada.",
+          "Recusa de senha incorreta e proteção da página de conta.",
+          "Persistência da sessão durante recarga e encerramento pelo logout."
+        ],
+        "additional_validation": {
+          "runtime_revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
+          "pull_request": 8,
+          "result": "passed",
+          "observation": "Retorno ao mesmo evento após autenticar a partir da vitrine, confirmado pelo usuário."
+        },
+        "integration_status": "pending"
+      }
+    },
+    {
+      "id": "F02",
+      "title": "Eventos e catálogo",
+      "wave": 2,
+      "dependencies": [
+        "F01"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 2,
+      "branch": "codex/catraca-f02",
+      "feature_revision": "aaf476beedefc734b0417fc672479c5493f88d07",
+      "evaluation_revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 1,
+        "partial": 0,
+        "pending": 12,
+        "total": 13
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-e9012d1-retorno-edicao.md",
+      "branch_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-aaf476b-branch.md",
+      "initial_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 11,
+        "blocked": 0,
+        "total": 11
+      },
+      "evaluation_scope": "reavaliacao_focal_retorno_edicao",
+      "previous_evaluation": {
+        "revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
+        "report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-0573df7-listagem.md",
+        "matrix": {
+          "passed": 1,
+          "partial": 0,
+          "pending": 12,
+          "total": 13
+        },
+        "scope": "reavaliacao_focal_listagem"
+      },
+      "newly_approved_items": [
+        "E2E-F02-13"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Compras e ingressos",
+      "wave": 3,
+      "dependencies": [
+        "F01",
+        "F02"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 3,
+      "branch": "codex/catraca-f03",
+      "feature_revision": "14f35e9f7d167f1a99ecc0b9556b47aff23f3b26",
+      "evaluation_revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 1,
+        "partial": 0,
+        "pending": 18,
+        "total": 19
+      },
+      "blocked_items": [
+        "E2E-RAJADAS-01"
+      ],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-18-6d9a696-jornada-compra.md",
+      "branch_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-14f35e9-branch.md",
+      "initial_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 17,
+        "blocked": 1,
+        "total": 18
+      },
+      "evaluation_scope": "reavaliacao_focal_jornada",
+      "previous_evaluation": {
+        "revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+        "report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-18-dd19ea4-reorganizacao.md",
+        "matrix": {
+          "passed": 8,
+          "partial": 5,
+          "pending": 5,
+          "total": 18
+        },
+        "scope": "reavaliacao_intermediaria"
+      },
+      "newly_approved_items": [
+        "E2E-JORNADA-01"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "API de parceiros",
+      "wave": 4,
+      "dependencies": [
+        "F02",
+        "F03"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 4,
+      "branch": "codex/catraca-f04",
+      "feature_revision": "8d0cea3eadab75a8691ace49ce891084822d8453",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 14,
+        "partial": 0,
+        "pending": 0,
+        "total": 14
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [
+        "X09-MAIN"
+      ],
+      "latest_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-18-dd19ea4-reorganizacao.md",
+      "branch_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-8d0cea3-branch.md",
+      "initial_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
+    },
+    {
+      "id": "F05",
+      "title": "Operação do organizador",
+      "wave": 4,
+      "dependencies": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 5,
+      "branch": "codex/catraca-f05",
+      "feature_revision": "47a445761818edc7441ea387d62299c8a1174b0d",
+      "evaluation_revision": "dd19ea403cdae61dd55822fd68085d0d57879a73",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 3,
+        "partial": 5,
+        "pending": 6,
+        "total": 14
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-18-dd19ea4-reorganizacao.md",
+      "branch_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-47a4457-branch.md",
+      "initial_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-inicial.md",
+      "baseline_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md",
+      "baseline_matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "evaluation_scope": "reavaliacao_intermediaria"
+    }
+  ],
+  "security": {
+    "github_actions_gates": "success",
+    "gitguardian": {
+      "pull_request": 1,
+      "check_status": "success",
+      "triage": "verified_test_credentials_classified",
+      "detections": [
+        {
+          "file": "tests/test_identity.py",
+          "line": 66
+        },
+        {
+          "file": "tests/test_identity.py",
+          "line": 166
+        }
+      ],
+      "release_condition": "Satisfeita: as duas ocorrências foram classificadas como credenciais de teste e a nova varredura do PR 1 concluiu com sucesso.",
+      "mitigation": "As senhas das duas fixtures de cadastro são geradas durante a execução na revisão de reorganização. Os alertas históricos foram classificados individualmente como credenciais de teste.",
+      "classified_incidents": 2,
+      "classification": "test credential",
+      "verified_revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
+      "historical_check_run_id": 154876657149,
+      "verified_check_run_id": 155189209503,
+      "verified_at": "2026-12-18T14:03:33Z"
+    }
+  },
+  "release": {
+    "main_integrated": false,
+    "clean_main_homologation": "pending",
+    "portal_delivery": "pending"
+  },
+  "paths_relative_to": "repository_root",
+  "candidate": {
+    "branch": "codex/catraca-listagem-eventos",
+    "runtime_revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
+    "status": "para_revisao",
+    "full_matrix_revalidation": "pending",
+    "notes": "Retorno automático à tabela após edição válida, no mesmo fluxo de gestão. Os relatórios permanecem vinculados às revisões avaliadas.",
+    "validation": {
+      "date": "2026-12-18",
+      "revision": "e9012d1fad7a2341f5647b62e9c12847b5549782",
+      "tool": "Codex (sessão independente)",
+      "config": "passed",
+      "gates": {
+        "backend_tests": 42,
+        "frontend_tests": 7,
+        "payment_agent_tests": 3,
+        "build": "passed",
+        "lint": "passed"
+      },
+      "playwright": {
+        "passed": 5,
+        "total": 5,
+        "browser": "Chromium"
+      },
+      "supplemental": {
+        "passed": 3,
+        "total": 3
+      },
+      "teardown": "passed",
+      "proofs": [
+        {
+          "filename": "e2e.log",
+          "sha256": "c95054a7ce6cf582783d1c156e5b60f63394e41ae1080a29ab882515b9497f30"
+        },
+        {
+          "filename": "gates.log",
+          "sha256": "30399be2edcec111c369b8260c69967e860b30631de3876d0c9ceec610ea1d07"
+        },
+        {
+          "filename": "supplemental.log",
+          "sha256": "61c0235e30b3f44490d24624a18e51f16af558d7facd0ae66bbbb6c35140eef9"
+        },
+        {
+          "filename": "proof/edicao-recusada-dados-originais.png",
+          "sha256": "6a3f45449dbce334a6ebcca4606e6841c9697d56b815e64f125f98e3d1ab6ec6"
+        },
+        {
+          "filename": "proof/edicao-recusada-formulario.png",
+          "sha256": "12cf57880c9231c2817d88d38c012ab3b7e8ede205777fb679ad16fdf4bdf7a3"
+        },
+        {
+          "filename": "proof/mesmo-uuid-valores-persistidos.png",
+          "sha256": "731e2d0f8aa45876e5f03a9266753c9e91e61d37e46043795e765aecb883d471"
+        },
+        {
+          "filename": "proof/retorno-automatico-tabela.png",
+          "sha256": "86462ea3f164f718860b3a61145d2e20b79cc854f648488dbd4fe9dc0ff749bf"
+        },
+        {
+          "filename": "proof/tabela-apos-recarga.png",
+          "sha256": "86462ea3f164f718860b3a61145d2e20b79cc854f648488dbd4fe9dc0ff749bf"
+        }
+      ],
+      "scope": "E2E-F02-13 reavaliado para retorno automático após edição e permanência em erro. Regressões de jornada aprovadas. Matriz completa ainda pendente na main integrada."
+    },
+    "cleanup_signal_validation": {
+      "revision": "f57e80f",
+      "method": "simulação controlada do CLI Docker",
+      "sigint_exit_code": 130,
+      "sigterm_exit_code": 143,
+      "cleanup_called": true
+    },
+    "previous_validation": {
+      "date": "2026-12-18",
+      "revision": "0573df77d2ff9feb935afe7c13cf404d1b326d6c",
+      "tool": "Codex (sessão independente)",
+      "config": "passed",
+      "gates": {
+        "backend_tests": 42,
+        "frontend_tests": 7,
+        "payment_agent_tests": 3,
+        "build": "passed",
+        "lint": "passed"
+      },
+      "playwright": {
+        "passed": 5,
+        "total": 5,
+        "browser": "Chromium"
+      },
+      "supplemental": {
+        "passed": 5,
+        "total": 5
+      },
+      "teardown": "passed",
+      "proofs": [
+        {
+          "filename": "e2e.log",
+          "sha256": "3f67f1a0765e133b101a228b7b457d82f70cff87786cfaae0ce210002250f159"
+        },
+        {
+          "filename": "supplemental.log",
+          "sha256": "7d6c30a48108034ab66a39c83ca821c4e0c8a6914d5c9836e6866c729eea35e6"
+        },
+        {
+          "filename": "proof/empty-table.png",
+          "sha256": "8e1df12ce748d8d9d338cd7575be7b67980885c4ac65127f3b64569ccde2d49b"
+        },
+        {
+          "filename": "proof/updated-table.png",
+          "sha256": "a23e4959bfc99970f6720318a2e842403822bebf1d5bd1b51c11cd1effcf56ac"
+        },
+        {
+          "filename": "proof/cancelled-table.png",
+          "sha256": "8f1dcd3014cdd0c85a710b0781aced163afbd598c330f96905a0528c9ce9ed6d"
+        },
+        {
+          "filename": "proof/cancelled-details.png",
+          "sha256": "2f47b34fe0afacb880dd00b0c0c22e2853c6e8a2ed53567762ea749c645cbe58"
+        },
+        {
+          "filename": "gates.log",
+          "sha256": "b062f28d36dc792ded0e32380320a95f9f4964b9b548f7d5aaa531e2fd0ddcb2"
+        }
+      ],
+      "scope": "E2E-F02-13 aprovado com regressões automatizadas. Os 74 itens anteriores conservam suas provas nas revisões de origem e aguardam homologação completa na revisão integrada."
+    }
+  },
+  "current_contract_item_total": 75
+}

@@ -21,7 +21,7 @@ Proposta para aprovação: compor a página React de F02 a partir da API FastAPI
 
 ## 4. Visão de componentes
 
-Em `catraca/organizer/`, `router.py` recebe comandos do formulário e chama `require_owned_event(principal,event_id)` de F02. O controlador valida o código como texto opaco e não revela a identidade do comprador. `checkin_policy.py` mapeia condições ordenadas para a decisão. O serviço `check_in(event_id,code,actor)` de F03 fornece a seção crítica. `cancel_event(event_id,actor)` encerra vendas e efetua as transições. `event_metrics(event_id,actor)` produz um snapshot consistente. A página da gestão de F02 consome esses resultados e continua responsável pelos formulários de edição e publicação. Nenhuma rota de negócio é registrada duas vezes.
+Em `services/backend/catraca/organizer/`, `router.py` recebe comandos do formulário e chama `require_owned_event(principal,event_id)` de F02. O controlador valida o código como texto opaco e não revela a identidade do comprador. `checkin_policy.py` mapeia condições ordenadas para a decisão. O serviço `check_in(event_id,code,actor)` de F03 fornece a seção crítica. `cancel_event(event_id,actor)` encerra vendas e efetua as transições. `event_metrics(event_id,actor)` produz um snapshot consistente. A página da gestão de F02 consome esses resultados e continua responsável pelos formulários de edição e publicação. Nenhuma rota de negócio é registrada duas vezes.
 
 ## 5. Contratos de interface
 
@@ -54,7 +54,7 @@ Sem venda, contagens e soma são zero, e as vagas correspondem à capacidade pub
 
 ## 7. Estratégia de testes
 
-Em `tests/`, combinar testes de contrato, transação com conexões independentes e jornadas de navegador. Navegador real para o dono e sessões independentes para as recusas; F03 prepara compras de canal parceiro na branch, inclusive contendas e grupos do simulador. Comparações que exigem a API HTTP de F04 repetem-se em main. Preparar um clone isolado na revisão avaliada e subir com `./project up`. Usar contas, chave, cartões e eventos fictícios com início no mês seguinte. Usar um banco exclusivo por execução, criar eventos distintos por caso, anotar revisão, horários monotônicos e resultados sanitizados. Recarregar as páginas nas medições. Concluir com `./project gates`, `./project down`, inspeção das portas e containers e nova subida para conferir a seed. Para limpar, descartar apenas o ambiente de teste dedicado. A medição dos prazos usa o simulador padrão.
+Em `services/backend/tests/`, combinar testes de contrato, transação com conexões independentes e jornadas de navegador. Navegador real para o dono e sessões independentes para as recusas; F03 prepara compras de canal parceiro na branch, inclusive contendas e grupos do simulador. Comparações que exigem a API HTTP de F04 repetem-se em main. Preparar um clone isolado na revisão avaliada e subir com `./project up`. Usar contas, chave, cartões e eventos fictícios com início no mês seguinte. Usar um banco exclusivo por execução, criar eventos distintos por caso, anotar revisão, horários monotônicos e resultados sanitizados. Recarregar as páginas nas medições. Concluir com `./project gates`, `./project down`, inspeção das portas e containers e nova subida para conferir a seed. Para limpar, descartar apenas o ambiente de teste dedicado. A medição dos prazos usa o simulador padrão.
 
 | Critério | Teste | Evidência esperada |
 | --- | --- | --- |

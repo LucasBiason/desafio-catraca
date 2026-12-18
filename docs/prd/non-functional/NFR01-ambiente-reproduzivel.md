@@ -4,7 +4,7 @@ Applies to: F01, F02, F03, F04, F05
 
 ## Descrição
 
-A homologação parte de Linux ou macOS com Git e Docker Compose. O build React e o runtime Python executam nas imagens do projeto. `make up`, `make down` e `make gates` oferecem a interface de trabalho. `./project` executa os mesmos comandos quando Make não estiver disponível. No Windows, o desenvolvimento usa WSL.
+A homologação parte de Linux ou macOS com Git e Docker Compose. O build React e o runtime Python executam nas imagens do projeto. `./project up`, `./project down` e `./project gates` oferecem a interface de trabalho do cluster. A operação individual usa o Makefile de cada microsserviço. No Windows, o desenvolvimento usa WSL.
 
 ## Critérios de aceite
 

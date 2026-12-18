@@ -6,11 +6,11 @@ Requisitos não funcionais relacionados: NFR01, NFR03
 
 ## Descrição
 
-Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita a vitrine pode criar uma conta para comprar e consultar seus ingressos.
+Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita a vitrine pode criar uma conta para comprar e consultar seus ingressos. Ao selecionar um evento, o visitante conserva o destino da compra durante o cadastro e a autenticação.
 
 ## Capacidades
 
-- Depende de: Nenhuma feature. A base usa frontend React com padrões do Synapse UI, backend Python/FastAPI e banco PostgreSQL em serviços Docker Compose. Makefile e entrypoint padronizam subida, gates e preparação do banco.
+- Depende de: Nenhuma feature. A base usa frontend React com padrões do Synapse UI, backend Python/FastAPI e banco PostgreSQL em serviços Docker Compose. O comando `./project` padroniza a operação integrada e os entrypoints dos microsserviços controlam a inicialização e as verificações.
 - Fornece: Dois organizadores e um participante fictícios, cadastro de participante, entrada, saída e identidade para F02, F03 e F05. O frontend apresenta essas jornadas e consome a API na mesma origem.
 
 ## Comportamento esperado
@@ -37,6 +37,7 @@ Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita
 | --- | --- | --- | --- |
 | F01-SEC01 | Papéis | Cadastro público cria apenas participante | Tentar obter acesso de organizador com a conta recém-criada. |
 | F01-SEC02 | Autenticação | Senha incorreta ou sessão inválida não autentica. Respostas e logs não expõem senhas nem identificadores de sessão reutilizáveis em texto de diagnóstico. | Tentar entrar com senha errada e acessar área protegida com sessão inválida. Inspecionar mensagens e logs com valores de teste. |
+| F01-SEC03 | Navegação após autenticação | O retorno informado pelo visitante aceita exclusivamente o endereço interno de um evento com UUID válido. Destino inválido ou ausente leva à conta. O cadastro conserva o destino permitido e exige login posterior. | Exercitar destinos internos válidos, externos, relativos a outra origem, travessia de caminhos e formatos inválidos durante cadastro e login. Conferir a origem e o endereço após autenticar. |
 
 ## Fora do escopo
 
