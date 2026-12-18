@@ -20,9 +20,9 @@ Na implementação, adaptar os modelos de serviço ao pacote de domínio e às s
 
 - Tipo: comportamento
 - Depende de: SI01.1.
-- Ações: Expor cadastro, login, conta, entrada da gestão e logout como API JSON. Implementar as páginas em React com tokens e componentes no padrão Synapse UI. Encaminhar a API por caminho relativo da mesma origem. Rotacionar e revogar sessão no backend, restringir campos e higienizar logs.
-- Testes: Rodar pytest de API, papéis, expiração, CSRF e cadastro concorrente. Usar navegador real para cadastro, login, logout, proteção de rota, recusa de gestão, navegação por teclado e feedback de erro.
-- Critérios: F01-AC03, F01-SEC01, F01-SEC02, NFR03-AC02.
+- Ações: Expor cadastro, login, conta, entrada da gestão e logout como API JSON. Implementar as páginas em React com tokens e componentes no padrão Synapse UI. Encaminhar a API por caminho relativo da mesma origem. Rotacionar e revogar sessão no backend, restringir campos e higienizar logs. Validar `next` na SPA e conservar exclusivamente o destino interno de evento durante cadastro e login.
+- Testes: Rodar pytest de API, papéis, expiração, CSRF e cadastro concorrente. Usar navegador real para cadastro, login, logout, proteção de rota, recusa de gestão, navegação por teclado e feedback de erro. Exercitar retornos seguros, inválidos e sem destino. Confirmar que cadastrar uma conta exige login posterior.
+- Critérios: F01-AC03, F01-SEC01, F01-SEC02, F01-SEC03, NFR03-AC02.
 
 ### SI01.3 — Parada e gates reproduzíveis
 

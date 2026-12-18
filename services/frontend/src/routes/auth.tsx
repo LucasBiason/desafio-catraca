@@ -3,6 +3,7 @@ import { Button } from "../components/button";
 import { FormField } from "../components/form-field";
 import { Notice } from "../components/panel";
 import { TicketArt } from "../components/ticket-art";
+import { authPath, eventDestination } from "../event-navigation";
 import { identity, IdentityError } from "../identity";
 
 type AuthMode = "register" | "login";
@@ -15,7 +16,8 @@ export function authAction(mode: AuthMode) {
       if (!(error instanceof IdentityError)) throw error;
       return { error: error.message };
     }
-    return redirect(mode === "register" ? "/login?cadastro=concluido" : "/account");
+    const next = eventDestination(new URL(request.url).searchParams.get("next"));
+    return redirect(mode === "register" ? authPath("/login", next, true) : next ?? "/account");
   };
 }
 
@@ -23,6 +25,7 @@ export function Auth({ mode }: { mode: AuthMode }) {
   const registering = mode === "register";
   const action = useActionData<{ error: string }>();
   const [searchParams] = useSearchParams();
+  const next = searchParams.get("next");
   const pending = useNavigation().formMethod === "POST";
 
   return (
@@ -35,7 +38,7 @@ export function Auth({ mode }: { mode: AuthMode }) {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {registering ? "Cadastre-se como participante." : "Acesse sua conta Catraca."}
         </p>
-        <Form method="post" aria-busy={pending} className="mt-6 grid gap-4" key={mode}>
+        <Form method="post" action={authPath(registering ? "/register" : "/login", next)} aria-busy={pending} className="mt-6 grid gap-4" key={mode}>
           {action?.error && <Notice tone="error">{action.error}</Notice>}
           {!registering && !action?.error && searchParams.get("cadastro") === "concluido" && (
             <Notice tone="success">Conta criada. Entre para continuar.</Notice>
@@ -56,7 +59,7 @@ export function Auth({ mode }: { mode: AuthMode }) {
         </Form>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
           {registering ? "Já tem uma conta? " : "Ainda não tem uma conta? "}
-          <Link className="text-link" to={registering ? "/login" : "/register"}>
+          <Link className="text-link" to={authPath(registering ? "/login" : "/register", next)}>
             {registering ? "Entrar" : "Criar conta"}
           </Link>
         </p>

@@ -12,17 +12,17 @@ Na implementação, adaptar os modelos de serviço ao pacote de domínio e às s
 
 - Tipo: comportamento
 - Depende de: Identidade e bootstrap da F01 disponíveis antes de implementar.
-- Ações: Migrar a tabela de eventos, validar e persistir a criação e a edição com rollback, renderizar o endereço estável do dono.
-- Testes: Testar todos os campos ausentes e fronteiras numéricas e temporais em criação e edição. Reabrir dois endereços independentes.
-- Critérios: F02-AC01, F02-AC03.
+- Ações: Migrar a tabela de eventos, validar e persistir a criação e a edição com rollback, renderizar o endereço estável do dono. Organizar a lista de gestão como tabela e abrir a criação pelo botão Novo evento na rota separada, usando os contratos existentes da API.
+- Testes: Testar todos os campos ausentes e fronteiras numéricas e temporais em criação e edição. Reabrir dois endereços independentes. Conferir colunas, estados, ações e retorno automático à lista atualizada após editar, além de proteção da lista e do formulário sem sessão ou com papel inadequado.
+- Critérios: F02-AC01, F02-AC03, F02-AC05.
 
 ### SI02.2 — Publicação, catálogo e autorização
 
 - Tipo: comportamento
 - Depende de: SI02.1.
-- Ações: Expor projeção pública e verificar papel e titular no serviço de gestão. Acrescentar as consultas e contratos de reutilização.
-- Testes: Executar X01 com sessões isoladas e comparar gestão e vitrine antes/depois da publicação; incluir CSRF inválido e tentativa de leitura direta.
-- Critérios: F02-AC02, F02-SEC01, NFR03-AC01, NFR03-AC04.
+- Ações: Expor projeção pública e verificar papel e titular no serviço de gestão. Acrescentar os links da vitrine e a rota SPA de detalhe autenticado. Consultar o catálogo existente, localizar o evento pelo ID e direcionar visitante ao login com o retorno validado.
+- Testes: Executar X01 com sessões isoladas e comparar gestão e vitrine antes/depois da publicação; incluir CSRF inválido e tentativa de leitura direta. Conferir dois detalhes de eventos, retorno após autenticação, recarga e ID indisponível.
+- Critérios: F02-AC02, F02-AC04, F02-SEC01, NFR03-AC01, NFR03-AC04.
 
 ### SI02.3 — Composição de estados e privacidade
 
