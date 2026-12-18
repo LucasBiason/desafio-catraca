@@ -97,3 +97,39 @@ def test_future_boundary():
         validated_fields(form, now)
     assert rejected.value.status_code == 422
     assert validated_fields(form, now - timedelta(microseconds=1))["starts_at"] == now
+
+
+def test_publication_and_authorization_isolate_organizers():
+    a, csrf_a = authenticated("a@example.org")
+    b, csrf_b = authenticated("b@example.org")
+    participant, csrf_p = authenticated("p@example.org")
+    public = TestClient(app)
+    event = a.post(MANAGE, data=fields(csrf_a)).json()
+    path = MANAGE + "/" + event["id"]
+    missing = MANAGE + "/" + str(uuid4())
+    assert event["id"] not in {item["id"] for item in public.get("/api/events").json()}
+    for browser, csrf, expected in [
+        (b, csrf_b, 404),
+        (participant, csrf_p, 403),
+        (public, "", 401),
+    ]:
+        assert browser.get(path).status_code == expected
+        assert browser.post(path + "/edit", data=fields(csrf)).status_code == expected
+        assert (
+            browser.post(path + "/publish", data={"csrf": csrf}).status_code == expected
+        )
+    assert b.get(missing).json() == b.get(path).json()
+    assert a.post(path + "/publish", data={"csrf": csrf_b}).status_code == 403
+    assert a.post(path + "/edit", data=fields(csrf_b)).status_code == 403
+    assert a.get(path).json() == event
+    assert all(item["id"] != event["id"] for item in b.get(MANAGE).json())
+    for _ in range(2):
+        assert a.post(path + "/publish", data={"csrf": csrf_a}).json() == event | {
+            "status": "published"
+        }
+    projection = {
+        k: event[k] for k in ("id", "name", "starts_at", "location", "price_cents")
+    }
+    assert projection in public.get("/api/events").json()
+    assert projection in b.get("/api/events").json()
+    assert a.get(path).json() == event | {"status": "published"}

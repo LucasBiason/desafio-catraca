@@ -26,9 +26,12 @@ export async function eventAction({ params, request }: ActionFunctionArgs) {
   const form = await request.formData();
   const { csrf } = await eventRead<{ csrf: string }>("/identity/csrf", request.signal);
   const fields = new URLSearchParams({ csrf });
-  for (const key of ["name", "location", "capacity", "price"]) fields.set(key, String(form.get(key) ?? ""));
-  fields.set("starts_at", String(form.get("starts_at")) + "Z");
-  const path = params.eventId ? manage + "/" + params.eventId + "/edit" : manage;
+  const publishing = params.eventId && form.get("intent") === "publish";
+  if (!publishing) {
+    for (const key of ["name", "location", "capacity", "price"]) fields.set(key, String(form.get(key) ?? ""));
+    fields.set("starts_at", String(form.get("starts_at")) + "Z");
+  }
+  const path = params.eventId ? manage + "/" + params.eventId + (publishing ? "/publish" : "/edit") : manage;
   const response = await fetch("/api" + path, { method: "POST", body: fields, signal: request.signal });
   if (response.status === 401) throw redirect("/login");
   if (!response.ok) {
@@ -69,10 +72,14 @@ export function EventsPage() {
 
 export function EventDetail() {
   const event = useLoaderData<OwnedEvent>();
+  const busy = useNavigation().state !== "idle";
   return <section className="mx-auto max-w-3xl">
     <Link className="underline" to={manage}>Meus eventos</Link>
     <h1 id="page-title" tabIndex={-1} className="mt-4 text-3xl font-bold">{event.name}</h1>
     <p className="mt-2">{statuses[event.status]}</p>
+    {event.status === "draft" && <Form method="post" className="mt-5">
+      <Button type="submit" name="intent" value="publish" disabled={busy}>Publicar evento</Button>
+    </Form>}
     {event.status !== "cancelled" && <Panel className="mt-6 p-5"><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
   </section>;
 }

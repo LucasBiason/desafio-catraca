@@ -1,16 +1,8 @@
-from datetime import datetime
 from typing import Literal
-from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from catraca.events.serializers.public_event import PublicEvent
 
 
-class EventView(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: UUID
-    name: str
-    starts_at: datetime
-    location: str
+class EventView(PublicEvent):
     capacity: int
-    price_cents: int
     status: Literal["draft", "published", "cancelled"]

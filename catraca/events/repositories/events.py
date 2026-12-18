@@ -38,3 +38,21 @@ class Events:
         if event is None:
             raise HTTPException(404, "Evento não encontrado.")
         return event
+
+    def list_published(self):
+        return self.db.scalars(
+            select(Event)
+            .where(Event.status == "published")
+            .order_by(Event.starts_at, Event.id)
+        ).all()
+
+    def locked(self, event_id: UUID) -> Event | None:
+        return self.db.scalar(
+            select(Event).where(Event.id == event_id).with_for_update()
+        )
+
+    def edit(self, event: Event, fields: dict):
+        # The caller owns the row lock for this transaction. The sales repository
+        # can check occupied seats here before applying changes to capacity.
+        for field, value in fields.items():
+            setattr(event, field, value)

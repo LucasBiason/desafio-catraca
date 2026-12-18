@@ -8,6 +8,7 @@ from catraca.database import engine
 from catraca.events.repositories.events import Events
 from catraca.events.schemas.event_form import EventForm
 from catraca.events.serializers.events import EventView
+from catraca.events.serializers.public_event import PublicEvent
 from catraca.events.validators.events import (
     organizer,
     require_editable,
@@ -36,6 +37,21 @@ def save(request: Request, form: EventForm, event_id: UUID | None = None):
         else:
             event = repo.require_owned_event(principal, event_id, lock=True)
             require_editable(event.status)
-            for field, value in validated_fields(form, datetime.now(UTC)).items():
-                setattr(event, field, value)
+            repo.edit(event, validated_fields(form, datetime.now(UTC)))
+        return EventView.model_validate(event)
+
+
+def public_list():
+    with Session(engine()) as db:
+        return [
+            PublicEvent.model_validate(event) for event in Events(db).list_published()
+        ]
+
+
+def publish(request: Request, event_id: UUID, csrf: str):
+    with Session(engine()) as db, db.begin():
+        principal = organizer(request, db, csrf)
+        event = Events(db).require_owned_event(principal, event_id, lock=True)
+        require_editable(event.status)
+        event.status = "published"
         return EventView.model_validate(event)

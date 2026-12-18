@@ -6,6 +6,7 @@ from fastapi import APIRouter, Form, Request
 from catraca.events.controllers import events as actions
 from catraca.events.schemas.event_form import EventForm
 from catraca.events.serializers.events import EventView
+from catraca.events.serializers.public_event import PublicEvent
 
 router = APIRouter(prefix="/api", tags=["Eventos"])
 MANAGE = "/organizer/events"
@@ -31,3 +32,15 @@ def edit(
     request: Request, event_id: UUID, form: Annotated[EventForm, Form()]
 ) -> EventView:
     return actions.save(request, form, event_id)
+
+
+@router.get("/events")
+def public_list() -> list[PublicEvent]:
+    return actions.public_list()
+
+
+@router.post(MANAGE + "/{event_id}/publish")
+def publish(
+    request: Request, event_id: UUID, csrf: Annotated[str, Form()] = ""
+) -> EventView:
+    return actions.publish(request, event_id, csrf)

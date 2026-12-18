@@ -9,7 +9,7 @@ import { Auth, authAction } from "./routes/auth";
 import { EventDetail, EventsPage, eventAction, eventsLoader } from "./routes/events";
 import { Layout, loadSession } from "./routes/layout";
 import { NotFound, RouteError } from "./routes/status";
-import { Storefront } from "./routes/storefront";
+import { Storefront, storefrontLoader } from "./routes/storefront";
 
 const router = createBrowserRouter([
   {
@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     HydrateFallback: () => <p role="status" className="page-width py-8">Carregando a Catraca…</p>,
     ErrorBoundary: RouteError,
     children: [
-      { index: true, Component: Storefront, handle: { title: "Vitrine" } },
+      { index: true, Component: Storefront, loader: storefrontLoader, handle: { title: "Vitrine" } },
       { path: "login", element: <Auth mode="login" />, action: authAction("login"), handle: { title: "Entrar" } },
       { path: "register", element: <Auth mode="register" />, action: authAction("register"), handle: { title: "Criar conta" } },
       { path: "account", element: <AccountPage />, loader: accountLoader("account"), ErrorBoundary: RouteError, handle: { title: "Minha conta" } },

@@ -1,8 +1,15 @@
 import { CalendarDays } from "lucide-react";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { eventRead, type EventOffer } from "./events";
 import { Panel } from "../components/panel";
 import { TicketArt } from "../components/ticket-art";
 
+export function storefrontLoader({ request }: LoaderFunctionArgs) {
+  return eventRead<EventOffer[]>("/events", request.signal);
+}
+
 export function Storefront() {
+  const events = useLoaderData<typeof storefrontLoader>();
   return (
     <>
       <div className="brand-surface storefront-hero">
@@ -16,10 +23,17 @@ export function Storefront() {
       </div>
       <section className="mt-9 md:mt-12" aria-labelledby="eventos">
         <h2 id="eventos" className="text-xl font-bold tracking-tight md:text-2xl">Próximos eventos</h2>
-        <Panel className="mt-4 flex min-h-36 flex-col items-center justify-center gap-3 px-5 py-7 text-center">
+        {events.length ? <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {events.map(event => <li key={event.id}><Panel className="h-full p-5">
+            <h3 className="text-lg font-bold">{event.name}</h3>
+            <p className="mt-2">{event.location}</p>
+            <time dateTime={event.starts_at}>{new Date(event.starts_at).toLocaleString("pt-BR", { timeZone: "UTC" })} UTC</time>
+            <p className="mt-3 font-semibold">{(event.price_cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+          </Panel></li>)}
+        </ul> : <Panel className="mt-4 flex min-h-36 flex-col items-center justify-center gap-3 px-5 py-7 text-center">
           <span className="rounded-xl bg-muted p-3"><CalendarDays size={22} aria-hidden="true" /></span>
           <p className="text-sm font-medium text-muted-foreground">Nenhum evento disponível.</p>
-        </Panel>
+        </Panel>}
       </section>
     </>
   );
