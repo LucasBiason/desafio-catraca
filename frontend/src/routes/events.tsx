@@ -3,6 +3,7 @@ import { Button } from "../components/button";
 import { FormField } from "../components/form-field";
 import { Notice, Panel } from "../components/panel";
 import { MetricsPanel, type EventMetrics } from "../components/metrics-panel";
+import { CancelEventPanel } from "../components/cancel-event-panel";
 
 export type EventOffer = {
   id: string; name: string; starts_at: string; location: string; price_cents: number; available_seats: number;
@@ -24,11 +25,12 @@ export function eventsLoader({ params, request }: LoaderFunctionArgs) {
   return eventRead<OwnedEvent[]>(manage, request.signal);
 }
 
-type EventIntent = "create" | "edit" | "publish" | "check-in";
+type EventIntent = "create" | "edit" | "publish" | "check-in" | "cancel";
 type CheckInDecision = { message: string; admitted: boolean };
 type EventActionResult =
   | { intent: EventIntent; error: string }
-  | ({ intent: "check-in" } & CheckInDecision);
+  | ({ intent: "check-in" } & CheckInDecision)
+  | { intent: "cancel"; message: string };
 
 export async function eventAction({ params, request }: ActionFunctionArgs): Promise<Response | EventActionResult> {
   const form = await request.formData();
@@ -36,7 +38,7 @@ export async function eventAction({ params, request }: ActionFunctionArgs): Prom
   const fields = new URLSearchParams({ csrf });
   const requested = form.get("intent");
   const intent: EventIntent = !params.eventId ? "create" :
-    requested === "publish" || requested === "check-in" ? requested : "edit";
+    requested === "publish" || requested === "check-in" || requested === "cancel" ? requested : "edit";
 
   if (intent === "create" || intent === "edit") {
     for (const key of ["name", "location", "capacity", "price"]) fields.set(key, String(form.get(key) ?? ""));
@@ -54,6 +56,10 @@ export async function eventAction({ params, request }: ActionFunctionArgs): Prom
   }
   if (intent === "check-in") {
     const result: CheckInDecision = await response.json();
+    return { intent, ...result };
+  }
+  if (intent === "cancel") {
+    const result: { message: string } = await response.json();
     return { intent, ...result };
   }
   const event: OwnedEvent = await response.json();
@@ -112,8 +118,10 @@ export function EventDetail() {
   const result = useActionData<EventActionResult>();
   return <section className="mx-auto max-w-3xl">
     <Link className="underline" to={manage}>Meus eventos</Link>
-    <h1 id="page-title" tabIndex={-1} className="mt-4 text-3xl font-bold">{event.name}</h1>
+    <h1 id="page-title" tabIndex={-1} className="mt-4 break-words text-3xl font-bold">{event.name}</h1>
     <p className="mt-2 text-muted-foreground">{statuses[event.status]}</p>
+    {result?.intent === "cancel" && "message" in result &&
+      <div className="mt-4"><Notice tone="success">{result.message}</Notice></div>}
     <MetricsPanel metrics={event.metrics} />
     {event.status !== "draft" && <CheckInPanel result={result} busy={busy} />}
     {event.status === "draft" && <Form method="post" className="mt-5">
@@ -121,5 +129,7 @@ export function EventDetail() {
       <Button type="submit" name="intent" value="publish" disabled={busy}>Publicar evento</Button>
     </Form>}
     {event.status !== "cancelled" && <Panel className="mt-6 p-5"><h2 className="mb-5 text-xl font-bold">Editar evento</h2><EventFields key={event.id + event.starts_at} event={event} /></Panel>}
+    {event.status === "published" &&
+      <CancelEventPanel busy={busy} error={result?.intent === "cancel" && "error" in result ? result.error : undefined} />}
   </section>;
 }
