@@ -63,7 +63,7 @@ def test_register_logout_revokes_cookie(client):
     form = dict(
         name="<Nova Pessoa>",
         email=f" {email.upper()} ",
-        password="sintética",
+        password=f"sintética-{uuid4()}",
         csrf=csrf(client),
     )
     response = client.post(f"{API}/register", data=form)
@@ -154,6 +154,7 @@ def test_https_cookie_flags():
 
 def test_concurrent_registration_preserves_single_identity():
     email = f"{uuid4()}@example.org"
+    password = str(uuid4())
 
     def attempt(_):
         with TestClient(app, follow_redirects=False) as browser:
@@ -163,7 +164,7 @@ def test_concurrent_registration_preserves_single_identity():
                     "csrf": csrf(browser),
                     "name": "Pessoa concorrente",
                     "email": email,
-                    "password": "sintetica",
+                    "password": password,
                 },
             ).status_code
 

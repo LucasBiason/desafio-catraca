@@ -4,7 +4,7 @@
 
 **PRD aprovado em 17/12/2026.** A Catraca permite organizar um evento pequeno, abrir vendas pela web e por parceiros e conferir ingressos na entrada. Uma venda em qualquer canal deve ocupar a mesma vaga que aparece para o organizador. O MVP roda localmente com pagamento simulado.
 
-A fundação separa o frontend React e a API FastAPI em serviços Docker Compose com imagens próprias. O frontend aplica os padrões de design do Synapse UI. Um Makefile oferece a interface de operação e um entrypoint do backend define os modos de serviço, inicialização do banco e verificação. O aceite das jornadas de produto depende da homologação descrita abaixo. A [arquitetura](../design/architecture.md) descreve as fronteiras operacionais.
+A fundação separa o frontend React e a API FastAPI em serviços Docker Compose com imagens próprias. O frontend aplica os padrões de design do Synapse UI. O executável `./project` oferece a interface de operação integrada. O entrypoint do Backend define os modos de serviço, inicialização do banco e verificação. O aceite das jornadas de produto depende da homologação descrita abaixo. A [arquitetura](../design/architecture.md) descreve as fronteiras operacionais.
 
 ## 2. Problema e oportunidade
 
@@ -161,7 +161,7 @@ WEB e API designam os endereços informados no README. Os valores abaixo são re
 
 ### Condições de entrega
 
-Um projeto por repositório público, com o produto e os artefatos na main. O README documenta pré-requisitos, comandos de subida, parada e gates, WEB, API, contas e chave fictícias, mapa de artefatos e PRs. A subida é reproduzível com Docker e Compose por meio de `./project`. O Makefile fornece atalhos equivalentes para uso local. Explica a escolha da stack, a proteção da última vaga, o retorno assíncrono do pagamento e o isolamento da avaliação. O AGENTS.md da raiz contém comandos, regras e mapa. Entradas de outros agentes apontam para ele.
+Um projeto por repositório público, com o produto e os artefatos na main. O README documenta pré-requisitos, comandos de subida, parada e gates, WEB, API, contas e chave fictícias, mapa de artefatos e PRs. A subida é reproduzível com Docker e Compose por meio de `./project`. Cada microsserviço possui Dockerfile, Compose, Makefile, entrypoint e testes próprios. O Compose geral fica em infra/ e ./project centraliza os comandos do ambiente integrado. Explica a escolha da stack, a proteção da última vaga, o retorno assíncrono do pagamento e o isolamento da avaliação. O AGENTS.md da raiz contém comandos, regras e mapa. Entradas de outros agentes apontam para ele.
 
 Cada contrato declara as condições de execução e mapeia cada critério da feature para ao menos um item observável. Cada aceite cruzado aparece em pelo menos um contrato. A onda paralela exige PRs distintos, mergeados e consultáveis. O primeiro commit de cada PR precisa ser anterior ao último commit do outro.
 

@@ -1,5 +1,6 @@
 *
 !Dockerfile
+!entrypoint.sh
 !package.json
 !package-lock.json
 !index.html
@@ -10,3 +11,5 @@
 !public/**
 !src/
 !src/**
+!tests/
+!tests/**

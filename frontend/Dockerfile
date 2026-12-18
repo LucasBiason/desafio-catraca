@@ -7,14 +7,21 @@ FROM dependencies AS source
 COPY index.html tsconfig.json vite.config.ts ./
 COPY public ./public
 COPY src ./src
+COPY tests ./tests
+COPY --chmod=755 entrypoint.sh /usr/local/bin/frontend-entrypoint
+ENTRYPOINT ["/usr/local/bin/frontend-entrypoint"]
 
 FROM source AS checks
-CMD ["npm", "run", "checks"]
+CMD ["gates"]
 
 FROM source AS build
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/catraca.conf.template
+COPY --chown=101:101 nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 entrypoint.sh /usr/local/bin/frontend-entrypoint
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/frontend-entrypoint"]
+CMD ["prod"]

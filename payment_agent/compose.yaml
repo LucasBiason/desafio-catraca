@@ -1,0 +1,19 @@
+name: catraca-payment-agent
+
+services:
+  agent:
+    build:
+      context: .
+      target: runtime
+    environment:
+      PAYMENT_JOBS_URL: "${PAYMENT_JOBS_URL:-http://host.docker.internal:8000/internal/payments/jobs}"
+      PAYMENT_SERVICE_TOKEN: "${PAYMENT_SERVICE_TOKEN:-demo-local-payments}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  agent-gates:
+    profiles: [checks]
+    build:
+      context: .
+      target: checks
+    network_mode: none

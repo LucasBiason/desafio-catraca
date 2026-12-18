@@ -1,13 +1,14 @@
 *
 !pyproject.toml
 !uv.lock
+!README.md
 !entrypoint.sh
 !catraca/
 !catraca/**/
 !catraca/**/*.py
-!catraca/identity/templates/*.html
 !tests/
-!tests/*.py
+!tests/**/
+!tests/**/*.py
 **/__pycache__/
 **/.vault/
 **/.env*

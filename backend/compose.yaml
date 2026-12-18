@@ -1,3 +1,5 @@
+name: catraca-backend
+
 x-postgres: &postgres
   image: postgres:16
   environment:
@@ -35,40 +37,15 @@ services:
     <<: *backend
     environment:
       DATABASE_URL: postgresql+psycopg://catraca:demo-local@db/catraca
-      PAYMENT_SERVICE_TOKEN: demo-local-payments
-    networks: [edge, data, payments]
+      PAYMENT_SERVICE_TOKEN: ${PAYMENT_SERVICE_TOKEN:-demo-local-payments}
+    networks: [edge, data]
     depends_on:
       bootstrap:
         condition: service_completed_successfully
+    ports:
+      - "${BACKEND_BIND_ADDRESS:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
-      interval: 2s
-      timeout: 3s
-      retries: 15
-
-  agent:
-    build: ./payment_agent
-    environment:
-      PAYMENT_JOBS_URL: http://backend:8000/internal/payments/jobs
-      PAYMENT_SERVICE_TOKEN: demo-local-payments
-    networks: [payments]
-    depends_on:
-      backend:
-        condition: service_healthy
-
-  frontend:
-    build:
-      context: ./frontend
-      target: runtime
-    networks: [edge]
-    depends_on:
-      backend:
-        condition: service_healthy
-        restart: true
-    ports:
-      - "127.0.0.1:${CATRACA_PORT:-8000}:8080"
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
       interval: 2s
       timeout: 3s
       retries: 15
@@ -91,16 +68,7 @@ services:
       test-db:
         condition: service_healthy
 
-  frontend-gates:
-    profiles: [checks]
-    build:
-      context: ./frontend
-      target: checks
-    networks: [checks]
-
 networks:
-  payments:
-    internal: true
   edge:
   data:
     internal: true

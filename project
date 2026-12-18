@@ -2,6 +2,7 @@
 set -eu
 
 cd "$(dirname "$0")"
+export COMPOSE_FILE="${COMPOSE_FILE:-$PWD/infra/compose.yaml}"
 
 case "${1:-}" in
     config) exec docker compose --profile checks config --quiet ;;
@@ -13,12 +14,15 @@ case "${1:-}" in
         shift
         exec docker compose --profile checks logs --follow "$@"
         ;;
-    gates)
+    gates|test)
         docker compose run --rm --build gates
-        exec docker compose run --rm --build frontend-gates
+        docker compose run --rm --build frontend-gates
+        exec docker compose run --rm --build agent-gates
         ;;
+    help|-h|--help)
+        printf "%s\n" "Uso: ./project {config|build|up|down|ps|logs|gates|test}" ;;
     *)
-        printf '%s\n' 'Uso: ./project {config|build|up|down|ps|logs|gates}' >&2
+        printf '%s\n' 'Uso: ./project {config|build|up|down|ps|logs|gates|test}' >&2
         exit 2
         ;;
 esac

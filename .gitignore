@@ -36,13 +36,3 @@ build/
 /.gemini/*
 !/.gemini/skills/
 *.local.json
-
-# Templates locais do instalador. A entrada operacional do projeto é ./project.
-/scripts/diff_analyser.py
-/scripts/init.sh
-/scripts/ports.sh
-/scripts/progress_tracker.py
-/scripts/run-gates.mjs
-/scripts/spec_lint.py
-/scripts/stop.sh
-/scripts/test_inspector.py

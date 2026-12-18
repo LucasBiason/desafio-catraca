@@ -10,7 +10,7 @@ Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita
 
 ## Capacidades
 
-- Depende de: Nenhuma feature. A base usa frontend React com padrões do Synapse UI, backend Python/FastAPI e banco PostgreSQL em serviços Docker Compose. Makefile e entrypoint padronizam subida, gates e preparação do banco.
+- Depende de: Nenhuma feature. A base usa frontend React com padrões do Synapse UI, backend Python/FastAPI e banco PostgreSQL em serviços Docker Compose. O comando `./project` padroniza a operação integrada e os entrypoints dos microsserviços controlam a inicialização e as verificações.
 - Fornece: Dois organizadores e um participante fictícios, cadastro de participante, entrada, saída e identidade para F02, F03 e F05. O frontend apresenta essas jornadas e consome a API na mesma origem.
 
 ## Comportamento esperado

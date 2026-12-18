@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { identity, IdentityError } from "./identity.ts";
+import { identity, IdentityError } from "../src/identity.ts";
 
 const signal = new AbortController().signal;
 

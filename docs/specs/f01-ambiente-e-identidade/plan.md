@@ -2,7 +2,7 @@
 
 ## Dependências
 
-A primeira onda entrega o ambiente e a identidade para os demais domínios. O frontend React, o backend FastAPI, o banco e o bootstrap têm serviços próprios no Compose. O Makefile usa os mesmos comandos de ambiente do script `./project`.
+A primeira onda entrega o ambiente e a identidade para os demais domínios. O frontend React, o backend FastAPI, o banco e o bootstrap têm serviços próprios no Compose. O comando `./project` opera a composição geral e cada microsserviço tem comandos e arquivos de infraestrutura próprios.
 
 Na implementação, adaptar os modelos de serviço ao pacote de domínio e às sessões por cookie. Conferir a separação entre router, controller, validação, persistência e serialização pelo verificador estrutural da diretriz FastAPI e por testes HTTP para cada rota.
 
@@ -12,7 +12,7 @@ Na implementação, adaptar os modelos de serviço ao pacote de domínio e às s
 
 - Tipo: infraestrutura
 - Depende de: Base Docker e comando de saúde existentes.
-- Ações: Configurar Compose, Makefile e entrypoint POSIX com os modos prod, initialize e gates. Esperar a saúde TCP do PostgreSQL, migrar esquema e popular contas por chave única no bootstrap. Subir backend após conclusão do bootstrap e frontend após a saúde do backend. SI01.2 usa essa base.
+- Ações: Configurar a composição geral em infra/, o executável ./project e o entrypoint POSIX do Backend com os modos prod, initialize e gates. Configurar a operação local dos microsserviços. Esperar a saúde TCP do PostgreSQL, migrar esquema e popular contas por chave única no bootstrap. Subir backend após conclusão do bootstrap e frontend após a saúde do backend. SI01.2 usa essa base.
 - Testes: Verificar sintaxe, configuração Compose, imagens, subida com volume vazio, falha de bootstrap e repetição. Confirmar que só o frontend publica porta e que os três logins funcionam após SI01.2.
 - Critérios: F01-AC01, NFR01-AC01, NFR01-AC02, NFR03-AC01.
 

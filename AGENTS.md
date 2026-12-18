@@ -4,12 +4,12 @@ A Catraca gerencia eventos, ingressos e controle de entrada. O [PRD](docs/prd/in
 
 ## Comandos do projeto
 
-- `make up` prepara o banco e sobe backend e frontend no Compose.
-- `make gates` roda as verificações de Python e React no Docker.
-- `make down` encerra os serviços e preserva o volume local.
-- Use `make config`, `make ps` e `make logs SERVICE=backend` para inspecionar o ambiente.
+- `./project up` prepara o banco e sobe o cluster descrito em `infra/compose.yaml`.
+- `./project gates` roda as verificações do Backend, Frontend e Agente em Docker.
+- `./project down` encerra os serviços e preserva o volume local.
+- Use `./project config`, `./project ps` e `./project logs backend` para inspecionar o ambiente.
 
-`./project` executa as mesmas operações em máquinas sem Make. O backend Python/FastAPI fica em `catraca/` e o frontend React/TypeScript em `frontend/`. O backend controla sessão, autorização e persistência. A interface segue os tokens e padrões de interação do Synapse UI e consome a API pela mesma origem.
+O backend Python/FastAPI fica em `backend/catraca/`, o frontend React/TypeScript em `frontend/` e o simulador em `payment_agent/`. Cada serviço tem Dockerfile, entrypoint, Compose, Makefile, dependências e testes próprios. Execute `make up` ou `make gates` dentro do serviço para a operação independente. O backend controla sessão, autorização e persistência. A interface segue os tokens e padrões de interação do Synapse UI e consome a API pela mesma origem.
 
 ## Fluxo SDD
 

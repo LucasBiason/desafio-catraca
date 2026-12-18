@@ -22,27 +22,39 @@ Consulte a [arquitetura completa](docs/design/architecture.md) e as [especifica�
 
 ## Como rodar
 
-Use Git, Docker com Compose v2 e Make. Execute na raiz do repositório.
+Use Git e Docker com Compose v2. Execute na raiz do repositório.
 
 ```sh
-make config
-make up
-make ps
-make gates
-make down
+./project config
+./project up
+./project ps
+./project gates
+./project down
 ```
 
 O endereço local padrão é `http://127.0.0.1:8000/`. Para escolher outro projeto e porta, use o mesmo prefixo em toda a sessão.
 
 ```sh
 export COMPOSE_PROJECT_NAME=catraca-validacao CATRACA_PORT=18082
-make up
-make logs SERVICE=backend
+./project up
+./project logs backend
 ```
 
-Em máquinas sem Make, os mesmos comandos estão disponíveis em `./project`. O ambiente de produto sobe com `./project up`, os gates rodam com `./project gates` e a parada usa `./project down`. Node e Python são executados no Docker.
+O executável `./project` opera o Compose em `infra/compose.yaml`. Os gates verificam os três microsserviços, com banco temporário exclusivo para os testes do Backend. Node e Python são executados no Docker.
 
 Para trabalhar com duas instâncias ao mesmo tempo, use nomes Compose e portas distintos. Abra cada uma em um perfil de navegador separado para que os cookies de sessão do mesmo host não se sobreponham.
+
+### Operação individual dos microsserviços
+
+Cada serviço tem seu Dockerfile, entrypoint, Compose, Makefile e testes no próprio diretório.
+
+| Serviço | Comandos | Endereço padrão |
+| --- | --- | --- |
+| Backend | `cd backend && make up` | `http://127.0.0.1:8000` |
+| Frontend | `cd frontend && make up` | `http://127.0.0.1:8081` |
+| Agente de pagamentos | `cd payment_agent && make up` | Sem porta de entrada |
+
+Execute `make gates`, `make ps`, `make logs` e `make down` no diretório do serviço correspondente. O Frontend usa a variável `BACKEND_ADDRESS` e o Agente usa `PAYMENT_JOBS_URL` para selecionar a API. A execução individual permite fornecer um backend acessível por meio dessas variáveis. Para uma jornada completa, use o cluster integrado, com redes privadas e apenas a porta do Frontend publicada.
 
 ### Contas de demonstração
 
@@ -54,7 +66,7 @@ Abra a vitrine em `http://127.0.0.1:8000/` e selecione **Entrar**. Estas três c
 | Organização B | b@example.org | Organizador |
 | Participante P | p@example.org | Participante |
 
-O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed no serviço `bootstrap`. Após sua conclusão, sobe o backend e espera o healthcheck antes de iniciar o agente e publicar o frontend em loopback. Backend, agente e banco são acessados pelas redes internas do Compose. O agente acessa somente a API privada de pagamentos. `make down` encerra os serviços e conserva o volume de dados. Os gates usam um PostgreSQL temporário separado. As credenciais do Compose são de laboratório.
+O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed no serviço `bootstrap`. Após sua conclusão, sobe o backend e espera o healthcheck antes de iniciar o agente e publicar o frontend em loopback. Backend, agente e banco são acessados pelas redes internas do Compose. O agente acessa somente a API privada de pagamentos. `./project down` encerra os serviços e conserva o volume de dados. Os gates usam um PostgreSQL temporário separado. As credenciais do Compose são de laboratório.
 
 ### Jornada de demonstração
 
@@ -80,11 +92,10 @@ O número integral é usado somente para classificar a simulação. Utilize dado
 | Caminho | Conteúdo |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Instruções de operação e fluxo de desenvolvimento. |
-| [Makefile](Makefile) · [project](project) | Os mesmos comandos de desenvolvimento e homologação. |
-| [compose.yaml](compose.yaml) · [entrypoint.sh](entrypoint.sh) | Ciclo de vida dos serviços, preparação do banco e gates. |
-| [frontend/](frontend/) | Interface React e configuração do servidor web. |
-| [catraca/](catraca/) · [payment_agent/](payment_agent/) | Backend de domínio e simulador assíncrono independente. |
-| [tests/](tests/) | Testes de identidade, eventos, vendas e gestão. |
+| [project](project) · [infra/](infra/) | Comandos de homologação e composição do cluster completo. |
+| [backend/](backend/) | API FastAPI, migrações, domínio, testes e operação própria. |
+| [frontend/](frontend/) | Interface React, Nginx, testes e operação própria. |
+| [payment_agent/](payment_agent/) | Simulador assíncrono independente, testes e operação própria. |
 | [Arquitetura](docs/design/architecture.md) | Divisão de responsabilidades, redes e fluxos entre serviços. |
 | [CI](.github/workflows/ci.yml) | Gates e verificação de subida a cada PR ou atualização da `main`. |
 | [branding/](branding/) | Identidade visual da Catraca. |

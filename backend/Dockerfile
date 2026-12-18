@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH="/opt/venv/bin:$PATH"
 WORKDIR /app
-COPY pyproject.toml uv.lock ./
+COPY pyproject.toml uv.lock README.md ./
 COPY --chmod=755 entrypoint.sh /usr/local/bin/catraca-entrypoint
 ENTRYPOINT ["/usr/local/bin/catraca-entrypoint"]
 
