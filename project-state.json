@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "project": "Catraca",
+  "updated_on": "2026-12-18",
+  "status": "para_revisao",
+  "evaluation": {
+    "date": "2026-12-17",
+    "revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+    "branch": "codex/catraca-validacao-integrada",
+    "automated_status": "pending",
+    "matrix": {
+      "passed": 69,
+      "blocked": 2,
+      "total": 71
+    },
+    "criterion_test_associations": {
+      "passed": 71,
+      "total": 73
+    },
+    "supplemental_blocked": [
+      "X09-MAIN"
+    ],
+    "human_acceptance": "human-pending"
+  },
+  "features": [
+    {
+      "id": "F01",
+      "title": "Ambiente e identidade",
+      "wave": 1,
+      "dependencies": [],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 1,
+      "branch": "codex/catraca-f01",
+      "feature_revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
+      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 13,
+        "blocked": 1,
+        "total": 14
+      },
+      "blocked_items": [
+        "E2E-F01-09"
+      ],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md",
+      "branch_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-3d0215f-branch.md",
+      "initial_integrated_report": "docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-inicial.md"
+    },
+    {
+      "id": "F02",
+      "title": "Eventos e catálogo",
+      "wave": 2,
+      "dependencies": [
+        "F01"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 2,
+      "branch": "codex/catraca-f02",
+      "feature_revision": "aaf476beedefc734b0417fc672479c5493f88d07",
+      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "automated_status": "clean",
+      "matrix": {
+        "passed": 11,
+        "blocked": 0,
+        "total": 11
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md",
+      "branch_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-aaf476b-branch.md",
+      "initial_integrated_report": "docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-inicial.md"
+    },
+    {
+      "id": "F03",
+      "title": "Compras e ingressos",
+      "wave": 3,
+      "dependencies": [
+        "F01",
+        "F02"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 3,
+      "branch": "codex/catraca-f03",
+      "feature_revision": "14f35e9f7d167f1a99ecc0b9556b47aff23f3b26",
+      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 17,
+        "blocked": 1,
+        "total": 18
+      },
+      "blocked_items": [
+        "E2E-RAJADAS-01"
+      ],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md",
+      "branch_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-14f35e9-branch.md",
+      "initial_integrated_report": "docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-inicial.md"
+    },
+    {
+      "id": "F04",
+      "title": "API de parceiros",
+      "wave": 4,
+      "dependencies": [
+        "F02",
+        "F03"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 4,
+      "branch": "codex/catraca-f04",
+      "feature_revision": "8d0cea3eadab75a8691ace49ce891084822d8453",
+      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "automated_status": "pending",
+      "matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [
+        "X09-MAIN"
+      ],
+      "latest_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md",
+      "branch_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-8d0cea3-branch.md",
+      "initial_integrated_report": "docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-inicial.md"
+    },
+    {
+      "id": "F05",
+      "title": "Operação do organizador",
+      "wave": 4,
+      "dependencies": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "status": "para_revisao",
+      "human_acceptance": "human-pending",
+      "pull_request": 5,
+      "branch": "codex/catraca-f05",
+      "feature_revision": "47a445761818edc7441ea387d62299c8a1174b0d",
+      "evaluation_revision": "616635aa20850d79b186f86f5aaaa70e6e3f0511",
+      "automated_status": "clean",
+      "matrix": {
+        "passed": 14,
+        "blocked": 0,
+        "total": 14
+      },
+      "blocked_items": [],
+      "supplemental_blocked": [],
+      "latest_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md",
+      "branch_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-47a4457-branch.md",
+      "initial_integrated_report": "docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-inicial.md"
+    }
+  ],
+  "security": {
+    "github_actions_gates": "success",
+    "gitguardian": {
+      "pull_request": 1,
+      "check_status": "failure",
+      "triage": "verified_test_credentials_pending_dashboard_classification",
+      "detections": [
+        {
+          "file": "tests/test_identity.py",
+          "line": 66
+        },
+        {
+          "file": "tests/test_identity.py",
+          "line": 166
+        }
+      ],
+      "release_condition": "Classificar os dois incidentes como credenciais de teste e confirmar o novo check."
+    }
+  },
+  "release": {
+    "main_integrated": false,
+    "clean_main_homologation": "pending",
+    "portal_delivery": "pending"
+  }
+}
