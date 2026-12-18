@@ -29,7 +29,7 @@
       "wave": 1,
       "dependencies": [],
       "status": "para_revisao",
-      "human_acceptance": "human-pending",
+      "human_acceptance": "human-pass",
       "pull_request": 1,
       "branch": "codex/catraca-f01",
       "feature_revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
@@ -68,7 +68,30 @@
       },
       "newly_approved_items": [
         "E2E-F01-15"
-      ]
+      ],
+      "human_validation": {
+        "date": "2026-12-18",
+        "revision": "3d0215ff03c9a4f575885afdcd7f29b8703304d1",
+        "pull_request": 1,
+        "result": "passed",
+        "scope": "Homologação humana da onda 1",
+        "manual_checks": [
+          "Vitrine pública e redirecionamento da gestão anônima ao login.",
+          "Autenticação e acesso à gestão da organização A.",
+          "Autenticação e identidade independente da organização B.",
+          "Autenticação do participante e bloqueio da gestão.",
+          "Cadastro de participante, redirecionamento e login da conta criada.",
+          "Recusa de senha incorreta e proteção da página de conta.",
+          "Persistência da sessão durante recarga e encerramento pelo logout."
+        ],
+        "additional_validation": {
+          "runtime_revision": "6d9a696987d296273ac6568fe3a95900a88db1f3",
+          "pull_request": 8,
+          "result": "passed",
+          "observation": "Retorno ao mesmo evento após autenticar a partir da vitrine, confirmado pelo usuário."
+        },
+        "integration_status": "pending"
+      }
     },
     {
       "id": "F02",
