@@ -45,7 +45,7 @@ O executável `./project` opera o Compose em `infra/compose.yaml`. Os gates veri
 
 Para trabalhar com duas instâncias ao mesmo tempo, use nomes Compose e portas distintos. Abra cada uma em um perfil de navegador separado para que os cookies de sessão do mesmo host não se sobreponham.
 
-As jornadas de QA executam com `./project e2e` em um cluster descartável, separado do ambiente de uso. O Playwright abre um Chromium real e percorre cadastro, publicação, compra, confirmação assíncrona, check-in, cancelamento, estorno e API de parceiros. Os testes de cada serviço continuam em seu diretório.
+As jornadas de QA executam com `./project e2e` em um cluster descartável, separado do ambiente de uso. O Playwright abre um Chromium real e percorre cadastro, retorno ao evento após autenticação, publicação, compra, confirmação assíncrona, check-in, cancelamento, estorno, disputa da última vaga e API de parceiros. Os testes de cada serviço continuam em seu diretório.
 
 ### Operação individual dos microsserviços
 
@@ -74,7 +74,7 @@ O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed 
 ### Jornada de demonstração
 
 1. Entre com a conta A, abra a gestão, crie um evento com início futuro, informe local, lotação e preço, e publique.
-2. Entre com uma conta de participante em outro perfil de navegador. Acesse a vitrine, compre uma vaga e acompanhe a situação em Meus ingressos.
+2. Em outro perfil de navegador, abra a vitrine como visitante e selecione o evento. Entre com uma conta de participante ou faça o cadastro seguido de login. Você retorna ao detalhe do mesmo evento, pode comprar uma vaga e acompanhar a situação em Meus ingressos.
 3. Volte à conta A e recarregue a gestão. Confira os indicadores e registre a entrada pelo código do ingresso confirmado.
 4. Cancele o evento para observar o encerramento das vendas e os estornos.
 
@@ -123,7 +123,7 @@ Na onda 4, F04 e F05 partem da mesma revisão da F03. Os commits de F04 ocorrera
 
 A avaliação foi executada por um agente independente, em worktrees e instâncias Docker isoladas, com dados sintéticos. Os relatórios de 17/12/2026 preservam três registros por feature: a avaliação da branch, a integrada inicial e a integrada complementada. Cada novo ciclo acrescenta um relatório e atualiza o estado; os relatórios anteriores conservam seu conteúdo.
 
-Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. A reavaliação independente de 18/12 na revisão intermediária `dd19ea4` foi registrada em cinco relatórios adicionais, com os itens executados e os pendentes identificados individualmente no estado. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. Na reorganização `40803e8` de 18/12, uma nova avaliação independente em checkout limpo confirmou 42 testes de Backend, cinco de Frontend, três do Agente, build, lint e duas jornadas Playwright. O aceite humano de todas as features, os merges e a homologação da matriz completa em clone limpo de main permanecem pendentes.
+Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. A reavaliação independente de 18/12 na revisão intermediária `dd19ea4` foi registrada em cinco relatórios adicionais, com os itens executados e os pendentes identificados individualmente no estado. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. Na reorganização `40803e8` de 18/12, uma nova avaliação independente em checkout limpo confirmou 42 testes de Backend, cinco de Frontend, três do Agente, build, lint e duas jornadas Playwright. A correção da jornada de compra na revisão `6d9a696` acrescentou três itens ao contrato (74 no total) e passou nos três novos itens após avaliação independente, com quatro cenários Playwright. Os relatórios correspondentes preservam as revisões anteriores. O aceite humano de todas as features, os merges e a homologação da matriz completa em clone limpo de main permanecem pendentes.
 
 ### API de parceiros
 
