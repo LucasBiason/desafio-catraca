@@ -228,6 +228,47 @@
     "runtime_revision": "40803e8703ba4e889228d70fc813fb41e1566dda",
     "status": "para_revisao",
     "full_matrix_revalidation": "pending",
-    "notes": "Reorganização de caminhos, infraestrutura e QA. As matrizes anteriores permanecem vinculadas às revisões originais."
+    "notes": "Reorganização de caminhos, infraestrutura e QA. As matrizes anteriores permanecem vinculadas às revisões originais.",
+    "validation": {
+      "date": "2026-12-18",
+      "revision": "40803e8703ba4e889228d70fc813fb41e1566dda",
+      "tool": "Codex GPT-6.2 Astra (sessão independente)",
+      "config": "passed",
+      "gates": {
+        "backend_tests": 42,
+        "frontend_tests": 5,
+        "payment_agent_tests": 3,
+        "build": "passed",
+        "lint": "passed"
+      },
+      "playwright": {
+        "passed": 2,
+        "total": 2,
+        "browser": "Chromium"
+      },
+      "teardown": "passed",
+      "proofs": [
+        {
+          "filename": "resultado.json",
+          "sha256": "59ea852dabca6c1bfbe581faf64c784273e0486edb06e077713194062b4259ba"
+        },
+        {
+          "filename": "gates.txt",
+          "sha256": "e070b8e77ebb88bb727b73aed71a7817b2157a2be782626e9fe4b4758b128186"
+        },
+        {
+          "filename": "e2e.txt",
+          "sha256": "0670136a2737a87f28888d30187d04fe06c1db450e15c8bd44859970d590bc05"
+        }
+      ],
+      "scope": "Verificações de compilação, serviços e jornadas integradas; a matriz completa deve ser executada na revisão final em main."
+    },
+    "cleanup_signal_validation": {
+      "revision": "f57e80f",
+      "method": "simulação controlada do CLI Docker",
+      "sigint_exit_code": 130,
+      "sigterm_exit_code": 143,
+      "cleanup_called": true
+    }
   }
 }
