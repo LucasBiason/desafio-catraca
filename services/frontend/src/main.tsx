@@ -10,7 +10,7 @@ import { EventDetail, EventsPage, eventAction, eventsLoader } from "./routes/eve
 import { Layout, loadSession } from "./routes/layout";
 import { NotFound, RouteError } from "./routes/status";
 import { TicketsPage, ticketsLoader, purchaseAction } from "./routes/tickets";
-import { Storefront, storefrontLoader } from "./routes/storefront";
+import { PublishedEventPage, publishedEventLoader, Storefront, storefrontLoader } from "./routes/storefront";
 
 const router = createBrowserRouter([
   {
@@ -19,7 +19,8 @@ const router = createBrowserRouter([
     HydrateFallback: () => <p role="status" className="page-width py-8">Carregando a Catraca…</p>,
     ErrorBoundary: RouteError,
     children: [
-      { index: true, Component: Storefront, loader: storefrontLoader, action: purchaseAction, handle: { title: "Vitrine" } },
+      { index: true, Component: Storefront, loader: storefrontLoader, handle: { title: "Vitrine" } },
+      { path: "events/:eventId", Component: PublishedEventPage, loader: publishedEventLoader, action: purchaseAction, ErrorBoundary: RouteError, handle: { title: "Detalhes do evento" } },
       { path: "login", element: <Auth mode="login" />, action: authAction("login"), handle: { title: "Entrar" } },
       { path: "register", element: <Auth mode="register" />, action: authAction("register"), handle: { title: "Criar conta" } },
       { path: "me/tickets", Component: TicketsPage, loader: ticketsLoader, ErrorBoundary: RouteError, handle: { title: "Meus ingressos" } },

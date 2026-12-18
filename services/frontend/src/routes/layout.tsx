@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLoaderData, useLocation, useMatches, type LoaderFunctionArgs } from "react-router";
 import { ButtonLink } from "../components/button";
 import { Notice } from "../components/panel";
+import { authPath } from "../event-navigation";
 import { identity, IdentityError } from "../identity";
 
 export async function loadSession({ request }: LoaderFunctionArgs) {
@@ -18,7 +19,8 @@ const navLink = "nav-link inline-flex min-h-11 items-center rounded-md px-2.5 te
 
 export function Layout() {
   const { user, unavailable } = useLoaderData<typeof loadSession>();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const next = pathname === "/login" || pathname === "/register" ? new URLSearchParams(search).get("next") : null;
   const route = useMatches().at(-1);
   const title = (route?.handle as { title?: string } | undefined)?.title;
 
@@ -48,8 +50,8 @@ export function Layout() {
           </nav>
           {!user && (
             <div className="site-actions flex items-center gap-1.5 md:gap-2">
-              <ButtonLink to="/login" variant="ghost" className="max-sm:px-2.5">Entrar</ButtonLink>
-              <ButtonLink to="/register" className="max-sm:px-2.5">Criar conta</ButtonLink>
+              <ButtonLink to={authPath("/login", next)} variant="ghost" className="max-sm:px-2.5">Entrar</ButtonLink>
+              <ButtonLink to={authPath("/register", next)} className="max-sm:px-2.5">Criar conta</ButtonLink>
             </div>
           )}
         </div>
