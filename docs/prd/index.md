@@ -4,7 +4,7 @@
 
 **PRD aprovado em 17/12/2026.** A Catraca permite organizar um evento pequeno, abrir vendas pela web e por parceiros e conferir ingressos na entrada. Uma venda em qualquer canal deve ocupar a mesma vaga que aparece para o organizador. O MVP roda localmente com pagamento simulado.
 
-A fundação em Python, FastAPI e Docker já conta com verificação de saúde e comandos de ambiente. O aceite das jornadas de produto depende da homologação descrita abaixo.
+A fundação separa o frontend React e a API FastAPI em serviços Docker Compose com imagens próprias. O frontend aplica os padrões de design do Synapse UI. Um Makefile oferece a interface de operação e um entrypoint do backend define os modos de serviço, inicialização do banco e verificação. O aceite das jornadas de produto depende da homologação descrita abaixo. A [arquitetura](../design/architecture.md) descreve as fronteiras operacionais.
 
 ## 2. Problema e oportunidade
 
@@ -69,11 +69,11 @@ Não há cadastro público de organizadores, mapas de assentos, compras em lote 
 
 ### Fundação
 
-F01 acrescenta identidades e dados de demonstração à base executável. O papel e a identidade fornecidos aqui sustentam a privacidade das compras e a gestão exclusiva do dono.
+F01 prepara identidades e dados de demonstração, o frontend público em loopback, o backend e o banco em rede interna. A preparação do esquema e da seed precede o backend. O frontend encaminha as chamadas à API na mesma origem. O papel e a identidade fornecidos aqui sustentam a privacidade das compras e a gestão exclusiva do dono. F03 introduz o Agente como serviço de simulação assíncrona de pagamentos, com imagem e processo próprios. O Backend persiste as compras e os trabalhos de pagamento. O Agente consulta trabalhos e entrega resultados por uma interface privada do Backend.
 
 ### Ondas de execução
 
-1. Preparar contas e ambiente. Verificar entrada, saída e nova subida.
+1. Preparar os serviços, as contas e a interface React. Verificar entrada, saída, gates e nova subida pelos comandos documentados.
 2. Entregar eventos com titular, publicação e catálogo. Verificar o ciclo do rascunho à oferta.
 3. Entregar a compra compartilhada. Demonstrar reserva, preços históricos e transições antes de abrir as branches seguintes.
 4. Implementar F04 e F05 em paralelo, em branches separadas a partir da mesma base integrada. Cada agente usa os contratos anteriores. Depois dos dois merges, exercitar uma venda de parceiro até o painel, o check-in e o cancelamento.
@@ -161,7 +161,7 @@ WEB e API designam os endereços informados no README. Os valores abaixo são re
 
 ### Condições de entrega
 
-Um projeto por repositório público, com o produto e os artefatos na main. O README documenta pré-requisitos, comandos de subida, parada e gates, WEB, API, contas e chave fictícias, mapa de artefatos e PRs. Explica a escolha da stack, a proteção da última vaga, o retorno assíncrono do pagamento e o isolamento da avaliação. O AGENTS.md da raiz contém comandos, regras e mapa. Entradas de outros agentes apontam para ele.
+Um projeto por repositório público, com o produto e os artefatos na main. O README documenta pré-requisitos, comandos de subida, parada e gates, WEB, API, contas e chave fictícias, mapa de artefatos e PRs. A subida é reproduzível com Docker e Compose por meio de `./project`. O Makefile fornece atalhos equivalentes para uso local. Explica a escolha da stack, a proteção da última vaga, o retorno assíncrono do pagamento e o isolamento da avaliação. O AGENTS.md da raiz contém comandos, regras e mapa. Entradas de outros agentes apontam para ele.
 
 Cada contrato declara as condições de execução e mapeia cada critério da feature para ao menos um item observável. Cada aceite cruzado aparece em pelo menos um contrato. A onda paralela exige PRs distintos, mergeados e consultáveis. O primeiro commit de cada PR precisa ser anterior ao último commit do outro.
 

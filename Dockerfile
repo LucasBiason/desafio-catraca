@@ -9,6 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH"
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
+COPY --chmod=755 entrypoint.sh /usr/local/bin/catraca-entrypoint
+ENTRYPOINT ["/usr/local/bin/catraca-entrypoint"]
 
 FROM base AS checks
 RUN uv sync --locked
@@ -16,11 +18,11 @@ COPY catraca ./catraca
 COPY tests ./tests
 ENV RUFF_NO_CACHE=true
 USER 10001:10001
-CMD ["sh", "-ec", "ruff check . && ruff format --check . && python -m pytest -q -p no:cacheprovider"]
+CMD ["gates"]
 
 FROM base AS runtime
 RUN uv sync --locked --no-dev
 COPY catraca ./catraca
 USER 10001:10001
 EXPOSE 8000
-CMD ["uvicorn", "catraca.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["prod"]

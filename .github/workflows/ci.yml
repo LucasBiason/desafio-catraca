@@ -16,10 +16,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Lint, formatação e testes
-        run: ./project gates
+      - name: Validar configuração do Compose
+        run: make config
+      - name: Gates do backend e do frontend
+        run: make gates
       - name: Subida do ambiente
-        run: ./project up
+        run: make up
       - name: Desligamento do ambiente
         if: always()
-        run: ./project down
+        run: make down

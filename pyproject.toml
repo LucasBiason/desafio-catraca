@@ -5,7 +5,13 @@ description = "Eventos e ingressos no desafio Catraca da Full Cycle"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "alembic>=1,<2",
+    "argon2-cffi>=25.1.0",
+    "email-validator>=2.4.0",
     "fastapi>=0.115,<1",
+    "psycopg[binary]>=3,<4",
+    "python-multipart>=0.0.36",
+    "sqlalchemy>=2,<3",
     "uvicorn>=0.34,<1",
 ]
 

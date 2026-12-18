@@ -10,8 +10,8 @@ Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita
 
 ## Capacidades
 
-- Depende de: Nenhuma feature. A base em Python e FastAPI já dispõe de Docker, verificação de saúde e comandos de ambiente.
-- Fornece: Dois organizadores e um participante fictícios, cadastro de participante, entrada, saída e identidade para F02, F03 e F05.
+- Depende de: Nenhuma feature. A base usa frontend React com padrões do Synapse UI, backend Python/FastAPI e banco PostgreSQL em serviços Docker Compose. Makefile e entrypoint padronizam subida, gates e preparação do banco.
+- Fornece: Dois organizadores e um participante fictícios, cadastro de participante, entrada, saída e identidade para F02, F03 e F05. O frontend apresenta essas jornadas e consome a API na mesma origem.
 
 ## Comportamento esperado
 
@@ -27,8 +27,8 @@ Quem homologa precisa iniciar o produto sem preparar contas à mão. Quem visita
 
 | ID | Condição | Resultado esperado | Como verificar |
 | --- | --- | --- | --- |
-| F01-AC01 | Primeira subida | Produto e seed disponíveis com um único comando | Entrar separadamente com as três contas do README. |
-| F01-AC02 | Ambiente em uso | Gates incluem testes automatizados. A parada libera as portas e encerra os containers do projeto. Nova subida recupera a seed sem duplicações. | Executar gates, parada e nova subida, repetir logins e conferir contas. |
+| F01-AC01 | Primeira subida | Frontend, backend e seed disponíveis com um único comando | Abrir a vitrine React, entrar separadamente com as três contas do README e conferir a resposta da API pelo frontend. |
+| F01-AC02 | Ambiente em uso | Gates verificam frontend e backend e incluem testes automatizados. A parada libera a porta e encerra os contêineres do projeto. Nova subida recupera a seed sem duplicações. | Executar gates, parada e nova subida, repetir logins e conferir contas. |
 | F01-AC03 | Cadastro com nome, e-mail e senha | Participante entra, sai e perde acesso autenticado após sair (R13) | Criar conta, autenticar, encerrar sessão e tentar abrir a gestão. |
 
 ## Segurança

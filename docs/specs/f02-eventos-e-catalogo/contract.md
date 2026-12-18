@@ -12,7 +12,7 @@ Usar clone isolado da revisão, nome de projeto Compose exclusivo, Docker, READM
 
 - **E2E-F02-03** (P0D, cobre F02-AC03) — Criar dois eventos como A, copiar os dois links, publicar apenas o primeiro, sair e entrar como A e reabrir cada link → Os endereços são distintos e continuam apontando para os mesmos eventos e estados. Modo: ensaio externo em ambiente isolado.
 
-- **E2E-F02-04** (P0D, cobre F02-SEC01) — Executar X01 com A e B da seed. A publica, B abre sua lista e o link de A, tenta editar e publicar com CSRF válido e lê a vitrine pública. Reabrir como A → B vê a oferta pública, mas o evento está ausente da lista de gestão. A URL e mutações de B retornam 404, e o dono confere os dados intactos. Modo: ensaio externo em ambiente isolado.
+- **E2E-F02-04** (P0D, cobre F02-SEC01) — Executar X01 com A e B da seed. A publica, B abre sua lista e o link de A, tenta editar e publicar com CSRF válido e lê a vitrine pública. Reabrir como A → B vê a oferta pública, mas o evento está ausente da lista de gestão. A API retorna 404 ao consultar ou alterar o evento como B. A SPA apresenta a mensagem genérica, e o dono confere os dados intactos. Modo: ensaio externo em ambiente isolado.
 
 - **E2E-F02-05** (P0D, cobre NFR03-AC01) — Conferir seed, amostras, README e configuração distribuída, incluindo a chave fictícia após F04 → Apenas as três identidades sintéticas e o material de demonstração explicitamente identificado aparecem. Modo: verificação independente na revisão correspondente.
 
