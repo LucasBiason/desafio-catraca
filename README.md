@@ -10,7 +10,7 @@ A Catraca reúne publicação de eventos, emissão de ingressos e check-in para 
 
 React 19 · TypeScript · Tailwind CSS · Nginx · Python 3.13 · FastAPI · PostgreSQL 16 · Alembic · Docker Compose.
 
-O frontend React usa tokens e componentes no padrão Synapse UI. O Nginx serve a interface e encaminha a API para o backend FastAPI. O backend controla sessões, papéis e dados no PostgreSQL. O Agente de pagamentos simula aprovações e recusas por meio de uma interface interna, com processo e imagem independentes.
+React e TypeScript foram selecionados para uma interface tipada e componentes reutilizáveis. FastAPI facilita a definição de contratos HTTP e validação, e PostgreSQL permite transações e bloqueios de linha necessários para proteger a lotação. O frontend React usa tokens e componentes no padrão Synapse UI. O Nginx serve a interface e encaminha a API para o backend FastAPI. O backend controla sessões, papéis e dados no PostgreSQL. O Agente de pagamentos simula aprovações e recusas por meio de uma interface interna, com processo e imagem independentes.
 
 ## Arquitetura
 
@@ -33,7 +33,7 @@ Use Git e Docker com Compose v2. Execute na raiz do repositório.
 ./project down
 ```
 
-O endereço local padrão é `http://127.0.0.1:8000/`. Para escolher outro projeto e porta, use o mesmo prefixo em toda a sessão.
+Os endereços WEB e API usam a mesma origem `http://127.0.0.1:8000` no modo integrado. A vitrine fica em `/` e a API de parceiros em `/api/partner/`. Para escolher outro projeto e porta, use o mesmo prefixo em toda a sessão.
 
 ```sh
 export COMPOSE_PROJECT_NAME=catraca-validacao CATRACA_PORT=18082
@@ -111,19 +111,19 @@ O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os con
 
 O [estado do projeto](docs/project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature. As referências de arquivos no estado são relativas à raiz do repositório.
 
-| Onda | Feature | Artefatos | Avaliação integrada de 17/12 | PR |
+| Onda | Feature | Artefatos | Avaliação da candidata de 18/12 | PR |
 | --- | --- | --- | --- | --- |
-| 1 | F01 · Ambiente e identidade | [Spec](docs/specs/f01-ambiente-e-identidade/spec.md) · [Plano](docs/specs/f01-ambiente-e-identidade/plan.md) · [Contrato](docs/specs/f01-ambiente-e-identidade/contract.md) | [13/14 itens](docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md) | [#1](https://github.com/LucasBiason/desafio-catraca/pull/1) |
-| 2 | F02 · Eventos e catálogo | [Spec](docs/specs/f02-eventos-e-catalogo/spec.md) · [Plano](docs/specs/f02-eventos-e-catalogo/plan.md) · [Contrato](docs/specs/f02-eventos-e-catalogo/contract.md) | [11/11 itens](docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md) | [#2](https://github.com/LucasBiason/desafio-catraca/pull/2) |
-| 3 | F03 · Compras e ingressos | [Spec](docs/specs/f03-compras-e-ingressos/spec.md) · [Plano](docs/specs/f03-compras-e-ingressos/plan.md) · [Contrato](docs/specs/f03-compras-e-ingressos/contract.md) | [17/18 itens](docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md) | [#3](https://github.com/LucasBiason/desafio-catraca/pull/3) |
-| 4 | F04 · API de parceiros | [Spec](docs/specs/f04-api-de-parceiros/spec.md) · [Plano](docs/specs/f04-api-de-parceiros/plan.md) · [Contrato](docs/specs/f04-api-de-parceiros/contract.md) | [14/14 itens](docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md) | [#4](https://github.com/LucasBiason/desafio-catraca/pull/4) |
-| 4 | F05 · Operação do organizador | [Spec](docs/specs/f05-operacao-do-organizador/spec.md) · [Plano](docs/specs/f05-operacao-do-organizador/plan.md) · [Contrato](docs/specs/f05-operacao-do-organizador/contract.md) | [14/14 itens](docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md) | [#5](https://github.com/LucasBiason/desafio-catraca/pull/5) |
+| 1 | F01 · Ambiente e identidade | [Spec](docs/specs/f01-ambiente-e-identidade/spec.md) · [Plano](docs/specs/f01-ambiente-e-identidade/plan.md) · [Contrato](docs/specs/f01-ambiente-e-identidade/contract.md) | [14/15 itens](docs/specs/f01-ambiente-e-identidade/reports/2026-12-18-eeb6dcc-candidata-completa.md) | [#1](https://github.com/LucasBiason/desafio-catraca/pull/1) |
+| 2 | F02 · Eventos e catálogo | [Spec](docs/specs/f02-eventos-e-catalogo/spec.md) · [Plano](docs/specs/f02-eventos-e-catalogo/plan.md) · [Contrato](docs/specs/f02-eventos-e-catalogo/contract.md) | [13/13 itens](docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-eeb6dcc-candidata-completa.md) | [#2](https://github.com/LucasBiason/desafio-catraca/pull/2) |
+| 3 | F03 · Compras e ingressos | [Spec](docs/specs/f03-compras-e-ingressos/spec.md) · [Plano](docs/specs/f03-compras-e-ingressos/plan.md) · [Contrato](docs/specs/f03-compras-e-ingressos/contract.md) | [18/19 itens](docs/specs/f03-compras-e-ingressos/reports/2026-12-18-eeb6dcc-candidata-completa.md) | [#3](https://github.com/LucasBiason/desafio-catraca/pull/3) |
+| 4 | F04 · API de parceiros | [Spec](docs/specs/f04-api-de-parceiros/spec.md) · [Plano](docs/specs/f04-api-de-parceiros/plan.md) · [Contrato](docs/specs/f04-api-de-parceiros/contract.md) | [14/14 itens](docs/specs/f04-api-de-parceiros/reports/2026-12-18-eeb6dcc-candidata-completa.md) | [#4](https://github.com/LucasBiason/desafio-catraca/pull/4) |
+| 4 | F05 · Operação do organizador | [Spec](docs/specs/f05-operacao-do-organizador/spec.md) · [Plano](docs/specs/f05-operacao-do-organizador/plan.md) · [Contrato](docs/specs/f05-operacao-do-organizador/contract.md) | [14/14 itens](docs/specs/f05-operacao-do-organizador/reports/2026-12-18-eeb6dcc-candidata-completa.md) | [#5](https://github.com/LucasBiason/desafio-catraca/pull/5) |
 
 Na onda 4, F04 e F05 partem da mesma revisão da F03. Os commits de F04 ocorreram entre 22h07min02s e 22h09min51s de 17/12/2026 e os de F05 entre 22h09min14s e 22h16min55s, no horário de Brasília. O histórico dos PRs permite confirmar a sobreposição.
 
 A avaliação foi executada por um agente independente, em worktrees e instâncias Docker isoladas, com dados sintéticos. Os relatórios de 17/12/2026 preservam três registros por feature: a avaliação da branch, a integrada inicial e a integrada complementada. Cada novo ciclo acrescenta um relatório e atualiza o estado; os relatórios anteriores conservam seu conteúdo.
 
-Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. A reavaliação independente de 18/12 na revisão intermediária `dd19ea4` foi registrada em cinco relatórios adicionais, com os itens executados e os pendentes identificados individualmente no estado. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. Na reorganização `40803e8` de 18/12, uma nova avaliação independente em checkout limpo confirmou 42 testes de Backend, cinco de Frontend, três do Agente, build, lint e duas jornadas Playwright. A correção da jornada de compra na revisão `6d9a696` acrescentou três itens ao contrato (74 no total) e passou nos três novos itens após avaliação independente, com quatro cenários Playwright. Os relatórios correspondentes preservam as revisões anteriores. Na revisão `0573df7`, a [avaliação da gestão de eventos](docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-0573df7-listagem.md) aprovou o novo item E2E-F02-13 (75 itens no contrato), com cinco cenários Playwright, cinco verificações suplementares e os gates dos três serviços aprovados. A revisão `e9012d1` aprovou novamente E2E-F02-13 para o [retorno automático após edição](docs/specs/f02-eventos-e-catalogo/reports/2026-12-18-e9012d1-retorno-edicao.md), com cinco cenários Playwright e três verificações suplementares. O aceite humano da F01 está registrado. As demais homologações, os merges e a avaliação da matriz completa em clone limpo de main permanecem pendentes.
+A revisão candidata `eeb6dcc` foi avaliada em sessões separadas da implementação. A matriz aprovou 73/75 itens P0D, com os dois itens que exigem a main formalmente pendentes. A execução na candidata comprovou as duas rodadas independentes de 30 compras e o X09 com preservação dos estados terminais. Os cinco cenários Playwright, 42 testes de backend, sete de frontend, três do agente, lint e build passaram. Os PRs das waves paralelas foram mergeados na cadeia de integração, com prova do trabalho sobreposto. A validação definitiva em clone limpo da main permanece pendente.
 
 ### API de parceiros
 
