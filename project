@@ -4,11 +4,21 @@ set -eu
 cd "$(dirname "$0")"
 
 case "${1:-}" in
+    config) exec docker compose --profile checks config --quiet ;;
+    build) exec docker compose --profile checks build ;;
     up) exec docker compose up --detach --build --wait ;;
-    down) exec docker compose down ;;
-    gates) exec docker compose run --rm --build gates ;;
+    down) exec docker compose --profile checks down --remove-orphans ;;
+    ps) exec docker compose --profile checks ps --all ;;
+    logs)
+        shift
+        exec docker compose --profile checks logs --follow "$@"
+        ;;
+    gates)
+        docker compose run --rm --build gates
+        exec docker compose run --rm --build frontend-gates
+        ;;
     *)
-        printf '%s\n' 'Uso: ./project {up|down|gates}' >&2
+        printf '%s\n' 'Uso: ./project {config|build|up|down|ps|logs|gates}' >&2
         exit 2
         ;;
 esac

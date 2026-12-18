@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --brand: 215.62 41.03% 15.29%;
+  --brand-accent: 80.58 90.73% 70.39%;
+  --brand-foreground: 93.33 39.13% 95.49%;
+  --brand-muted: 217.89 26.76% 86.08%;
+  --background: 90 20% 97%;
+  --foreground: var(--brand);
+  --card: 0 0% 100%;
+  --primary: var(--brand-accent);
+  --primary-foreground: var(--brand);
+  --primary-hover: 80 72% 63%;
+  --muted: 90 19% 93%;
+  --muted-foreground: 216 16% 36%;
+  --border: 99 13% 85%;
+  --input: 216 14% 54%;
+  --ring: 220 86% 42%;
+  --destructive: 0 66% 39%;
+  --success: 144 42% 27%;
+  --radius-button: 0.7rem;
+  --radius-input: 0.7rem;
+  --radius-card: 1.25rem;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-hover: hsl(var(--primary-hover));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+  --color-brand-muted: hsl(var(--brand-muted));
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+  }
+
+  :where(h1[tabindex="-1"], main[tabindex="-1"]):focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .page-width {
+    width: min(100% - clamp(2rem, 6vw, 5rem), 72rem);
+    margin-inline: auto;
+  }
+
+  .site-header {
+    display: grid;
+    min-height: 4rem;
+    padding-block: 0.5rem 0.25rem;
+    grid-template-areas: "brand actions" "nav nav";
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .site-brand {
+    grid-area: brand;
+    justify-self: start;
+    font-size: 1.2rem;
+  }
+
+  .site-nav {
+    grid-area: nav;
+  }
+
+  .site-actions {
+    grid-area: actions;
+  }
+
+  .nav-link {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: hsl(var(--foreground));
+    background: hsl(var(--muted));
+  }
+
+  .text-link {
+    @apply rounded-sm font-semibold text-foreground underline decoration-input underline-offset-3 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+
+  .skip-link {
+    @apply fixed top-2 left-2 z-50 -translate-y-24 rounded-md border border-input bg-card px-4 py-3 font-semibold focus:translate-y-0 focus:outline-2 focus:outline-ring;
+  }
+
+  .brand-surface {
+    position: relative;
+    overflow: hidden;
+    color: hsl(var(--brand-foreground));
+    background-color: hsl(var(--brand));
+    background-image:
+      radial-gradient(ellipse at 87% 84%, hsl(var(--brand-accent) / 0.14), transparent 55%),
+      radial-gradient(circle, hsl(var(--brand-foreground) / 0.13) 1px, transparent 1.1px);
+    background-size: auto, 20px 20px;
+  }
+
+  .storefront-hero {
+    display: grid;
+    min-height: 22rem;
+    align-content: space-between;
+    padding: clamp(1.55rem, 5vw, 4rem);
+    border-radius: var(--radius-card);
+  }
+
+  .display-title {
+    max-width: 11ch;
+    font-size: clamp(2.35rem, 6vw, 4.65rem);
+    font-weight: 720;
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+  }
+
+  .ticket-art {
+    position: relative;
+    width: clamp(10rem, 34vw, 26rem);
+    aspect-ratio: 1.58;
+    justify-self: end;
+    margin-inline-end: 0.55rem;
+    pointer-events: none;
+  }
+
+  .ticket-face,
+  .ticket-outline {
+    position: absolute;
+    inset: 9% 7% 9% 3%;
+    border-radius: 0.9rem;
+  }
+
+  .ticket-outline {
+    transform: rotate(12deg);
+    border: 1px solid hsl(var(--brand-accent) / 0.45);
+    background: hsl(var(--brand-accent) / 0.09);
+  }
+
+  .ticket-face {
+    --notch: clamp(0.45rem, 1.25vw, 0.95rem);
+    display: grid;
+    grid-template-columns: 24% 1fr 23%;
+    align-items: center;
+    transform: rotate(-12deg);
+    color: hsl(var(--brand));
+    background: hsl(var(--brand-accent));
+    mask:
+      radial-gradient(circle at 0 50%, transparent var(--notch), black calc(var(--notch) + 1px))
+      intersect,
+      radial-gradient(circle at 100% 50%, transparent var(--notch), black calc(var(--notch) + 1px));
+  }
+
+  .ticket-stub {
+    align-self: stretch;
+    margin-block: 10%;
+    border-inline-end: 1px dashed hsl(var(--brand) / 0.4);
+  }
+
+  .ticket-mark {
+    display: grid;
+    width: 45%;
+    aspect-ratio: 1;
+    justify-self: center;
+    place-items: center;
+    border: 1px solid hsl(var(--brand) / 0.75);
+    border-radius: 50%;
+  }
+
+  .ticket-mark svg {
+    width: 65%;
+    height: 65%;
+  }
+
+  .ticket-bars {
+    width: 48%;
+    height: 47%;
+    opacity: 0.5;
+    background: repeating-linear-gradient(90deg, hsl(var(--brand)) 0 1px, transparent 1px 3px);
+  }
+
+  .auth-layout {
+    display: grid;
+    max-width: 57rem;
+    margin-inline: auto;
+  }
+
+  .auth-art {
+    display: none;
+  }
+
+  .auth-content {
+    padding: clamp(1.4rem, 5vw, 3.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .site-header {
+      min-height: 4.55rem;
+      padding-block: 0;
+      grid-template-areas: "brand nav actions";
+      grid-template-columns: auto 1fr auto;
+      gap: 2rem;
+    }
+
+    .storefront-hero {
+      min-height: 23rem;
+      grid-template-columns: 1fr minmax(16rem, 43%);
+      align-content: center;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .auth-layout {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    }
+
+    .auth-art {
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-art .ticket-art {
+      width: 86%;
+      justify-self: center;
+      margin-inline: 0;
+    }
+  }
+}

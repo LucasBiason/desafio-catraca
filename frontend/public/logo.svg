@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Catraca</title>
+  <rect width="128" height="128" rx="28" fill="#172437"/>
+  <path d="M26 37h76a5 5 0 0 1 5 5v11a11 11 0 0 0 0 22v11a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5V75a11 11 0 0 0 0-22V42a5 5 0 0 1 5-5Z" fill="#C9F86F"/>
+  <path d="m51 64 9 9 17-18" fill="none" stroke="#172437" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+</svg>

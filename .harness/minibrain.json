@@ -4,11 +4,15 @@
     "name": "Catraca",
     "description": "Eventos e ingressos"
   },
-  "profile": "backend",
+  "profile": "hybrid",
   "stacks": {
     "backend": {
       "language": "python",
       "framework": "fastapi"
+    },
+    "frontend": {
+      "language": "typescript",
+      "framework": "react"
     }
   },
   "skills": [
@@ -28,10 +32,13 @@
     "definition-of-done",
     "diagram-generation",
     "fastapi",
+    "playwright",
     "pytest",
     "python",
+    "react",
     "secops",
-    "test-guide"
+    "test-guide",
+    "typescript"
   ],
   "guidelines": {
     "api-design": {
@@ -89,6 +96,15 @@
         "fastapi/templates/service/validators/__RESOURCE___validator.py.tpl": "3fda4c1df5c887d95473a2119a841af08fda6a00f4ebffd8f68a5a8b41fba9cc"
       }
     },
+    "playwright": {
+      "files": {
+        "playwright/GUIDELINE.md": "546a3e9eb7e4cfdb05c842d0c6d666dbdde5873bc80e4d150a78968ce6a552fa",
+        "playwright/cli/cli-guide.md": "c6bc2f73fa118c7298b3dba7a9a8ee8a1f4fe73fdf9175e6e14577304a69e2bc",
+        "playwright/cli/references/execucao-browser-real.md": "f2bdecac75298debe464cdbd0363b12b55cfdc7cdb92ba4984aca15cd0e56d5a",
+        "playwright/cli/references/prerequisito-contrato.md": "8695cd06e54437ecb4c763acb5da25d46061d772bf6979e59d13394b6179aaca",
+        "playwright/cli/references/screenshot-por-criterio.md": "ec8ecdc289c5232cf5ed343290da5158252038a282e7f7d3defeead0bac7065e"
+      }
+    },
     "pytest": {
       "files": {
         "pytest/GUIDELINE.md": "faca4df4147923cc308ff3bfa6341b5edad49b9adc00e62bc30399ab6ac2866e"
@@ -97,6 +113,11 @@
     "python": {
       "files": {
         "python/GUIDELINE.md": "3d3f50bcd761ebeb20fd450338635653fa5e27cc15143cb80dbd65dc93fb650e"
+      }
+    },
+    "react": {
+      "files": {
+        "react/GUIDELINE.md": "559599fde252a4c7a1215e098430c6cd318ed8cfb3537005b728821e69a4c520"
       }
     },
     "secops": {
@@ -108,6 +129,11 @@
       "files": {
         "test-guide/GUIDELINE.md": "c1ee1e59d917e3008f9a200045d408178ccacb0c5fb9a81e9c15e9ee6f1e568a",
         "test-guide.md": "c1ee1e59d917e3008f9a200045d408178ccacb0c5fb9a81e9c15e9ee6f1e568a"
+      }
+    },
+    "typescript": {
+      "files": {
+        "typescript/GUIDELINE.md": "2756d2e4ae1a82a52fc283155eae2e10b1d58611d392e653b185e65d933a34b0"
       }
     }
   },
@@ -283,6 +309,8 @@
     ".harness/skills/sdd-spec/templates/plan.md": "f17cbc8437f58bf39ff87f938f2619a295266a43d524485eddd68ee0ce38d7b3",
     ".harness/skills/sdd-spec/templates/spec.md": "f4a6c67bb348355d1805f1d2c671db1843e9aa8a076e43b7ff3a937dc66c6da6"
   },
-  "retainedSkillFiles": [],
+  "retainedSkillFiles": [
+    ".harness/skills/sdd-implement/SKILL.md"
+  ],
   "untrackedRetiredSkills": []
 }

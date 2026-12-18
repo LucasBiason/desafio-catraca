@@ -4,37 +4,62 @@
 
 # Catraca
 
-Projeto do MBA em Engenharia de Software com IA da Full Cycle. Catraca reúne publicação de eventos, emissão de ingressos e check-in para pequenos organizadores. O desafio também avalia o processo de desenvolvimento em waves, da especificação à avaliação independente.
+A Catraca reúne publicação de eventos, emissão de ingressos e check-in para pequenos organizadores. A primeira fase entrega o ambiente, a vitrine e a gestão de identidade.
 
-**Fase atual — fundação.** O ambiente Python sobe e expõe `/healthz`. A vitrine, as contas de demonstração, o gateway simulado e a API de parceiros entram nas fases de produto.
+**F01 — Ambiente e identidade.** A vitrine permite criar uma conta de participante e entrar. A gestão exige uma conta de organizador.
 
 ## Stack
 
-Python 3.13 · FastAPI · Docker Compose · uv · Ruff · pytest · GitHub Actions.
+React 19 · TypeScript · Tailwind CSS · Nginx · Python 3.13 · FastAPI · PostgreSQL 16 · Alembic · Docker Compose.
 
-FastAPI fornece a base HTTP. O Docker permite reproduzir o ambiente com os mesmos comandos no desenvolvimento, na CI e na avaliação.
+O frontend React usa tokens e componentes no padrão Synapse UI. O Nginx serve a interface e encaminha a API para o backend FastAPI. O backend controla sessões, papéis e dados no PostgreSQL.
 
 ## Como rodar
 
-Use Git e Docker com Compose v2. Execute os comandos na raiz do repositório.
+Use Git, Docker com Compose v2 e Make. Execute na raiz do repositório.
 
 ```sh
-./project up
-curl --fail http://127.0.0.1:8000/healthz
-./project gates
-./project down
+make config
+make up
+make ps
+make gates
+make down
 ```
 
-O endereço local padrão é `http://127.0.0.1:8000`. Para usar outra porta, execute `CATRACA_PORT=8001 ./project up`. Para isolar clones simultâneos, use valores diferentes de `COMPOSE_PROJECT_NAME` e de porta em cada clone.
+O endereço local padrão é `http://127.0.0.1:8000/`. Para escolher outro projeto e porta, use o mesmo prefixo em toda a sessão.
+
+```sh
+export COMPOSE_PROJECT_NAME=catraca-validacao CATRACA_PORT=18082
+make up
+make logs SERVICE=backend
+```
+
+Em máquinas sem Make, os mesmos comandos estão disponíveis em `./project`. O ambiente de produto sobe com `./project up`, os gates rodam com `./project gates` e a parada usa `./project down`. Node e Python são executados no Docker.
+
+Para trabalhar com duas instâncias ao mesmo tempo, use nomes Compose e portas distintos. Abra cada uma em um perfil de navegador separado para que os cookies de sessão do mesmo host não se sobreponham.
+
+### Contas de demonstração
+
+Abra a vitrine em `http://127.0.0.1:8000/` e selecione **Entrar**. Estas três contas sintéticas usam a senha pública de laboratório `Catraca-Demo-Local!`.
+
+| Conta | E-mail | Papel |
+| --- | --- | --- |
+| Organização A | a@example.org | Organizador |
+| Organização B | b@example.org | Organizador |
+| Participante P | p@example.org | Participante |
+
+O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed no serviço `bootstrap`. Após sua conclusão, sobe o backend e espera o healthcheck antes de publicar o frontend em loopback. Backend e banco são acessados pelas redes do Compose. `make down` encerra os serviços e conserva o volume de dados. Os gates usam um PostgreSQL temporário separado. As credenciais do Compose são de laboratório.
 
 ## Artefatos do projeto
 
 | Caminho | Conteúdo |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Entrada para Codex e outros agentes, comandos e fluxo MiniBrain. |
-| [project](project) | Entrada única para subir, parar e verificar o ambiente. |
+| [AGENTS.md](AGENTS.md) | Instruções de operação e fluxo de desenvolvimento. |
+| [Makefile](Makefile) · [project](project) | Os mesmos comandos de desenvolvimento e homologação. |
+| [compose.yaml](compose.yaml) · [entrypoint.sh](entrypoint.sh) | Ciclo de vida dos serviços, preparação do banco e gates. |
+| [frontend/](frontend/) | Interface React e configuração do servidor web. |
+| [Arquitetura](docs/design/architecture.md) | Divisão de responsabilidades, redes e fluxos entre serviços. |
 | [CI](.github/workflows/ci.yml) | Gates e verificação de subida a cada PR ou atualização da `main`. |
 | [branding/](branding/) | Identidade visual da Catraca. |
-| [Enunciado](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/430/224/266/conteudos?projeto=70&fase=311) | Regras, formato de entrega e critérios oficiais. |
 
-PRD, especificações, contratos e projeto de arquitetura serão incorporados após a validação da fundação. O clone e os gates dependem somente dos arquivos públicos deste repositório e do Docker.
+O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os contratos de produto. O clone e os gates dependem somente dos arquivos públicos deste repositório e do Docker.
