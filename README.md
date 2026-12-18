@@ -91,6 +91,24 @@ O número integral é usado somente para classificar a simulação. Utilize dado
 
 O [PRD](docs/prd/index.md) e as [especificações](docs/specs/) registram os contratos de produto. O clone e os gates dependem somente dos arquivos públicos deste repositório e do Docker.
 
+## Ondas e avaliações
+
+O [estado do projeto](project-state.json) registra a revisão avaliada, os resultados automáticos, o aceite humano e o caminho do relatório mais recente por feature.
+
+| Onda | Feature | Artefatos | Avaliação | PR |
+| --- | --- | --- | --- | --- |
+| 1 | F01 · Ambiente e identidade | [Spec](docs/specs/f01-ambiente-e-identidade/spec.md) · [Plano](docs/specs/f01-ambiente-e-identidade/plan.md) · [Contrato](docs/specs/f01-ambiente-e-identidade/contract.md) | [13/14 itens](docs/specs/f01-ambiente-e-identidade/reports/2026-12-17-616635a-integrada-complementada.md) | [#1](https://github.com/LucasBiason/desafio-catraca/pull/1) |
+| 2 | F02 · Eventos e catálogo | [Spec](docs/specs/f02-eventos-e-catalogo/spec.md) · [Plano](docs/specs/f02-eventos-e-catalogo/plan.md) · [Contrato](docs/specs/f02-eventos-e-catalogo/contract.md) | [11/11 itens](docs/specs/f02-eventos-e-catalogo/reports/2026-12-17-616635a-integrada-complementada.md) | [#2](https://github.com/LucasBiason/desafio-catraca/pull/2) |
+| 3 | F03 · Compras e ingressos | [Spec](docs/specs/f03-compras-e-ingressos/spec.md) · [Plano](docs/specs/f03-compras-e-ingressos/plan.md) · [Contrato](docs/specs/f03-compras-e-ingressos/contract.md) | [17/18 itens](docs/specs/f03-compras-e-ingressos/reports/2026-12-17-616635a-integrada-complementada.md) | [#3](https://github.com/LucasBiason/desafio-catraca/pull/3) |
+| 4 | F04 · API de parceiros | [Spec](docs/specs/f04-api-de-parceiros/spec.md) · [Plano](docs/specs/f04-api-de-parceiros/plan.md) · [Contrato](docs/specs/f04-api-de-parceiros/contract.md) | [14/14 itens](docs/specs/f04-api-de-parceiros/reports/2026-12-17-616635a-integrada-complementada.md) | [#4](https://github.com/LucasBiason/desafio-catraca/pull/4) |
+| 4 | F05 · Operação do organizador | [Spec](docs/specs/f05-operacao-do-organizador/spec.md) · [Plano](docs/specs/f05-operacao-do-organizador/plan.md) · [Contrato](docs/specs/f05-operacao-do-organizador/contract.md) | [14/14 itens](docs/specs/f05-operacao-do-organizador/reports/2026-12-17-616635a-integrada-complementada.md) | [#5](https://github.com/LucasBiason/desafio-catraca/pull/5) |
+
+Na onda 4, F04 e F05 partem da mesma revisão da F03. Os commits de F04 ocorreram entre 22h07min02s e 22h09min51s de 17/12/2026 e os de F05 entre 22h09min14s e 22h16min55s, no horário de Brasília. O histórico dos PRs permite confirmar a sobreposição.
+
+A avaliação foi executada por um agente independente, em worktrees e instâncias Docker isoladas, com dados sintéticos. Os relatórios de 17/12/2026 preservam três registros por feature: a avaliação da branch, a integrada inicial e a integrada complementada. Cada novo ciclo acrescenta um relatório e atualiza o estado; os relatórios anteriores conservam seu conteúdo.
+
+Na candidata integrada `616635a`, 69 de 71 itens da matriz passaram. Os dois itens E2E-F01-09 e E2E-RAJADAS-01 e a verificação adicional X09-MAIN aguardam a execução sobre a main remota integrada. Os gates executaram 42 testes Python, 5 testes frontend e o build. O aceite humano de todas as features, os merges e a homologação em clone limpo permanecem pendentes.
+
 ### API de parceiros
 
 No ambiente de demonstração, envie o cabeçalho `X-Api-Key: catraca-parceiro-demo`. O backend também aceita a variável de ambiente `PARTNER_API_KEY` para configurar a chave. A autenticação vale para as três operações.
