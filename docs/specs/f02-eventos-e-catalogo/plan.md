@@ -13,7 +13,7 @@ Na implementação, adaptar os modelos de serviço ao pacote de domínio e às s
 - Tipo: comportamento
 - Depende de: Identidade e bootstrap da F01 disponíveis antes de implementar.
 - Ações: Migrar a tabela de eventos, validar e persistir a criação e a edição com rollback, renderizar o endereço estável do dono. Organizar a lista de gestão como tabela e abrir a criação pelo botão Novo evento na rota separada, usando os contratos existentes da API.
-- Testes: Testar todos os campos ausentes e fronteiras numéricas e temporais em criação e edição. Reabrir dois endereços independentes. Conferir colunas, estados, ações e atualização da lista após criar e editar, além de proteção da lista e do formulário sem sessão ou com papel inadequado.
+- Testes: Testar todos os campos ausentes e fronteiras numéricas e temporais em criação e edição. Reabrir dois endereços independentes. Conferir colunas, estados, ações e retorno automático à lista atualizada após editar, além de proteção da lista e do formulário sem sessão ou com papel inadequado.
 - Critérios: F02-AC01, F02-AC03, F02-AC05.
 
 ### SI02.2 — Publicação, catálogo e autorização

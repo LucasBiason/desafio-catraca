@@ -73,7 +73,7 @@ O Compose espera a conexão TCP do PostgreSQL e executa as migrações e a seed 
 
 ### Jornada de demonstração
 
-1. Entre com a conta A e abra **Gestão → Meus eventos**. Selecione **Novo evento** para abrir o formulário, informe início futuro, local, lotação e preço, e crie o rascunho. A tabela apresenta os eventos da organização, com seus status e ações. Selecione **Editar** na linha do evento para alterar os dados e publique pelo detalhe.
+1. Entre com a conta A e abra **Gestão → Meus eventos**. Selecione **Novo evento** para abrir o formulário, informe início futuro, local, lotação e preço, e crie o rascunho. A tabela apresenta os eventos da organização, com seus status e ações. Selecione **Editar** na linha do evento para alterar os dados. Após salvar, a lista é reaberta com os valores atualizados. Abra o detalhe para publicar.
 2. Em outro perfil de navegador, abra a vitrine como visitante e selecione o evento. Entre com uma conta de participante ou faça o cadastro seguido de login. Você retorna ao detalhe do mesmo evento, pode comprar uma vaga e acompanhar a situação em Meus ingressos.
 3. Volte à conta A e recarregue a gestão. Confira os indicadores e registre a entrada pelo código do ingresso confirmado.
 4. Cancele o evento para observar o encerramento das vendas e os estornos.

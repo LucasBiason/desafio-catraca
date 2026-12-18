@@ -63,6 +63,7 @@ export async function eventAction({ params, request }: ActionFunctionArgs): Prom
     const result: { message: string } = await response.json();
     return { intent, ...result };
   }
+  if (intent === "edit") return redirect(manage);
   const event: OwnedEvent = await response.json();
   return redirect(manage + "/" + event.id);
 }
