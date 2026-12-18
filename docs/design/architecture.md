@@ -1,12 +1,12 @@
 # Arquitetura da Catraca
 
-> Escopo: fundação F01 e evolução prevista para o processamento de pagamentos em F03.
+> Escopo: fundação, vendas, simulação de pagamentos, integração de parceiros e gestão.
 >
 > Fontes: [PRD](../prd/index.md), [F01 — Ambiente e identidade](../specs/f01-ambiente-e-identidade/spec.md) e [F03 — Vagas, compras e ingressos](../specs/f03-compras-e-ingressos/spec.md).
 
 ## 1. Objetivo e limites
 
-A Catraca reúne catálogo, compras, histórico e operações do organizador. O frontend atende a navegação e o backend decide autorização e transações. Os pagamentos são simulados pelo Agente a partir da F03.
+A Catraca reúne catálogo, compras, histórico e operações do organizador. O frontend atende a navegação e o backend decide autorização e transações. O Agente simula pagamentos. Parceiros acessam as projeções de evento e ingresso por API autenticada.
 
 ## 2. Arquitetura geral
 
@@ -14,6 +14,7 @@ A Catraca reúne catálogo, compras, histórico e operações do organizador. O 
 C4Container
     title Serviços da Catraca na F01 e na F03
     Person(browser, "Visitante ou pessoa autenticada")
+    System_Ext(partner, "Parceiro", "Cliente da API de vendas")
     System_Boundary(catraca, "Catraca no Docker Compose") {
         Container(frontend, "Frontend · F01", "React e Nginx", "Renderiza páginas e encaminha a API")
         Container(backend, "Backend · F01", "Python e FastAPI", "Valida identidade, acesso e transações")
@@ -22,6 +23,7 @@ C4Container
         Container(agent, "Agente · F03", "Processo assíncrono", "Simula pagamento a partir de trabalhos devidos")
     }
     Rel(browser, frontend, "Navega e envia formulários", "HTTP em loopback")
+    Rel(partner, frontend, "Consulta eventos e vende ingressos", "HTTP, chave de API")
     Rel(frontend, backend, "Consome a API pela mesma origem", "HTTP interno")
     Rel(backend, db, "Consulta e grava dados do domínio", "SQL na rede de dados")
     Rel(bootstrap, db, "Prepara esquema e contas de demonstração", "SQL na rede de dados")
@@ -51,6 +53,8 @@ Uma conta pode ter zero ou mais sessões. Um organizador é dono dos seus evento
 ## 6. Interfaces e integrações
 
 A [spec de F01](../specs/f01-ambiente-e-identidade/spec.md#5-contratos-de-interface) define páginas, sessão e API de identidade. A [spec de F03](../specs/f03-compras-e-ingressos/spec.md#5-contratos-de-interface) define o contrato privado de trabalhos e resultados. A [spec de F04](../specs/f04-api-de-parceiros/spec.md#5-contratos-de-interface) mantém o contrato público de parceiros a partir da onda correspondente.
+
+A gestão usa uma URL estável, com edição, publicação, consulta dos seis indicadores, registro de entrada e cancelamento. A política de check-in verifica o código e o estado do evento antes de aceitar a entrada. O [contrato de gestão](../specs/f05-operacao-do-organizador/contract.md) descreve essas operações e seus limites.
 
 ## 7. Escala e disponibilidade
 
